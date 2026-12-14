@@ -1,3 +1,9 @@
+/**
+ * FEATURED TOWNSHIP: the large card in the green band, with a video/photo
+ * slider on the left and the project name and "View layout" button on the right.
+ * The project shown is the one marked isFeatured in src/data/projects.ts.
+ */
+
 import Link from "next/link";
 import { buttonClass } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";

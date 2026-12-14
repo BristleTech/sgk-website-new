@@ -1,3 +1,7 @@
+/**
+ * SUCCESS MESSAGE: green tick and text shown after a form is submitted.
+ */
+
 import type { ReactNode } from "react";
 
 /** Green tick and message shown after a form is submitted. */

@@ -1,3 +1,8 @@
+/**
+ * TOOL CARDS: "Check prices before you visit". Three cards linking to the
+ * land price, pincode and EMI calculators.
+ */
+
 import Link from "next/link";
 import { buttonClass } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";

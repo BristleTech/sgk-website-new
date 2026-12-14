@@ -1,3 +1,8 @@
+/**
+ * PROJECT CARD: photo, status, name, location, plots available and the
+ * lowest price per sq ft. The whole card is one link to the project page.
+ */
+
 import Image from "next/image";
 import Link from "next/link";
 import { StatusPill } from "@/components/ui/Pill";

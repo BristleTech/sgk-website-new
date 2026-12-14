@@ -1,3 +1,22 @@
+/**
+ * HOME PAGE  (route: /)
+ *
+ * Server Component: it runs on the server, reads all content through
+ * src/lib/content, and sends finished HTML to the browser.
+ *
+ * Page order, top to bottom (same as the design):
+ *   1. Hero slider          - full-width photos with headline
+ *   2. Trust cards          - light tint band
+ *   3. Featured township    - green band
+ *   4. Our projects         - light tint band
+ *   5. SGK in numbers       - green band
+ *   6. Price tools          - light tint band
+ *   7. Happy Customers      - green band
+ *   8. FAQ + callback form  - light tint band
+ *
+ * To change the wording, edit src/data/*.ts (later: the database), not this file.
+ */
+
 import { CallbackForm } from "@/components/forms/CallbackForm";
 import { Band } from "@/components/home/Band";
 import { FaqPreview } from "@/components/home/FaqPreview";

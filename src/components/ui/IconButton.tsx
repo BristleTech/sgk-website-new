@@ -1,3 +1,8 @@
+/**
+ * ICON BUTTON: small square button that shows only an icon (☰, ◐, arrows).
+ * aria-label is required, so screen readers can say what the button does.
+ */
+
 import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/cn";
 

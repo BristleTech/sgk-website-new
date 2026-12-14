@@ -19,6 +19,15 @@
    Design tokens, taken from the design export (design/index.html).
    Light values on :root, dark values for data-theme="dark" and for a
    dark system theme when no choice was saved.
+
+   HOW TO CHANGE A COLOUR: edit its value here, in the light block (:root)
+   and in BOTH dark blocks below. Every page updates, because components use
+   the names (bg-surface, text-accent, ...) and never the colour codes.
+
+   Name guide:  bg = page background · surface = cards · fg = text
+                muted = grey text · line = borders · accent = green links and buttons
+                gold = highlights · brand / brand-deep = deep green bands and footer
+                tint = light green bands · st-* = plot status colours
    --------------------------------------------------------------------------- */
 :root {
   color-scheme: light;

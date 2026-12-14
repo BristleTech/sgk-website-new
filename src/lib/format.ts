@@ -1,3 +1,8 @@
+/**
+ * FORMAT HELPERS: small functions for money, phone links, WhatsApp links,
+ * mobile number checks and YouTube links.
+ */
+
 /** "₹ 1,850" in Indian digit grouping. */
 export const inr = (n: number): string => "₹ " + Math.round(n).toLocaleString("en-IN");
 

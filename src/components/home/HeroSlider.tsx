@@ -1,5 +1,22 @@
 "use client";
 
+/**
+ * HERO SLIDER: the big photo banner at the top of the home page.
+ *
+ * Client Component because it changes over time and reacts to the visitor.
+ *
+ * How it works:
+ *   - All slides are stacked on top of each other; only the current one is
+ *     visible, and slides fade into each other.
+ *   - It moves to the next slide every few seconds (heroIntervalSecs in
+ *     src/data/home.ts), but pauses while the mouse or keyboard focus is on
+ *     it, and does not move at all for visitors who turned on "reduce motion".
+ *   - Visitors can use the arrows, the dots, swipe on a phone, or press the
+ *     left and right arrow keys.
+ *   - To save data, a photo is only downloaded when its slide is shown or next.
+ *   - The headline fades out, changes, and fades back in a moment after the photo.
+ */
+
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
@@ -23,17 +40,28 @@ const arrow =
 /** Full-width home banner: cross-fading photos with text, arrows, dots, swipe and keyboard control. */
 export function HeroSlider({ brand, slides, intervalSecs, plan }: Props) {
   const n = slides.length;
+
+  // ---- State (values React remembers between renders) ----
+  // index:     which photo is showing now (0 = first slide).
   const [index, setIndex] = useState(0);
-  // The text changes a moment after the photo, with a short fade.
+  // textIndex: which slide's headline is showing. It follows index a moment
+  //            later, so the text can fade out, change, and fade back in.
   const [textIndex, setTextIndex] = useState(0);
+  // swapping:  true during that short fade.
   const [swapping, setSwapping] = useState(false);
-  // Photos are only loaded once their slide is next or has been shown.
+  // loaded:    slide numbers whose photo may be downloaded. Starts with the
+  //            first two; grows as the visitor moves on. Saves mobile data.
   const [loaded, setLoaded] = useState<Set<number>>(() => new Set([0, 1 % n]));
+  // hovering:  true while the mouse or keyboard focus is inside the banner (pauses autoplay).
   const [hovering, setHovering] = useState(false);
+  // reduced:   true if the visitor asked for less motion (no autoplay then).
   const reduced = usePrefersReducedMotion();
+  // Where a finger or mouse press started, to detect a swipe.
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const rootRef = useRef<HTMLElement>(null);
 
+  // Go to slide k. Numbers wrap around: after the last slide comes the first,
+  // and "before the first" is the last. Also allows the next photo to load.
   const show = useCallback(
     (k: number) => {
       const next = ((k % n) + n) % n;
@@ -61,8 +89,15 @@ export function HeroSlider({ brand, slides, intervalSecs, plan }: Props) {
     return () => clearTimeout(t);
   }, [index, reduced, hovering, n, intervalSecs, show]);
 
+  // The slide whose headline and text are shown.
   const current = slides[textIndex] ?? slides[0];
   if (!current) return null;
+
+  // ---- What the visitor sees ----
+  // Event handlers on the <section>:
+  //   mouse/focus enter and leave -> pause and resume autoplay
+  //   left/right arrow keys       -> previous/next slide
+  //   pointer down + up           -> a sideways drag of more than 45 px is a swipe
 
   return (
     <section

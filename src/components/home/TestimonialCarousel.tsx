@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * HAPPY CUSTOMERS CAROUSEL: customer video cards that scroll sideways.
+ * The arrows scroll by one screen width. A YouTube video only loads when its
+ * play button is pressed (faster page, and no YouTube tracking before that).
+ */
+
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { IconButton } from "@/components/ui/IconButton";

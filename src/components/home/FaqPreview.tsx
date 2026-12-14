@@ -1,3 +1,10 @@
+/**
+ * FAQ: questions that open and close when clicked.
+ * FaqList  - the list itself (reused on the full FAQ page later).
+ * FaqPreview - the home page card with three questions and an "All FAQs" link.
+ * Uses the browser's <details>/<summary>, so it works without JavaScript.
+ */
+
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Faq } from "@/types/content";
 

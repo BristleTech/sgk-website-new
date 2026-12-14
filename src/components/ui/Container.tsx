@@ -1,3 +1,8 @@
+/**
+ * CONTAINER: centres content in a column, 1200 px wide at most
+ * (1360 px with "wide", used by the header), with 16 px space at the sides.
+ */
+
 import type { ComponentPropsWithoutRef, ElementType } from "react";
 import { cn } from "@/lib/cn";
 

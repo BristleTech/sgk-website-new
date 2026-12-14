@@ -1,5 +1,8 @@
-// Content types for the public website.
-// Each type matches one table (or JSON column) the Supabase database will provide later.
+/**
+ * CONTENT TYPES: the shape of every piece of content on the site.
+ * TypeScript checks that the sample data and the components agree on these.
+ * Each type will match a database table (or column) in Supabase later.
+ */
 
 export type NavLink = { label: string; href: string };
 export type NavItem = NavLink | { label: string; children: NavLink[] };

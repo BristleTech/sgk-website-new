@@ -1,5 +1,14 @@
 "use client";
 
+/**
+ * FEATURED SLIDER: the video and photo inside the featured township card.
+ *
+ * - Slides move from right to left.
+ * - A video slide moves on when the video ends; a photo slide after a few seconds.
+ * - The 5.5 MB video is only downloaded once the card scrolls into view.
+ * - With "reduce motion" turned on, nothing plays by itself.
+ */
+
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";

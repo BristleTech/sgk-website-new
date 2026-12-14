@@ -1,5 +1,12 @@
 "use client";
 
+/**
+ * COUNT-UP NUMBER: counts from 0 to the value when it scrolls into view
+ * (e.g. 0 -> 600 for "Happy customers").
+ * The server always sends the final number, so the right figure shows even
+ * without JavaScript, or when the visitor prefers less motion.
+ */
+
 import { useEffect, useRef } from "react";
 
 /**

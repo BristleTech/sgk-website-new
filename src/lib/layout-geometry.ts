@@ -1,6 +1,7 @@
-// Sample plot positions, in layout units, for drawn layout plans.
-// 4 rows of 10 plots, a road between rows 2 and 3, and a park to the east.
-// Plots will get their own traced polygons from the database later.
+/**
+ * PLOT POSITIONS for the drawn layout plans (sample grid).
+ * Real projects will store each plot's outline in the database later.
+ */
 
 export type Point = [x: number, y: number];
 

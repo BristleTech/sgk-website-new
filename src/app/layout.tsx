@@ -1,3 +1,12 @@
+/**
+ * ROOT LAYOUT: the frame around every page.
+ *
+ * It loads the four Google fonts (served from this site by next/font, no
+ * request to Google at runtime), sets the page title and description, and
+ * places the same header, footer and floating contact buttons on every page.
+ * Each page's own content is rendered where {children} is.
+ */
+
 import type { Metadata, Viewport } from "next";
 import { Dancing_Script, Inter, JetBrains_Mono, Sora } from "next/font/google";
 import type { ReactNode } from "react";

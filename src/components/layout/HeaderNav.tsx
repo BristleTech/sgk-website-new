@@ -1,5 +1,17 @@
 "use client";
 
+/**
+ * HEADER MENU AND BUTTONS
+ *
+ * Client Component because it reacts to clicks (opening dropdowns and the
+ * phone menu) and needs the current address to highlight the active link.
+ *
+ * Two layouts:
+ *   - 1240 px and wider: menu in a row, dropdowns open on hover or click.
+ *   - narrower: a menu button (☰) opens a full-width panel below the header.
+ * The menu items come from src/data/site.ts (settings.menu).
+ */
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
@@ -18,8 +30,11 @@ const navLinkOn = "bg-accent-soft text-accent";
 
 /** Desktop menu with dropdowns, action buttons, and the mobile menu (below 1240 px). */
 export function HeaderNav({ menu }: { menu: NavItem[] }) {
+  // The current address, e.g. "/projects", to highlight the matching menu item.
   const path = usePathname();
+  // Which desktop dropdown is open (its position in the menu), or null for none.
   const [openDropdown, setOpenDropdown] = useState<number | null>(null);
+  // Whether the phone/tablet menu panel is open.
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
 
@@ -50,6 +65,8 @@ export function HeaderNav({ menu }: { menu: NavItem[] }) {
 
   return (
     <>
+      {/* DESKTOP MENU (1240 px and wider). Plain links, or a button that opens a dropdown.
+          A dropdown also opens on mouse hover and on keyboard focus (CSS group-hover / group-focus-within). */}
       <nav ref={navRef} aria-label="Main" onClick={closeOnLink} className="hidden items-center gap-1 nav:flex">
         {menu.map((m, i) => {
           if (!hasChildren(m)) {
@@ -105,6 +122,8 @@ export function HeaderNav({ menu }: { menu: NavItem[] }) {
         })}
       </nav>
 
+      {/* BUTTONS ON THE RIGHT: Sign in (desktop only), Book a visit and the theme toggle
+          (hidden on small phones; they move into the menu panel), and the menu button (below 1240 px). */}
       <div className="flex items-center gap-2">
         <Link href="/login" className={buttonClass("ghost", "sm", "max-nav:hidden")}>
           Sign in
@@ -124,6 +143,8 @@ export function HeaderNav({ menu }: { menu: NavItem[] }) {
         </IconButton>
       </div>
 
+      {/* PHONE AND TABLET MENU PANEL, shown under the header when the menu button is pressed.
+          Groups with sub-pages use <details>, which opens and closes without extra code. */}
       {mobileOpen && (
         <nav
           id="mobile-menu"

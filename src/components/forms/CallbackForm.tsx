@@ -1,5 +1,17 @@
 "use client";
 
+/**
+ * CALLBACK FORM: "Request a callback" (name + mobile number).
+ * Used on the home page and in the pop-up from the gold floating button.
+ *
+ * What happens when it is submitted:
+ *   1. Read the name and mobile number from the form.
+ *   2. Check them: a name is required, and the mobile must be a 10-digit
+ *      Indian number (a leading +91 is allowed and removed).
+ *   3. If wrong, show the error. If right, show the success message.
+ * Nothing is sent anywhere yet (demo).
+ */
+
 import { useId, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { cleanMobile, isValidMobile } from "@/lib/format";
@@ -24,23 +36,37 @@ type Sent = { name: string; mobile: string; time: string };
  * but sends nothing. Later, submit to a Server Action that inserts a "leads" row.
  */
 export function CallbackForm({ phone, withTime, heading, intro, onDone }: Props) {
+  // A unique prefix for field ids, so two copies of this form on one page
+  // (home page + pop-up) never share an id.
   const id = useId();
+  // The error text to show ("" = no error).
   const [error, setError] = useState("");
+  // The details of a successful request, or null while the form is showing.
   const [sent, setSent] = useState<Sent | null>(null);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
+    // Stop the browser from reloading the page; we handle the form here.
     e.preventDefault();
+
+    // 1. Read the values typed into the form (by each field's "name").
     const data = new FormData(e.currentTarget);
     const name = String(data.get("name") ?? "").trim();
+    // "+91 98450 12345" becomes "9845012345".
     const mobile = cleanMobile(String(data.get("mobile") ?? ""));
+
+    // 2. Check them. A 10-digit Indian mobile starts with 6, 7, 8 or 9.
     if (!name || !isValidMobile(mobile)) {
       setError("Enter your name and a 10-digit mobile number.");
       return;
     }
+
+    // 3. Valid: show the success message.
+    //    LATER (Supabase): save { name, mobile, time } as a new lead here.
     setError("");
     setSent({ name, mobile, time: String(data.get("time") ?? "") });
   }
 
+  // After a successful submit, show the thank-you message instead of the form.
   if (sent) {
     return (
       <div className="grid gap-3">

@@ -1,3 +1,8 @@
+/**
+ * TRUST SECTION: "Rooted in Values, Built for Generations" heading, intro text
+ * and three numbered cards (01, 02, 03).
+ */
+
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { TrustPoint } from "@/types/content";
 

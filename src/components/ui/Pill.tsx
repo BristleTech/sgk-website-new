@@ -1,3 +1,8 @@
+/**
+ * PILL: small rounded label, e.g. "Ongoing" on project cards.
+ * StatusPill picks the colour from the project status.
+ */
+
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { ProjectStatus } from "@/types/content";

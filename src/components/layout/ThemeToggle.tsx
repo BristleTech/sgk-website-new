@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * THEME TOGGLE (◐): switches between light and dark.
+ * It sets data-theme="light" or "dark" on <html>; the colours in globals.css
+ * change from that. The choice is saved in localStorage as "sgk-theme".
+ */
+
 import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/cn";
 

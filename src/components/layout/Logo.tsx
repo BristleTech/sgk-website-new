@@ -1,3 +1,9 @@
+/**
+ * LOGO: the full-colour SGK logo as a link to the home page.
+ * "header" variant: no card in light mode, a white card in dark mode so the
+ * logo colours stay correct. "card" variant: always on a white card (footer).
+ */
+
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/cn";

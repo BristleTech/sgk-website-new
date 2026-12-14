@@ -1,3 +1,9 @@
+/**
+ * SECTION HEADING: an <h2> with the short gold bar under it.
+ * Can also show a link on the right ("See all projects") or other content
+ * such as carousel arrows.
+ */
+
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";

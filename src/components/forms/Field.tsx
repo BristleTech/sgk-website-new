@@ -1,3 +1,9 @@
+/**
+ * FORM FIELDS: a label plus an input, select or text area, styled as in the design.
+ * Each field links its label, hint and error message to the input, so screen
+ * readers read them together.
+ */
+
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 

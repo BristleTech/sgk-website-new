@@ -1,3 +1,8 @@
+/**
+ * 404 PAGE: shown for any address that has no page.
+ * Pages from later build stages also land here until they are built.
+ */
+
 import Link from "next/link";
 import { buttonClass } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";

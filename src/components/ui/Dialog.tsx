@@ -1,5 +1,13 @@
 "use client";
 
+/**
+ * DIALOG (pop-up window), used by the callback button.
+ * Built on the browser's own <dialog> element, which handles the hard
+ * accessibility parts for us: keyboard focus stays inside, Escape closes it,
+ * and focus goes back to the button that opened it.
+ * On phones it slides up from the bottom; on larger screens it is centred.
+ */
+
 import { useEffect, useRef, type ReactNode } from "react";
 import { IconButton } from "./IconButton";
 

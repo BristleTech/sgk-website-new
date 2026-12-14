@@ -1,3 +1,8 @@
+/**
+ * CARD: the white rounded panel used all over the site.
+ * goldTop adds the 3 px gold line along the top edge.
+ */
+
 import type { ComponentPropsWithoutRef, ElementType } from "react";
 import { cn } from "@/lib/cn";
 

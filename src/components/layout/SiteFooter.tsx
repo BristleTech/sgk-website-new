@@ -1,3 +1,9 @@
+/**
+ * SITE FOOTER: deep green block at the bottom of every page.
+ * Columns: logo, tagline and social icons | Quick links | Buyer support | office address.
+ * Links and contact details come from src/data/site.ts.
+ */
+
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { SocialIcon } from "@/components/ui/icons";

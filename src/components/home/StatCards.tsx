@@ -1,3 +1,9 @@
+/**
+ * STAT CARDS: the four "SGK in numbers" cards (years, customers, partners, staff).
+ * onDark = the style for the green home band; without it, the white-card
+ * style used on the About page.
+ */
+
 import { StatIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import type { HomeStat } from "@/types/content";

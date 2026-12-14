@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * FLOATING CONTACT BUTTONS: the round gold (callback) and green (WhatsApp)
+ * buttons fixed at the bottom-right corner of every page.
+ * Client Component: the callback button opens a pop-up form.
+ */
+
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { CallbackForm } from "@/components/forms/CallbackForm";

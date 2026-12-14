@@ -1,3 +1,8 @@
+/**
+ * ICONS: small SVG icons copied from the design (social media, WhatsApp,
+ * phone and the stats-card icons). They take the text colour (currentColor).
+ */
+
 import type { SVGProps } from "react";
 import type { SocialName, StatIcon as StatIconName } from "@/types/content";
 

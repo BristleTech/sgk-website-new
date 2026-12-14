@@ -1,3 +1,16 @@
+/**
+ * BUTTONS: one style everywhere, as in the design.
+ *
+ * Variants:  primary (green), ghost (green outline), gold,
+ *            ghost-light (white outline on photos and green bands)
+ * Sizes:     sm, md (default), lg
+ *
+ * <Button>             a real <button>  (forms, actions)
+ * <ButtonLink>         a link to a page on this site
+ * <ExternalButtonLink> a link to another site, opens in a new tab
+ * buttonClass()        just the classes, for elements that only look like a button
+ */
+
 import Link from "next/link";
 import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/cn";

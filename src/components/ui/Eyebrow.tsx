@@ -1,3 +1,8 @@
+/**
+ * EYEBROW: the small gold capital-letter label above a heading
+ * (e.g. "FEATURED TOWNSHIP").
+ */
+
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 

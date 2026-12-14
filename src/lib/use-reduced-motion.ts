@@ -1,5 +1,10 @@
 "use client";
 
+/**
+ * usePrefersReducedMotion(): true when the visitor turned on "reduce motion"
+ * in their system settings. Sliders and animations check it and stay still.
+ */
+
 import { useSyncExternalStore } from "react";
 
 const query = "(prefers-reduced-motion: reduce)";

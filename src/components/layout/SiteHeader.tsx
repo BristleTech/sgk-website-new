@@ -1,3 +1,9 @@
+/**
+ * SITE HEADER: the white bar at the top of every page.
+ * Sticky (stays visible while scrolling). Holds the logo on the left and the
+ * menu and buttons on the right. The interactive part is in HeaderNav.
+ */
+
 import { Container } from "@/components/ui/Container";
 import type { SiteSettings } from "@/types/content";
 import { HeaderNav } from "./HeaderNav";

@@ -1,3 +1,8 @@
+/**
+ * BAND: a full-width coloured stripe that holds one home page section.
+ * The home page alternates "tint" (light green) and "green" (deep green).
+ */
+
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/cn";

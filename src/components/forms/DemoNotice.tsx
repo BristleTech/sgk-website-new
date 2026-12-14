@@ -1,3 +1,9 @@
+/**
+ * DEMO NOTICE: the dashed gold box on every form.
+ * The forms are not connected to a database yet, so this tells visitors that
+ * nothing they type is sent or saved.
+ */
+
 import { cn } from "@/lib/cn";
 
 /**
