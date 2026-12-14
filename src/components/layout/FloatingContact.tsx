@@ -21,7 +21,7 @@ export function FloatingContact({ phone, whatsapp }: { phone: string; whatsapp: 
   const path = usePathname();
   return (
     <>
-      <div className="fixed bottom-[calc(16px+env(safe-area-inset-bottom,0px))] right-[calc(16px+env(safe-area-inset-right,0px))] z-40 grid justify-items-end gap-2.5">
+      <div data-floaters className="fixed bottom-[calc(16px+env(safe-area-inset-bottom,0px))] right-[calc(16px+env(safe-area-inset-right,0px))] z-40 grid justify-items-end gap-2.5">
         <button type="button" className={`${fab} bg-gold text-gold-ink`} aria-label="Request a callback" onClick={() => setOpen(true)}>
           <PhoneIcon className="size-[26px]" />
         </button>

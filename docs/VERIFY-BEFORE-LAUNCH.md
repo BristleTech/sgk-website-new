@@ -90,3 +90,9 @@ The design's own note: "Sample wording: have it checked by your lawyer before la
 | Insights (stage 4) | 3 articles, including "rates rose about 11% this year", are sample text | – |
 | Site-visit slots (stage 3) | Weekday slots, capacity 2, blackout dates 26 Nov, 25 Dec, 1 Jan | – |
 | Forms | Every form shows a "Demo form" notice and sends nothing. Remove the notice when forms are connected to Supabase | `src/components/forms/DemoNotice.tsx` |
+| Landmarks on the layout explorer (stage 2) | Names, distances and drive times (e.g. "Engineering College 6.2 km, 13 min") are sample values, and their positions on the picture are approximate | `src/data/landmarks.ts` |
+| Project connectivity and amenities (stage 2) | Distances such as "Chennai 110 km" and amenity names are sample values | `src/data/projects.ts` |
+| Aerial and street views (stage 2) | Illustrated stand-ins. Set a real drone panorama (2400 × 1000) in `PANO_IMAGE_URL`, then trace plot outlines over it | `src/lib/aerial-art.ts` |
+| Project documents list (stage 2) | Document names are samples. Every visitor sees "Sign in to view", because sign-in is not built yet | `src/data/projects.ts` |
+| "Live" plot availability wording (stage 2) | The projects page says "live plot availability", but plot statuses are sample data until Supabase is connected | `src/app/projects/page.tsx` |
+| Brochure download (stage 2) | Shows a placeholder message; no PDF yet | `src/components/projects/LayoutExplorer.tsx` |

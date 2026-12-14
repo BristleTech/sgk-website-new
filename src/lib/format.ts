@@ -35,3 +35,10 @@ export const initials = (name: string): string =>
     .slice(0, 2)
     .map((w) => w[0]?.toUpperCase() ?? "")
     .join("");
+
+/** "₹ 18.5 L" (lakh), or "₹ 1.25 Cr" (crore) from 1 crore up. */
+export const lakhOrCrore = (n: number): string =>
+  n >= 1e7 ? "₹ " + (n / 1e7).toFixed(2).replace(/\.?0+$/, "") + " Cr" : "₹ " + (n / 1e5).toFixed(1).replace(/\.0$/, "") + " L";
+
+/** "1,200 sq ft". */
+export const sqft = (n: number): string => num(n) + " sq ft";

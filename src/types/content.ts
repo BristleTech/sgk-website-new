@@ -145,3 +145,33 @@ export type Testimonial = {
 
 export type FaqCategory = "Buying" | "Loans" | "Legal" | "Site visits" | "NRI";
 export type Faq = { category: FaqCategory; q: string; a: string; showOnHome: boolean };
+
+/** A place shown on the layout explorer's aerial view. */
+export type Landmark = {
+  name: string;
+  icon: string;
+  /** "amenity" = inside the layout (blue label); otherwise a nearby place (orange label). */
+  type?: "amenity";
+  km?: number;
+  /** Drive time in minutes. */
+  min?: number;
+  note?: string;
+  /** Where the dot sits in the aerial scene, in % across and % down. */
+  x?: number;
+  y?: number;
+  /** "park" places the dot on the layout's park instead of x/y. */
+  anchor?: "park";
+};
+
+/**
+ * What a signed-out visitor may see about a plot: its number and status only.
+ * Price, size and facing stay on the server (later enforced by Supabase row-level security).
+ */
+export type PublicPlot = Pick<Plot, "no" | "status">;
+
+export const PLOT_STATUS_LABEL: Record<PlotStatus, string> = {
+  available: "Available",
+  hold: "Hold",
+  booked: "Booked",
+  sold: "Sold",
+};

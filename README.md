@@ -62,7 +62,7 @@ through `@theme` (for example `bg-surface`, `text-muted`, `border-line`, `bg-bra
 ## Build stages
 
 - [x] 1. Project setup, theme, header, footer and Home page
-- [ ] 2. Projects list, project detail and plot layout explorer
+- [x] 2. Projects list, project detail and plot layout explorer
 - [ ] 3. Calculators and forms
 - [ ] 4. All remaining pages
 

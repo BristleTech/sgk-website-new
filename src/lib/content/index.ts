@@ -7,10 +7,22 @@
 import "server-only";
 import { faqs } from "@/data/faqs";
 import { homeContent } from "@/data/home";
+import { landmarks } from "@/data/landmarks";
 import { plots, projects } from "@/data/projects";
 import { siteSettings } from "@/data/site";
 import { testimonials } from "@/data/testimonials";
-import type { Faq, HomeContent, Plot, Project, ProjectSummary, SiteSettings, Testimonial } from "@/types/content";
+import type {
+  Faq,
+  HomeContent,
+  Landmark,
+  Plot,
+  PlotStatus,
+  Project,
+  ProjectSummary,
+  PublicPlot,
+  SiteSettings,
+  Testimonial,
+} from "@/types/content";
 
 export async function getSiteSettings(): Promise<SiteSettings> {
   return siteSettings;
@@ -47,6 +59,36 @@ export async function getFeaturedProject(): Promise<ProjectSummary | null> {
 
 export async function getPlots(projectId: string): Promise<Plot[]> {
   return plots.filter((p) => p.projectId === projectId);
+}
+
+/** Every plot of every project (the projects list uses it for the price and size filters). */
+export async function getAllPlots(): Promise<Plot[]> {
+  return plots;
+}
+
+/**
+ * Plots as a signed-out visitor may see them: number and status only.
+ * The layout explorer receives only this, so prices never reach the browser.
+ */
+export async function getPublicPlots(projectId: string): Promise<PublicPlot[]> {
+  return plots.filter((p) => p.projectId === projectId).map(({ no, status }) => ({ no, status }));
+}
+
+/** How many plots of a project have each status. */
+export async function getPlotStatusCounts(projectId: string): Promise<Record<PlotStatus, number>> {
+  const counts: Record<PlotStatus, number> = { available: 0, hold: 0, booked: 0, sold: 0 };
+  for (const p of plots) if (p.projectId === projectId) counts[p.status]++;
+  return counts;
+}
+
+/** The smallest plot size (sq ft) in a project, or null when it has no plots yet. */
+export async function getSmallestPlotSqft(projectId: string): Promise<number | null> {
+  const own = plots.filter((p) => p.projectId === projectId);
+  return own.length ? Math.min(...own.map((p) => p.sqft)) : null;
+}
+
+export async function getLandmarks(projectId: string): Promise<Landmark[]> {
+  return landmarks[projectId] ?? [];
 }
 
 export async function getTestimonials(): Promise<Testimonial[]> {
