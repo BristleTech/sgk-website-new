@@ -1,0 +1,144 @@
+// Content types for the public website.
+// Each type matches one table (or JSON column) the Supabase database will provide later.
+
+export type NavLink = { label: string; href: string };
+export type NavItem = NavLink | { label: string; children: NavLink[] };
+
+export type SocialName = "Instagram" | "YouTube" | "Facebook" | "LinkedIn" | "WhatsApp" | "X";
+export type SocialLink = { name: SocialName; url: string; enabled: boolean };
+
+export type FooterColumn = { title: string; links: NavLink[] };
+
+export type SiteSettings = {
+  brand: string;
+  shortBrand: string;
+  logoTagline: string;
+  /** One-paragraph summary used in the footer and as the default meta description. */
+  tagline: string;
+  /** Display format, e.g. "+91 81225 44644". */
+  phone: string;
+  /** Digits only, for wa.me links. */
+  whatsapp: string;
+  email: string;
+  hrEmail: string;
+  investEmail: string;
+  office: { name: string; address: string; hours: string };
+  social: SocialLink[];
+  menu: NavItem[];
+  footerColumns: FooterColumn[];
+  logo: ImageAsset;
+};
+
+export type ImageAsset = { src: string; alt: string; width: number; height: number };
+
+export type HeroSlide = {
+  id: string;
+  title: string;
+  text: string;
+  /** A photo, or "plan" to draw the first project's layout instead. */
+  media: { kind: "image"; src: string; alt: string } | { kind: "plan" };
+};
+
+export type TrustPoint = { title: string; text: string };
+
+export type ToolTeaser = { icon: string; title: string; text: string; href: string };
+
+export type StatIcon = "project" | "family" | "plot" | "area";
+export type HomeStat = { label: string; value: number; suffix: string; icon: StatIcon };
+
+export type FeaturedSlide =
+  | { kind: "video"; src: string; poster: string; caption: string }
+  | { kind: "image"; src: string; caption: string };
+
+export type HomeContent = {
+  heroIntervalSecs: number;
+  heroSlides: HeroSlide[];
+  trustTitle: string;
+  trustIntro: string;
+  trust: TrustPoint[];
+  featuredSlides: FeaturedSlide[];
+  featuredImageSecs: number;
+  tools: ToolTeaser[];
+  stats: HomeStat[];
+  testimonialsTitle: string;
+};
+
+export type ProjectStatus = "ongoing" | "upcoming" | "completed" | "sold out";
+export type Approval = "DTCP" | "BMRDA" | "RERA";
+
+export type StoryBlock =
+  | { type: "text"; title: string; body: string }
+  | { type: "stats"; items: [value: string, label: string][] }
+  | { type: "quote"; text: string; by: string }
+  | { type: "list"; title: string; items: string[] }
+  | { type: "image"; caption: string; src: string };
+
+export type GalleryItem =
+  | { type: "image"; caption: string; src: string }
+  | { type: "youtube"; caption: string; src: string; url: string }
+  | { type: "pano"; caption: string; src: string };
+
+export type Project = {
+  id: string;
+  slug: string;
+  name: string;
+  status: ProjectStatus;
+  location: string;
+  city: string;
+  state: string;
+  lat: number;
+  lng: number;
+  acres: number;
+  approval: Approval;
+  approvalNo: string;
+  rera: string;
+  isFeatured: boolean;
+  sortOrder: number;
+  /** Base hue for drawn layout art. */
+  hue: number;
+  tagline: string;
+  cover: ImageAsset;
+  storyBlocks: StoryBlock[];
+  /** [name, km away]; 0 means inside the layout. */
+  amenities: [name: string, km: number][];
+  connectivity: { place: string; km: number; bearing: number }[];
+  gallery: GalleryItem[];
+  documents: string[];
+};
+
+export type PlotStatus = "available" | "hold" | "booked" | "sold";
+export type Facing = "East" | "West" | "North" | "South" | "North-East" | "North-West";
+
+export type Plot = {
+  projectId: string;
+  no: number;
+  status: PlotStatus;
+  facing: Facing;
+  width: number;
+  depth: number;
+  sqft: number;
+  roadWidth: 30 | 40;
+  corner: boolean;
+  park: boolean;
+  ratePerSqft: number;
+  price: number;
+};
+
+/** A project with the plot figures the cards and filters need. */
+export type ProjectSummary = Project & {
+  totalPlots: number;
+  availablePlots: number;
+  fromRatePerSqft: number | null;
+};
+
+export type Testimonial = {
+  name: string;
+  place: string;
+  text: string;
+  /** YouTube link; empty shows "Video coming soon". */
+  videoUrl: string;
+  poster: string;
+};
+
+export type FaqCategory = "Buying" | "Loans" | "Legal" | "Site visits" | "NRI";
+export type Faq = { category: FaqCategory; q: string; a: string; showOnHome: boolean };

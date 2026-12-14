@@ -1,0 +1,92 @@
+# Verify before launch
+
+The design marks the items below as **sample** or **placeholder** content. Each one must be
+checked by SGK (and legal text by a lawyer) before the site goes live.
+
+"File" shows where the value lives in this project. Items for pages built in later stages
+are listed now, so nothing is missed; their file is created in that stage.
+
+## 1. Project approvals and RERA
+
+| Project | Item | Current sample value | File |
+|---|---|---|---|
+| Timmiri Township | DTCP approval number | `DTCP/SAMPLE/2024/112` | `src/data/projects.ts` |
+| Timmiri Township | RERA number | none | `src/data/projects.ts` |
+| Chintamani Layout | BMRDA approval number | `BMRDA/SAMPLE/2025/014` | `src/data/projects.ts` |
+| Chintamani Layout | RERA number | `PRM/KA/RERA/1250/SAMPLE/0001` | `src/data/projects.ts` |
+| Near Vemu College | Approval type and number | `DTCP`, no number | `src/data/projects.ts` |
+| Gudimallam Airport Venture | Approval type and number | `DTCP`, no number | `src/data/projects.ts` |
+| All projects | "Sanctioned DTCP layout" and other "Merits" claims | as written | `src/data/projects.ts` |
+| All projects | Document list (title deed, EC, brochure, RERA certificate) | names only, no files | `src/data/projects.ts` |
+| FAQ | "Each project page shows its DTCP or BMRDA approval number, and the RERA number with a QR code" | as written | `src/data/faqs.ts` |
+
+## 2. Prices and plot inventory
+
+| Item | Current sample value | File |
+|---|---|---|
+| Base rate per sq ft | Timmiri ₹1,850 · Chintamani ₹3,200 · Vemu ₹1,500 · Gudimallam ₹2,200 | `src/data/projects.ts` (`rates`) |
+| Corner and park-facing extra | +₹150 and +₹100 per sq ft | `src/data/projects.ts` |
+| Plot count, sizes, facing, road width, status | Generated sample: 40 plots each for Timmiri and Chintamani; 35 plots (20 available) for Vemu and Gudimallam | `src/data/projects.ts` (`generateSamplePlots`) |
+| "from ₹ … /sqft" and "N of M plots available" on cards | Worked out from the sample plots | `src/lib/content/index.ts` |
+| Project story numbers | Timmiri "3 towers, 40 ft main road, 2 parks"; Vemu "35 plots, 20 available" | `src/data/projects.ts` |
+| Amenity and connectivity distances (km) | as written | `src/data/projects.ts` |
+| Map coordinates (lat/lng) | approximate | `src/data/projects.ts` |
+
+## 3. Calculator rates (stage 3)
+
+| Item | Current sample value |
+|---|---|
+| Stamp duty / registration | Karnataka 5.6% / 1% · Andhra Pradesh 5% / 1% · Tamil Nadu 7% / 2% |
+| Development charge | Karnataka ₹150/sq ft · AP and TN ₹120/sq ft, with 18% GST |
+| Legal fee | Karnataka ₹15,000 · AP and TN ₹12,000 |
+| Premiums | Corner 5% · Park 3% · East facing 2% |
+| Loan defaults | 8.75% for 15 years, ₹2,00,000 down payment, source "Indicative rates from SGK partner banks", updated 1 Nov 2026 |
+| Area rates (pincode lookup) | Guidance and market rates and the 2024–2026 trend for Hoskote, Malur, Whitefield, KR Puram, Devanahalli, Chittoor; sources "State registration department" and "SGK sales desk survey" |
+| Price analysis | Yearly growth 6% to 11%, past sale rates per project, and its disclaimer text |
+| Partner commission | 1.5%, "Paid after the buyer's sale agreement is signed" |
+
+## 4. Home page figures
+
+| Item | Current value | File |
+|---|---|---|
+| Stats | 5+ years · 600+ happy customers · 700+ active channel partners · 100+ in-house professionals | `src/data/home.ts` |
+| "Over 6,000 families and investors" | In the design's backup hero text; not shown on the site. It conflicts with "600+ happy customers" | – |
+| Hero slide claims | "Compound walls, a staffed gate and CCTV from day one", "under an hour from Bengaluru", "Roads, drains and street lights are built before registration", "Free site visits every day", "Pick-up from Hoskote or Bengaluru" | `src/data/home.ts` |
+| Trust text | Says "across Andhra Pradesh and Tamil Nadu", while the tagline lists four states | `src/data/home.ts` |
+| Featured banner captions | "Garden City walkthrough" / "Garden City entrance gate" on the Timmiri card: check that the video and photo really show this project | `src/data/home.ts` |
+
+## 5. Testimonials
+
+| Item | Current value | File |
+|---|---|---|
+| Krishna, Rajesh, Kavitha: names, places, quotes | from the live site: confirm each customer agreed to be shown | `src/data/testimonials.ts` |
+| YouTube links | `SGKsample01`, `SGKsample02`, `SGKsample03` are **fake IDs**: pressing play shows a YouTube error until real links are added | `src/data/testimonials.ts` |
+| Poster photos | stock photos `tm-1.jpg` to `tm-3.jpg`, not the real customers | `public/img` |
+| About page quote (stage 4) | Krishna's quote reused | – |
+
+## 6. Legal text (stage 4): needs a lawyer's review
+
+| Page | Sample wording dated |
+|---|---|
+| Privacy policy | 11 Dec 2026 |
+| Terms of use | 11 Dec 2026 |
+| RERA disclaimer | 24 Nov 2026 |
+
+The design's own note: "Sample wording: have it checked by your lawyer before launch."
+
+## 7. Other placeholders
+
+| Item | Current value | File |
+|---|---|---|
+| LinkedIn link | `https://www.linkedin.com/` (generic) | `src/data/site.ts` |
+| X (Twitter) link | `https://x.com/` (hidden) | `src/data/site.ts` |
+| Photos | All hero, project, gallery, about, office and partner photos are Unsplash stock images | `public/img` |
+| Gallery "Drone walkthrough" link | `https://www.youtube.com/` | `src/data/projects.ts` |
+| Partner explainer videos (stage 4) | `SGKgrowvid1`, `SGKchanvid1`, `SGKstravid1` are fake IDs | – |
+| Partner registration URLs (stage 4) | `growthpartner.shrigurukeshavprojects.com`, `channel.sgkprojects.in/register`, `strategic.sgkprojects.in/register`: check they exist | – |
+| Partner logos (stage 4) | "Partner bank 1–4", "Channel partner A–B" | – |
+| Branch offices (stage 4) | Only city names; street addresses, hours, phones and map links still to come from SGK; every branch uses the head-office phone | – |
+| Careers (stage 4) | 3 jobs and 2 internships, with duties, are sample openings | – |
+| Insights (stage 4) | 3 articles, including "rates rose about 11% this year", are sample text | – |
+| Site-visit slots (stage 3) | Weekday slots, capacity 2, blackout dates 26 Nov, 25 Dec, 1 Jan | – |
+| Forms | Every form shows a "Demo form" notice and sends nothing. Remove the notice when forms are connected to Supabase | `src/components/forms/DemoNotice.tsx` |

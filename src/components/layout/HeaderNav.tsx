@@ -1,0 +1,184 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { buttonClass } from "@/components/ui/Button";
+import { IconButton } from "@/components/ui/IconButton";
+import { cn } from "@/lib/cn";
+import type { NavItem, NavLink } from "@/types/content";
+import { ThemeToggle } from "./ThemeToggle";
+
+const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
+const hasChildren = (m: NavItem): m is { label: string; children: NavLink[] } => "children" in m;
+
+const navLink =
+  "whitespace-nowrap rounded-lg px-[9px] py-2 font-body text-sm font-medium leading-[1.6] text-fg no-underline transition-colors hover:bg-accent-soft hover:text-accent";
+const navLinkOn = "bg-accent-soft text-accent";
+
+/** Desktop menu with dropdowns, action buttons, and the mobile menu (below 1240 px). */
+export function HeaderNav({ menu }: { menu: NavItem[] }) {
+  const path = usePathname();
+  const [openDropdown, setOpenDropdown] = useState<number | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+
+  // Close the open dropdown on outside click or Escape.
+  useEffect(() => {
+    if (openDropdown === null) return;
+    const onDown = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setOpenDropdown(null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenDropdown(null);
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [openDropdown]);
+
+  // Following a link closes the menus.
+  const closeOnLink = (e: MouseEvent) => {
+    if ((e.target as HTMLElement).closest("a")) {
+      setOpenDropdown(null);
+      setMobileOpen(false);
+    }
+  };
+
+  return (
+    <>
+      <nav ref={navRef} aria-label="Main" onClick={closeOnLink} className="hidden items-center gap-1 nav:flex">
+        {menu.map((m, i) => {
+          if (!hasChildren(m)) {
+            const on = isActive(path, m.href);
+            return (
+              <Link key={m.label} href={m.href} className={cn(navLink, on && navLinkOn)} aria-current={on ? "page" : undefined}>
+                {m.label}
+              </Link>
+            );
+          }
+          const open = openDropdown === i;
+          const on = m.children.some((c) => isActive(path, c.href));
+          return (
+            <div key={m.label} className="group relative">
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-haspopup="true"
+                onClick={() => setOpenDropdown(open ? null : i)}
+                className={cn(navLink, "inline-flex items-center gap-1 border-0 bg-transparent", (on || open) && navLinkOn)}
+              >
+                {m.label}
+                <span aria-hidden="true" className={cn("text-[11px] transition-transform", open && "rotate-180")}>
+                  ▾
+                </span>
+              </button>
+              <div
+                className={cn(
+                  "absolute left-0 top-full z-[60] min-w-[210px] gap-0.5 rounded-[10px] border border-line border-t-[3px] border-t-gold bg-surface p-1.5 shadow-card",
+                  "group-focus-within:grid [@media(hover:hover)]:group-hover:grid",
+                  open ? "grid" : "hidden",
+                )}
+              >
+                {m.children.map((c) => {
+                  const cOn = isActive(path, c.href);
+                  return (
+                    <Link
+                      key={c.href}
+                      href={c.href}
+                      aria-current={cOn ? "page" : undefined}
+                      className={cn(
+                        "rounded-lg px-2.5 py-2 text-sm font-medium text-fg no-underline hover:bg-accent-soft hover:text-accent",
+                        cOn && navLinkOn,
+                      )}
+                    >
+                      {c.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </nav>
+
+      <div className="flex items-center gap-2">
+        <Link href="/login" className={buttonClass("ghost", "sm", "max-nav:hidden")}>
+          Sign in
+        </Link>
+        <Link href="/visit" className={buttonClass("primary", "sm", "max-[520px]:hidden")}>
+          Book a visit
+        </Link>
+        <ThemeToggle className="max-[520px]:hidden" />
+        <IconButton
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setMobileOpen((v) => !v)}
+          className="nav:hidden"
+        >
+          <span aria-hidden="true">{mobileOpen ? "✕" : "☰"}</span>
+        </IconButton>
+      </div>
+
+      {mobileOpen && (
+        <nav
+          id="mobile-menu"
+          aria-label="Main"
+          onClick={closeOnLink}
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--hdr-h))] overflow-y-auto border-t border-line bg-surface pb-3.5 pt-2 shadow-card nav:hidden"
+        >
+          <div className="mx-auto max-w-header px-4">
+            {menu.map((m) =>
+              hasChildren(m) ? (
+                <details key={m.label} className="group/m border-b border-line" open={m.children.some((c) => isActive(path, c.href))}>
+                  <summary className="summary-plain flex cursor-pointer items-center justify-between px-1 py-2.5 font-medium text-fg">
+                    {m.label}
+                    <span aria-hidden="true" className="text-xs text-muted transition-transform group-open/m:rotate-180">
+                      ▾
+                    </span>
+                  </summary>
+                  {m.children.map((c) => (
+                    <Link
+                      key={c.href}
+                      href={c.href}
+                      className={cn(
+                        "block py-2 pl-[18px] pr-1 text-muted no-underline last:pb-3",
+                        isActive(path, c.href) && "font-semibold text-accent",
+                      )}
+                    >
+                      {c.label}
+                    </Link>
+                  ))}
+                </details>
+              ) : (
+                <Link
+                  key={m.label}
+                  href={m.href}
+                  className={cn(
+                    "block border-b border-line px-1 py-2.5 font-medium text-fg no-underline",
+                    isActive(path, m.href) && "font-semibold text-accent",
+                  )}
+                >
+                  {m.label}
+                </Link>
+              ),
+            )}
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <Link href="/login" className={buttonClass("ghost", "sm")}>
+                Sign in
+              </Link>
+              <Link href="/visit" className={buttonClass("primary", "sm")}>
+                Book a visit
+              </Link>
+              <ThemeToggle className="min-[521px]:hidden" />
+            </div>
+          </div>
+        </nav>
+      )}
+    </>
+  );
+}

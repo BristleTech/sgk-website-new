@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+/* Only scan the app source. The design export has its own class names that must not leak into the build. */
+@source not "../../design";
+
+/* dark: utilities apply when data-theme="dark" is set by the toggle, or when the system is dark and no light choice was saved. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Design tokens, taken from the design export (design/index.html).
+   Light values on :root, dark values for data-theme="dark" and for a
+   dark system theme when no choice was saved.
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --bg: #f2f6ec;
+  --surface: #ffffff;
+  --fg: #1b221c;
+  --muted: #5d675f;
+  --line: #d9ddd4;
+  --accent: #2e5a18;
+  --accent-ink: #ffffff;
+  --accent-soft: #e4eddc;
+  --gold: #c98f00;
+  --gold-2: #e0a800;
+  --gold-soft: #fff1cc;
+  --gold-ink: #1b1400;
+  --lock: #8a6200;
+  --lock-soft: #fff3d6;
+  --brand: #1f4a14;
+  --brand-deep: #13310c;
+  --tint: #e9f1df;
+  --hero-bg: #1d2a16;
+  --hero-fg: #f3f6ef;
+  --paper: #fbf8ef;
+  --paper-ink: #2a2418;
+  --st-available: #4f8f2e;
+  --st-hold: #d49a00;
+  --st-booked: #8a8f8a;
+  --st-sold: #b3261e;
+  --shadow: 0 8px 30px rgba(20, 30, 15, 0.12);
+  --lift: 0 14px 30px rgba(19, 49, 12, 0.16);
+  --hdr-h: 96px;
+}
+
+@media (max-width: 520px) {
+  :root {
+    --hdr-h: 74px;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121613;
+  --surface: #1a201b;
+  --fg: #e7ece5;
+  --muted: #9aa59c;
+  --line: #2f3830;
+  --accent: #8fc46b;
+  --accent-ink: #0f1a0a;
+  --accent-soft: #223019;
+  --gold: #f2ae00;
+  --gold-2: #f2b600;
+  --gold-soft: #3a2f10;
+  --gold-ink: #1b1400;
+  --lock: #f2c14e;
+  --lock-soft: #33290f;
+  --brand: #24501a;
+  --brand-deep: #0d1a09;
+  --tint: #151c14;
+  --hero-bg: #0c120a;
+  --hero-fg: #eef3ea;
+  --paper: #23251c;
+  --paper-ink: #ece6d6;
+  --st-available: #74b84c;
+  --st-hold: #f2ae00;
+  --st-booked: #9aa09a;
+  --st-sold: #e0675e;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  --lift: 0 14px 30px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121613;
+    --surface: #1a201b;
+    --fg: #e7ece5;
+    --muted: #9aa59c;
+    --line: #2f3830;
+    --accent: #8fc46b;
+    --accent-ink: #0f1a0a;
+    --accent-soft: #223019;
+    --gold: #f2ae00;
+    --gold-2: #f2b600;
+    --gold-soft: #3a2f10;
+    --gold-ink: #1b1400;
+    --lock: #f2c14e;
+    --lock-soft: #33290f;
+    --brand: #24501a;
+    --brand-deep: #0d1a09;
+    --tint: #151c14;
+    --hero-bg: #0c120a;
+    --hero-fg: #eef3ea;
+    --paper: #23251c;
+    --paper-ink: #ece6d6;
+    --st-available: #74b84c;
+    --st-hold: #f2ae00;
+    --st-booked: #9aa09a;
+    --st-sold: #e0675e;
+    --shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    --lift: 0 14px 30px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Tailwind theme: every colour, font and shadow above becomes a utility (bg-surface, text-muted, font-display, shadow-lift, ...). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-gold: var(--gold);
+  --color-gold-2: var(--gold-2);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-ink: var(--gold-ink);
+  --color-lock: var(--lock);
+  --color-lock-soft: var(--lock-soft);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-tint: var(--tint);
+  --color-hero-bg: var(--hero-bg);
+  --color-hero-fg: var(--hero-fg);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-st-available: var(--st-available);
+  --color-st-hold: var(--st-hold);
+  --color-st-booked: var(--st-booked);
+  --color-st-sold: var(--st-sold);
+  --color-whatsapp: #25d366;
+
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-script: var(--font-dancing-script), "Segoe Script", "Brush Script MT", cursive;
+
+  --shadow-card: var(--shadow);
+  --shadow-lift: var(--lift);
+
+  --radius-card: 14px;
+  --container-site: 1200px;
+  --container-header: 1360px;
+  --breakpoint-nav: 1240px;
+}
+
+/* ---------------------------------------------------------------------------
+   Base element styles (design: body 15px/1.6 Inter, headings in Sora).
+   --------------------------------------------------------------------------- */
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+  html {
+    scroll-padding-top: calc(var(--hdr-h) + 12px);
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font: 15px/1.6 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: var(--accent);
+    text-decoration-line: underline;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    margin: 0;
+    line-height: 1.2;
+  }
+  h1 {
+    font-size: clamp(28px, 6vw, 46px);
+    font-weight: 700;
+  }
+  h2 {
+    font-size: clamp(22px, 4vw, 28px);
+    font-weight: 600;
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Small shared pieces that are awkward as utilities.
+   --------------------------------------------------------------------------- */
+@layer components {
+  /* Gold bar under section headings (design: 52 x 4 px). */
+  .heading-bar::after {
+    content: "";
+    display: block;
+    width: 52px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--gold);
+    margin-top: 10px;
+  }
+
+  /* Hide the native disclosure marker on <summary>. */
+  .summary-plain {
+    list-style: none;
+  }
+  .summary-plain::-webkit-details-marker {
+    display: none;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Sections fade up as they scroll into view (CSS only; skipped where unsupported or with reduced motion). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,32 @@
+/** "₹ 1,850" in Indian digit grouping. */
+export const inr = (n: number): string => "₹ " + Math.round(n).toLocaleString("en-IN");
+
+/** Plain number in Indian digit grouping. */
+export const num = (n: number): string => Math.round(n).toLocaleString("en-IN");
+
+/** wa.me link with a pre-filled message. */
+export const whatsappLink = (digits: string, message: string): string =>
+  `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+
+/** "tel:" link from a display phone number. */
+export const telLink = (phone: string): string => "tel:" + phone.replace(/[^\d+]/g, "");
+
+/** Keeps the digits and drops a leading 91 country code. */
+export const cleanMobile = (value: string): string => value.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+
+/** A 10-digit Indian mobile number (starts with 6 to 9). */
+export const isValidMobile = (digits: string): boolean => /^[6-9]\d{9}$/.test(digits);
+
+/** The 11-character video ID from a YouTube watch, youtu.be, shorts or embed link. */
+export function youTubeId(url: string): string | null {
+  const m = url.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/)([\w-]{11})(?:[?&#/]|$)/);
+  return m?.[1] ?? null;
+}
+
+export const initials = (name: string): string =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? "")
+    .join("");
