@@ -42,7 +42,8 @@ are listed now, so nothing is missed; their file is created in that stage.
 | Premiums | Corner 5% · Park 3% · East facing 2% |
 | Loan defaults | 8.75% for 15 years, ₹2,00,000 down payment, source "Indicative rates from SGK partner banks", updated 1 Nov 2026 |
 | Area rates (pincode lookup) | Guidance and market rates and the 2024–2026 trend for Hoskote, Malur, Whitefield, KR Puram, Devanahalli, Chittoor; sources "State registration department" and "SGK sales desk survey" |
-| Price analysis | Yearly growth 6% to 11%, past sale rates per project, and its disclaimer text |
+| Price analysis | Behind sign-in, so only a locked preview shows for now. When sign-in is built: yearly growth 6% to 11%, past sale rates per project, and its disclaimer text |
+| All calculator data | `src/data/tools.ts` |
 | Partner commission | 1.5%, "Paid after the buyer's sale agreement is signed" |
 
 ## 4. Home page figures

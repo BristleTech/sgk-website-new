@@ -63,7 +63,7 @@ through `@theme` (for example `bg-surface`, `text-muted`, `border-line`, `bg-bra
 
 - [x] 1. Project setup, theme, header, footer and Home page
 - [x] 2. Projects list, project detail and plot layout explorer
-- [ ] 3. Calculators and forms
+- [x] 3. Calculators and forms
 - [ ] 4. All remaining pages
 
 Until a stage is done, its menu links open the "Page not found" page.

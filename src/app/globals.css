@@ -45,6 +45,8 @@
   --gold-ink: #1b1400;
   --lock: #8a6200;
   --lock-soft: #fff3d6;
+  --acct: #2b5689;
+  --admin: #7a2d2d;
   --brand: #1f4a14;
   --brand-deep: #13310c;
   --tint: #e9f1df;
@@ -83,6 +85,8 @@
   --gold-ink: #1b1400;
   --lock: #f2c14e;
   --lock-soft: #33290f;
+  --acct: #9cc0ef;
+  --admin: #f0a8a0;
   --brand: #24501a;
   --brand-deep: #0d1a09;
   --tint: #151c14;
@@ -115,6 +119,8 @@
     --gold-ink: #1b1400;
     --lock: #f2c14e;
     --lock-soft: #33290f;
+  --acct: #9cc0ef;
+  --admin: #f0a8a0;
     --brand: #24501a;
     --brand-deep: #0d1a09;
     --tint: #151c14;
@@ -147,6 +153,8 @@
   --color-gold-ink: var(--gold-ink);
   --color-lock: var(--lock);
   --color-lock-soft: var(--lock-soft);
+  --color-acct: var(--acct);
+  --color-admin: var(--admin);
   --color-brand: var(--brand);
   --color-brand-deep: var(--brand-deep);
   --color-tint: var(--tint);

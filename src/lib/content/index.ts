@@ -11,7 +11,12 @@ import { landmarks } from "@/data/landmarks";
 import { plots, projects } from "@/data/projects";
 import { siteSettings } from "@/data/site";
 import { testimonials } from "@/data/testimonials";
+import { areaRates, areaRateSources, calcSettings, visitSlots } from "@/data/tools";
 import type {
+  AreaRate,
+  AreaRateSources,
+  CalcSettings,
+  VisitSlots,
   Faq,
   HomeContent,
   Landmark,
@@ -97,4 +102,16 @@ export async function getTestimonials(): Promise<Testimonial[]> {
 
 export async function getFaqs(options: { homeOnly?: boolean } = {}): Promise<Faq[]> {
   return options.homeOnly ? faqs.filter((f) => f.showOnHome) : faqs;
+}
+
+export async function getCalcSettings(): Promise<CalcSettings> {
+  return calcSettings;
+}
+
+export async function getAreaRates(): Promise<{ rates: AreaRate[]; sources: AreaRateSources }> {
+  return { rates: areaRates, sources: areaRateSources };
+}
+
+export async function getVisitSlots(): Promise<VisitSlots> {
+  return visitSlots;
 }

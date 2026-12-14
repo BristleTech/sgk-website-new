@@ -175,3 +175,48 @@ export const PLOT_STATUS_LABEL: Record<PlotStatus, string> = {
   booked: "Booked",
   sold: "Sold",
 };
+
+/** Charges per state used by the land price calculator. */
+export type StateCharges = {
+  stampDutyPct: number;
+  registrationPct: number;
+  developmentPerSqft: number;
+  legalFee: number;
+  gstPctOnDevelopment: number;
+};
+
+export type CalcSettings = {
+  states: Record<string, StateCharges>;
+  premiums: { cornerPct: number; parkPct: number; eastPct: number };
+  /** Default loan terms. downOptions = the down payments (₹) a visitor can pick. */
+  loan: { ratePct: number; years: number; downAmount: number; downOptions: number[] };
+  source: string;
+  /** ISO date, e.g. "2026-11-01". */
+  updated: string;
+};
+
+/** Land rates for one area, each figure with its source (see AreaRateSources). */
+export type AreaRate = {
+  pincode: string;
+  area: string;
+  district: string;
+  state: string;
+  lat: number;
+  lng: number;
+  /** Government guidance value, ₹ per sq ft. */
+  guidance: number;
+  marketLow: number;
+  marketHigh: number;
+  /** [year, average market ₹/sq ft]. */
+  trend: [year: number, rate: number][];
+};
+
+export type RateSource = { source: string; updated: string };
+export type AreaRateSources = { guidance: RateSource; market: RateSource; trend: RateSource };
+
+/** Site-visit times: by weekday (0 = Sunday), visitors per slot, and closed dates. */
+export type VisitSlots = {
+  capacity: number;
+  byWeekday: Record<number, string[]>;
+  blackout: string[];
+};

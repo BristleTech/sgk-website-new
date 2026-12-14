@@ -5,10 +5,10 @@
  */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ButtonLink } from "@/components/ui/Button";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PageShell } from "@/components/ui/PageShell";
+import { SignInGate } from "@/components/ui/SignInGate";
 import { getProjectBySlug, getProjects } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,13 +33,7 @@ export default async function DocumentsPage({ params }: Props) {
         <Breadcrumbs items={[{ label: p.name, href: `/projects/${p.slug}` }, { label: "Documents" }]} />
         <PageHeader title="Documents" />
       </div>
-      <div className="grid gap-2.5 rounded-card border-[1.5px] border-lock bg-lock-soft p-[18px] text-fg">
-        <b className="text-lock">🔒 Sign in to see project documents</b>
-        <p className="text-[13.5px] text-muted">Sign in with a code sent to your email. You&apos;ll come straight back here.</p>
-        <ButtonLink href={`/login?next=${encodeURIComponent(here)}`} variant="gold" className="w-max">
-          Sign in
-        </ButtonLink>
-      </div>
+      <SignInGate what="project documents" next={here} />
     </PageShell>
   );
 }
