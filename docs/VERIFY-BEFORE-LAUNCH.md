@@ -63,11 +63,11 @@ are listed now, so nothing is missed; their file is created in that stage.
 | Krishna, Rajesh, Kavitha: names, places, quotes | from the live site: confirm each customer agreed to be shown | `src/data/testimonials.ts` |
 | YouTube links | `SGKsample01`, `SGKsample02`, `SGKsample03` are **fake IDs**: pressing play shows a YouTube error until real links are added | `src/data/testimonials.ts` |
 | Poster photos | stock photos `tm-1.jpg` to `tm-3.jpg`, not the real customers | `public/img` |
-| About page quote (stage 4) | Krishna's quote reused | – |
+| About page quote | Krishna's quote reused | `src/data/testimonials.ts` (first entry) |
 
-## 6. Legal text (stage 4): needs a lawyer's review
+## 6. Legal text: needs a lawyer's review
 
-| Page | Sample wording dated |
+| Page | Sample wording dated (file: `src/data/company.ts`) |
 |---|---|
 | Privacy policy | 11 Dec 2026 |
 | Terms of use | 11 Dec 2026 |
@@ -83,13 +83,13 @@ The design's own note: "Sample wording: have it checked by your lawyer before la
 | X (Twitter) link | `https://x.com/` (hidden) | `src/data/site.ts` |
 | Photos | All hero, project, gallery, about, office and partner photos are Unsplash stock images | `public/img` |
 | Gallery "Drone walkthrough" link | `https://www.youtube.com/` | `src/data/projects.ts` |
-| Partner explainer videos (stage 4) | `SGKgrowvid1`, `SGKchanvid1`, `SGKstravid1` are fake IDs | – |
-| Partner registration URLs (stage 4) | `growthpartner.shrigurukeshavprojects.com`, `channel.sgkprojects.in/register`, `strategic.sgkprojects.in/register`: check they exist | – |
-| Partner logos (stage 4) | "Partner bank 1–4", "Channel partner A–B" | – |
-| Branch offices (stage 4) | Only city names; street addresses, hours, phones and map links still to come from SGK; every branch uses the head-office phone | – |
-| Careers (stage 4) | 3 jobs and 2 internships, with duties, are sample openings | – |
-| Insights (stage 4) | 3 articles, including "rates rose about 11% this year", are sample text | – |
-| Site-visit slots (stage 3) | Weekday slots, capacity 2, blackout dates 26 Nov, 25 Dec, 1 Jan | – |
+| Partner explainer videos | The design had fake YouTube IDs (`SGKgrowvid1` etc.). They were removed, so each partner page shows a photo with "Video coming soon" until real links go in `video` | `src/data/company.ts` |
+| Partner registration URLs | `growthpartner.shrigurukeshavprojects.com`, `channel.sgkprojects.in/register`, `strategic.sgkprojects.in/register`: check they exist | `src/data/company.ts` |
+| Partner logos | "Partner bank 1–4", "Channel partner A–B" | `src/data/company.ts` |
+| Branch offices | Only city names; street addresses, hours, phones and map links still to come from SGK; every branch uses the head-office phone; branch photos are stock images rotated across branches; the map is a drawing that opens Google Maps | `src/data/company.ts` |
+| Careers | 3 jobs and 2 internships, with duties, are sample openings | `src/data/company.ts` |
+| Insights | 3 articles, including "rates rose about 11% this year", are sample text; author names "SGK research desk" / "SGK legal team" | `src/data/company.ts` |
+| Site-visit slots (stage 3) | Weekday slots, capacity 2, blackout dates 26 Nov, 25 Dec, 1 Jan | `src/data/tools.ts` |
 | Forms | Every form shows a "Demo form" notice and sends nothing. Remove the notice when forms are connected to Supabase | `src/components/forms/DemoNotice.tsx` |
 | Landmarks on the layout explorer (stage 2) | Names, distances and drive times (e.g. "Engineering College 6.2 km, 13 min") are sample values, and their positions on the picture are approximate | `src/data/landmarks.ts` |
 | Project connectivity and amenities (stage 2) | Distances such as "Chennai 110 km" and amenity names are sample values | `src/data/projects.ts` |
@@ -97,3 +97,8 @@ The design's own note: "Sample wording: have it checked by your lawyer before la
 | Project documents list (stage 2) | Document names are samples. Every visitor sees "Sign in to view", because sign-in is not built yet | `src/data/projects.ts` |
 | "Live" plot availability wording (stage 2) | The projects page says "live plot availability", but plot statuses are sample data until Supabase is connected | `src/app/projects/page.tsx` |
 | Brochure download (stage 2) | Shows a placeholder message; no PDF yet | `src/components/projects/LayoutExplorer.tsx` |
+| About book (stage 4) | Eight pages of company story ("since 2022", "four states", values text) taken from the design | `src/data/company.ts` |
+| MD's Note (stage 4) | Message, name "Sri Arani Shivakumar", title "Founder and Managing Director", photo and signature image: confirm with the MD | `src/data/company.ts` |
+| JD / JV and investment text (stage 4) | Promises such as "Our team visits your land within a week", "Quarterly updates", investment ranges | `src/data/company.ts` |
+| Sign-in (stage 4) | `/login` is a demo: it explains that sign-in is not available yet. Investor deck, documents and price analysis stay locked | `src/components/auth/LoginForm.tsx` |
+| Form reply promises (stage 4) | Success texts such as "reply within one working day" and "within 2 working days" | the page that shows each form |

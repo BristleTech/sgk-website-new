@@ -5,6 +5,7 @@
 // src/lib/supabase/server.ts). Pages and components do not need to change,
 // because the return types stay the same.
 import "server-only";
+import { aboutPages, branches, careersIntro, insights, jobs, legalPages, mdNote, opportunities, partnerLogos, partnerTypes } from "@/data/company";
 import { faqs } from "@/data/faqs";
 import { homeContent } from "@/data/home";
 import { landmarks } from "@/data/landmarks";
@@ -13,6 +14,14 @@ import { siteSettings } from "@/data/site";
 import { testimonials } from "@/data/testimonials";
 import { areaRates, areaRateSources, calcSettings, visitSlots } from "@/data/tools";
 import type {
+  AboutPage,
+  Branch,
+  Insight,
+  Job,
+  LegalPage,
+  MdNote,
+  Opportunity,
+  PartnerType,
   AreaRate,
   AreaRateSources,
   CalcSettings,
@@ -114,4 +123,50 @@ export async function getAreaRates(): Promise<{ rates: AreaRate[]; sources: Area
 
 export async function getVisitSlots(): Promise<VisitSlots> {
   return visitSlots;
+}
+
+export async function getAboutPages(): Promise<AboutPage[]> {
+  return aboutPages;
+}
+
+export async function getMdNote(): Promise<MdNote> {
+  return mdNote;
+}
+
+export async function getPartnerTypes(): Promise<PartnerType[]> {
+  return partnerTypes;
+}
+
+export async function getPartnerType(slug: string): Promise<PartnerType | null> {
+  return partnerTypes.find((t) => t.slug === slug) ?? null;
+}
+
+export async function getPartnerLogos(): Promise<string[]> {
+  return partnerLogos;
+}
+
+export async function getOpportunities(): Promise<Opportunity[]> {
+  return opportunities;
+}
+
+/** Open jobs and internships only (closed ones stay in the admin). */
+export async function getOpenJobs(): Promise<Job[]> {
+  return jobs.filter((j) => j.isOpen);
+}
+
+export async function getCareersIntro(): Promise<[string, string][]> {
+  return careersIntro;
+}
+
+export async function getLegalPage(slug: LegalPage["slug"]): Promise<LegalPage | null> {
+  return legalPages.find((p) => p.slug === slug) ?? null;
+}
+
+export async function getBranches(): Promise<Branch[]> {
+  return branches;
+}
+
+/** Published articles, newest first. */
+export async function getInsights(): Promise<Insight[]> {
+  return [...insights].sort((a, b) => b.date.localeCompare(a.date));
 }

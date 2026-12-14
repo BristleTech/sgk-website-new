@@ -42,3 +42,10 @@ export const lakhOrCrore = (n: number): string =>
 
 /** "1,200 sq ft". */
 export const sqft = (n: number): string => num(n) + " sq ft";
+
+/** Minutes to read a text at 200 words a minute (at least 1). */
+export const readMinutes = (text: string): number => Math.max(1, Math.ceil(text.trim().split(/\s+/).length / 200));
+
+/** "2026-11-12" -> "12 Nov 2026". */
+export const shortDate = (iso: string): string =>
+  new Date(iso + "T00:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });

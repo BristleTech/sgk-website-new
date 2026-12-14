@@ -220,3 +220,87 @@ export type VisitSlots = {
   byWeekday: Record<number, string[]>;
   blackout: string[];
 };
+
+/** One page of the About "book": a picture on the left, title and text on the right. */
+export type AboutPage = {
+  title: string;
+  /** One paragraph, or several lines that show as a bullet list. */
+  text: string;
+  image: { src: string; alt: string };
+};
+
+export type MdNote = {
+  title: string;
+  name: string;
+  designation: string;
+  /** Paragraphs separated by a blank line. */
+  message: string;
+  photo: string;
+  signatureImage: string;
+};
+
+export type PartnerType = {
+  slug: string;
+  name: string;
+  intro: string;
+  /** YouTube link; empty shows "Video coming soon". */
+  video: string;
+  photo: string;
+  registerUrl: string;
+  faqs: { q: string; a: string }[];
+};
+
+export type Opportunity = {
+  slug: "jd-jv" | "investment";
+  name: string;
+  title: string;
+  intro: string;
+  whyTitle: string;
+  formTitle: string;
+  points: string[];
+  ranges?: string[];
+  types?: string[];
+};
+
+export type Job = {
+  slug: string;
+  kind: "job" | "internship";
+  title: string;
+  team: string;
+  location: string;
+  experience: string;
+  duration: string;
+  type: string;
+  isOpen: boolean;
+  description: string;
+  duties: string[];
+};
+
+export type LegalPage = { slug: "privacy" | "terms" | "rera-disclaimer"; title: string; updated: string; text: string };
+
+export type Branch = {
+  id: string;
+  head?: boolean;
+  name: string;
+  address: string;
+  hours: string;
+  phone: string;
+  email: string;
+  whatsapp: string;
+  /** Google Maps link; empty builds one from the address. */
+  mapsUrl: string;
+  photo: string;
+};
+
+export type Insight = {
+  slug: string;
+  title: string;
+  category: string;
+  /** ISO date. */
+  date: string;
+  author: string;
+  excerpt: string;
+  /** Paragraphs separated by a blank line. */
+  body: string;
+  image: string;
+};
