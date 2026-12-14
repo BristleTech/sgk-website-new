@@ -100,5 +100,9 @@ The design's own note: "Sample wording: have it checked by your lawyer before la
 | About book (stage 4) | Eight pages of company story ("since 2022", "four states", values text) taken from the design | `src/data/company.ts` |
 | MD's Note (stage 4) | Message, name "Sri Arani Shivakumar", title "Founder and Managing Director", photo and signature image: confirm with the MD | `src/data/company.ts` |
 | JD / JV and investment text (stage 4) | Promises such as "Our team visits your land within a week", "Quarterly updates", investment ranges | `src/data/company.ts` |
-| Sign-in (stage 4) | `/login` is a demo: it explains that sign-in is not available yet. Investor deck, documents and price analysis stay locked | `src/components/auth/LoginForm.tsx` |
+| Sign-in emails | Supabase's built-in email is for testing (a few emails an hour, team members only). Set up your own SMTP sender before launch; see docs/SUPABASE-SETUP.md step 8 | Supabase dashboard |
+| Sign-in email text | "Your SGK sign-in code" email wording | `supabase/templates/otp-code.html` |
+| Contact consent wording | "I agree to be contacted by SGK about my enquiry by phone, WhatsApp and email." (from the design): check with your lawyer, and link the privacy policy | `src/modules/auth/LoginForm.tsx` |
+| Locked content | Investor deck, project documents and price analysis still show "Sign in" to everyone, because their files and data aren't stored yet | – |
+| Staff module screens | Only Dashboard and Users are built; the other admin modules show "Coming in a later step" | `src/modules/admin/` |
 | Form reply promises (stage 4) | Success texts such as "reply within one working day" and "within 2 working days" | the page that shows each form |

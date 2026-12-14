@@ -2,17 +2,14 @@
  * ROOT LAYOUT: the frame around every page.
  *
  * It loads the four Google fonts (served from this site by next/font, no
- * request to Google at runtime), sets the page title and description, and
- * places the same header, footer and floating contact buttons on every page.
- * Each page's own content is rendered where {children} is.
+ * request to Google at runtime), sets the page title and description and the
+ * light/dark theme. The header and footer come from src/app/(site)/layout.tsx
+ * (public pages); the staff area has its own frame in src/app/admin/layout.tsx.
  */
 
 import type { Metadata, Viewport } from "next";
 import { Dancing_Script, Inter, JetBrains_Mono, Sora } from "next/font/google";
 import type { ReactNode } from "react";
-import { FloatingContact } from "@/components/layout/FloatingContact";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ThemeScript } from "@/components/layout/ThemeScript";
 import { getSiteSettings } from "@/lib/content";
 import { siteUrl } from "@/lib/site-url";
@@ -46,27 +43,13 @@ export const viewport: Viewport = {
   ],
 };
 
-export default async function RootLayout({ children }: { children: ReactNode }) {
-  const settings = await getSiteSettings();
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN" suppressHydrationWarning className={`${sora.variable} ${inter.variable} ${mono.variable} ${script.variable}`}>
       <head>
         <ThemeScript />
       </head>
-      <body>
-        <a
-          href="#main"
-          className="sr-only z-[100] rounded-lg bg-accent px-4 py-2 text-accent-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-        >
-          Skip to content
-        </a>
-        <SiteHeader settings={settings} />
-        <main id="main" className="min-h-[60vh]">
-          {children}
-        </main>
-        <SiteFooter settings={settings} />
-        <FloatingContact phone={settings.phone} whatsapp={settings.whatsapp} />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -18,6 +18,7 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { buttonClass } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/cn";
+import { useSignedIn } from "@/modules/auth/useSignedIn";
 import type { NavItem, NavLink } from "@/types/content";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -32,6 +33,8 @@ const navLinkOn = "bg-accent-soft text-accent";
 export function HeaderNav({ menu }: { menu: NavItem[] }) {
   // The current address, e.g. "/projects", to highlight the matching menu item.
   const path = usePathname();
+  // Signed in? Only changes the "Sign in" button text; access is checked on the server.
+  const signedIn = useSignedIn();
   // Which desktop dropdown is open (its position in the menu), or null for none.
   const [openDropdown, setOpenDropdown] = useState<number | null>(null);
   // Whether the phone/tablet menu panel is open.
@@ -125,8 +128,9 @@ export function HeaderNav({ menu }: { menu: NavItem[] }) {
       {/* BUTTONS ON THE RIGHT: Sign in (desktop only), Book a visit and the theme toggle
           (hidden on small phones; they move into the menu panel), and the menu button (below 1240 px). */}
       <div className="flex items-center gap-2">
-        <Link href="/login" className={buttonClass("ghost", "sm", "max-nav:hidden")}>
-          Sign in
+        {/* Signed in: "My dashboard" (/account sends staff on to /admin). */}
+        <Link href={signedIn ? "/account" : "/login"} className={buttonClass("ghost", "sm", "max-nav:hidden")}>
+          {signedIn ? "My dashboard" : "Sign in"}
         </Link>
         <Link href="/visit" className={buttonClass("primary", "sm", "max-[520px]:hidden")}>
           Book a visit
@@ -189,8 +193,8 @@ export function HeaderNav({ menu }: { menu: NavItem[] }) {
               ),
             )}
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <Link href="/login" className={buttonClass("ghost", "sm")}>
-                Sign in
+              <Link href={signedIn ? "/account" : "/login"} className={buttonClass("ghost", "sm")}>
+                {signedIn ? "My dashboard" : "Sign in"}
               </Link>
               <Link href="/visit" className={buttonClass("primary", "sm")}>
                 Book a visit

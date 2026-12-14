@@ -47,6 +47,8 @@
   --lock-soft: #fff3d6;
   --acct: #2b5689;
   --admin: #7a2d2d;
+  --acct-soft: #e2ebf6;
+  --admin-soft: #f6e3e1;
   --brand: #1f4a14;
   --brand-deep: #13310c;
   --tint: #e9f1df;
@@ -87,6 +89,8 @@
   --lock-soft: #33290f;
   --acct: #9cc0ef;
   --admin: #f0a8a0;
+  --acct-soft: #1b2a3d;
+  --admin-soft: #3a1f1d;
   --brand: #24501a;
   --brand-deep: #0d1a09;
   --tint: #151c14;
@@ -121,6 +125,8 @@
     --lock-soft: #33290f;
   --acct: #9cc0ef;
   --admin: #f0a8a0;
+  --acct-soft: #1b2a3d;
+  --admin-soft: #3a1f1d;
     --brand: #24501a;
     --brand-deep: #0d1a09;
     --tint: #151c14;
@@ -155,6 +161,8 @@
   --color-lock-soft: var(--lock-soft);
   --color-acct: var(--acct);
   --color-admin: var(--admin);
+  --color-acct-soft: var(--acct-soft);
+  --color-admin-soft: var(--admin-soft);
   --color-brand: var(--brand);
   --color-brand-deep: var(--brand-deep);
   --color-tint: var(--tint);

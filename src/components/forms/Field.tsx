@@ -4,7 +4,7 @@
  * readers read them together.
  */
 
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import type { ComponentProps, ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 const control =
@@ -35,7 +35,8 @@ function Shell({ label, hint, error, id, className, children }: FieldShell & { c
 
 const describedBy = (id: string, hint?: ReactNode, error?: string) => (error ? `${id}-error` : hint ? `${id}-hint` : undefined);
 
-export function TextField({ label, hint, error, id, className, ...input }: FieldShell & Omit<ComponentPropsWithoutRef<"input">, "id">) {
+// ComponentProps (not ...WithoutRef): React 19 passes `ref` as a normal prop, so a form can focus the input.
+export function TextField({ label, hint, error, id, className, ...input }: FieldShell & Omit<ComponentProps<"input">, "id">) {
   return (
     <Shell label={label} hint={hint} error={error} id={id} className={className}>
       <input id={id} className={control} aria-invalid={error ? true : undefined} aria-describedby={describedBy(id, hint, error)} {...input} />

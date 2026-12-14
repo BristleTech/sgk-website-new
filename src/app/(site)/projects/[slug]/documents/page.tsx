@@ -1,7 +1,7 @@
 /**
  * PROJECT DOCUMENTS  (/projects/timmiri-township/documents)
- * Documents are for signed-in buyers. Sign-in isn't built yet, so everyone
- * sees the "Sign in" gate.
+ * Documents are for signed-in buyers. Sign-in works, but the document files
+ * aren't stored yet, so everyone still sees the "Sign in" gate for now.
  */
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";

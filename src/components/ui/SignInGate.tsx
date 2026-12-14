@@ -1,6 +1,6 @@
 /**
  * SIGN-IN GATE: the gold "🔒 Sign in to see …" box shown where a page needs
- * an account. Sign-in isn't built yet, so the button leads to the /login page.
+ * an account. The button leads to /login and back here afterwards.
  */
 
 import { ButtonLink } from "./Button";

@@ -1,7 +1,8 @@
 /**
  * PRICE ANALYSIS  (/tools/price-analysis)
  * For signed-in buyers only (price history, projections, area comparison).
- * Sign-in isn't built yet, so everyone sees the gate and a blurred preview.
+ * Sign-in works, but the price data isn't stored yet, so everyone still sees
+ * the gate and a blurred preview for now.
  */
 import type { Metadata } from "next";
 import { ToolTabs } from "@/components/tools/ToolTabs";
