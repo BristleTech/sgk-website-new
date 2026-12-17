@@ -142,7 +142,7 @@ export function BranchCards({ branches }: { branches: Branch[] }) {
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => toggle(b.id)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-2 text-left font-display text-[18px] leading-[1.3] font-bold text-brand focus-visible:rounded focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold dark:text-accent"
+                  className="flex w-full cursor-pointer items-center justify-between gap-2 text-left font-display text-[18px] leading-[1.3] font-bold text-brand focus-visible:rounded focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-gold"
                 >
                   {b.name}
                   <span aria-hidden="true" className={cn("text-[13px] text-muted transition-transform", isOpen && "rotate-180")}>

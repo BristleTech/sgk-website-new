@@ -28,10 +28,10 @@ export const siteSettings: SiteSettings = {
     { name: "Instagram", url: "https://www.instagram.com/shrigurukeshavprojects/", enabled: true },
     { name: "YouTube", url: "https://www.youtube.com/@ShriGurukeshavProjects-2", enabled: true },
     { name: "Facebook", url: "https://www.facebook.com/profile.php?id=61563115366463", enabled: true },
-    // Placeholder: set SGK's LinkedIn page before launch.
-    { name: "LinkedIn", url: "https://www.linkedin.com/", enabled: true },
+    // No LinkedIn page yet: paste it in Admin > Settings > Contact and menus > Social media and tick Show.
+    { name: "LinkedIn", url: "", enabled: false },
     { name: "WhatsApp", url: "https://wa.me/918122544644", enabled: true },
-    { name: "X", url: "https://x.com/", enabled: false },
+    { name: "X", url: "", enabled: false },
   ],
   menu: [
     { label: "Home", href: "/" },
@@ -39,9 +39,9 @@ export const siteSettings: SiteSettings = {
     {
       label: "Tools",
       children: [
-        { label: "Land price calculator", href: "/tools/land-price" },
+        { label: "Land price calculator 🔒", href: "/tools/land-price" },
         { label: "Pincode lookup", href: "/tools/pincode" },
-        { label: "EMI calculator", href: "/tools/emi" },
+        { label: "EMI calculator 🔒", href: "/tools/emi" },
         { label: "Price analysis 🔒", href: "/tools/price-analysis" },
       ],
     },
@@ -57,7 +57,7 @@ export const siteSettings: SiteSettings = {
       children: [
         { label: "Growth Partner", href: "/partners/growth" },
         { label: "Channel Partner", href: "/partners/channel" },
-        { label: "Strategic Partner", href: "/partners/strategic" },
+        { label: "Strategic Partner (coming soon)", href: "/partners/strategic" },
       ],
     },
     { label: "Careers", href: "/careers" },

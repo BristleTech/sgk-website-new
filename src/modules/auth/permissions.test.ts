@@ -1,8 +1,5 @@
-/**
- * The permission table must (1) match the design exactly and (2) match the
- * database copy written by `npm run db:permissions`.
- */
-import { readdirSync, readFileSync } from "node:fs";
+/** The permission table must match the design exactly. */
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { can, homeFor, isStaff, levelFor, MODULES, PERMISSIONS, ROLES, type Role } from "./permissions";
@@ -57,18 +54,5 @@ describe("permissions", () => {
 
   it("only known modules are used", () => {
     for (const r of ROLES) for (const m of Object.keys(PERMISSIONS[r])) expect(MODULES).toContain(m);
-  });
-
-  it("the newest database seed migration matches this table", () => {
-    const dir = join(process.cwd(), "supabase", "migrations");
-    const latest = readdirSync(dir)
-      .filter((f) => f.endsWith("_role_permissions_seed.sql"))
-      .sort()
-      .at(-1);
-    expect(latest, "run npm run db:permissions").toBeTruthy();
-    const sql = readFileSync(join(dir, latest!), "utf8");
-    const rows = [...sql.matchAll(/\('(\w+)', '(\w+)', '(\w+)'\)/g)].map((m) => `${m[1]}.${m[2]}=${m[3]}`).sort();
-    const expected = ROLES.flatMap((r) => Object.entries(PERMISSIONS[r]).map(([m, l]) => `${r}.${m}=${l}`)).sort();
-    expect(rows, "permissions.ts changed: run npm run db:permissions").toEqual(expected);
   });
 });

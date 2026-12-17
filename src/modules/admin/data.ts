@@ -1,78 +1,71 @@
 /**
- * STAFF AREA DATA (server only). Every function checks the caller's permission
- * first, and the queries run with the caller's own session, so Row Level
- * Security applies as well: an admin sees every profile, anyone else only
- * their own.
+ * STAFF AREA DATA (server only): users, roles and the audit log.
+ * Every function checks the caller's permission first.
  */
 import "server-only";
-import { getSupabaseServerClient } from "@/lib/supabase/server";
-import { isRole, STAFF_ROLES, type Role } from "@/modules/auth/permissions";
+import { and, desc, eq, ilike, inArray, or, sql, type SQL } from "drizzle-orm";
+import { getDb } from "@/db";
+import { auditLog, users } from "@/db/schema";
+import { OPEN_STAGES } from "@/modules/leads/constants";
+import { STAFF_ROLES, type Role } from "@/modules/auth/permissions";
 import { authorize } from "@/modules/auth/session";
 
-export type UserRow = { id: string; email: string; fullName: string; mobile: string | null; createdAt: string; role: Role };
-export type RoleChangeRow = { id: number; at: string; user: string; by: string; from: Role; to: Role };
+export type UserRow = {
+  id: string;
+  email: string;
+  fullName: string;
+  mobile: string | null;
+  createdAt: string;
+  role: Role;
+  /** When they last signed in (ISO), or null if they never have. */
+  lastSignIn: string | null;
+  /** Open leads given to them (staff only; 0 for customers). */
+  openLeads: number;
+};
+export type AuditRow = { id: number; at: Date; by: string; entity: string; entityId: string; summary: string };
 
-type Embedded<T> = T | T[] | null;
-const one = <T,>(v: Embedded<T>): T | null => (Array.isArray(v) ? (v[0] ?? null) : v);
+/** Strips characters with a meaning in LIKE patterns, so a search can't widen the query. */
+const cleanSearch = (q: string) => q.replace(/[%_\\]/g, " ").trim().slice(0, 60);
 
-/** Strips characters that would change a PostgREST filter, so a search can't widen the query. */
-const cleanSearch = (q: string) => q.replace(/[,()*%\\:"']/g, " ").trim().slice(0, 60);
-
+/** Newest 200 people: staff roles, or customers only, with an optional search on name, email or mobile. */
 export async function listUsers({ staff, q }: { staff: boolean; q: string }): Promise<UserRow[]> {
   const auth = await authorize("users", "view");
-  if (!auth.ok) return [];
-  const supabase = await getSupabaseServerClient();
-  if (!supabase) return [];
-
-  let query = supabase
-    .from("profiles")
-    // user_roles has two links to profiles (user_id, updated_by): name the one to join on.
-    .select("id, email, full_name, mobile, created_at, user_roles!user_roles_user_id_fkey!inner(role)")
-    .order("created_at", { ascending: false })
-    .limit(200);
-  query = staff ? query.in("user_roles.role", [...STAFF_ROLES]) : query.eq("user_roles.role", "user");
+  const db = getDb();
+  if (!auth.ok || !db) return [];
+  const where: SQL[] = [staff ? inArray(users.role, [...STAFF_ROLES]) : eq(users.role, "user")];
   const term = cleanSearch(q);
-  if (term) query = query.or(`full_name.ilike.*${term}*,email.ilike.*${term}*,mobile.ilike.*${term}*`);
-
-  const { data, error } = await query;
-  if (error) console.error("listUsers:", error.message);
-  if (error || !data) return [];
-  return data.flatMap((r) => {
-    const role: unknown = one(r.user_roles as Embedded<{ role: string }>)?.role;
-    return isRole(role) ? [{ id: r.id, email: r.email, fullName: r.full_name, mobile: r.mobile, createdAt: r.created_at, role }] : [];
-  });
+  if (term) where.push(or(ilike(users.fullName, `%${term}%`), ilike(users.email, `%${term}%`), ilike(users.mobile, `%${term}%`))!);
+  const rows = await db
+    .select({
+      id: users.id,
+      email: users.email,
+      fullName: users.fullName,
+      mobile: users.mobile,
+      createdAt: users.createdAt,
+      role: users.role,
+      lastSignInAt: users.lastSignInAt,
+      openLeads: staff
+        ? // Written with table names: inside a one-table select, drizzle leaves columns unqualified.
+          sql<number>`(select count(*)::int from leads l where l.assigned_to = users.id and l.stage in ${OPEN_STAGES})`
+        : sql<number>`0`,
+    })
+    .from(users)
+    .where(and(...where))
+    .orderBy(desc(users.createdAt))
+    .limit(200);
+  return rows.map(({ lastSignInAt, ...r }) => ({ ...r, createdAt: r.createdAt.toISOString(), lastSignIn: lastSignInAt?.toISOString() ?? null }));
 }
 
-export async function roleCounts(): Promise<Record<Role, number> | null> {
-  const auth = await authorize("users", "view");
-  if (!auth.ok) return null;
-  const supabase = await getSupabaseServerClient();
-  if (!supabase) return null;
-  const counts: Record<Role, number> = { admin: 0, sales: 0, viewer: 0, user: 0 };
-  const results = await Promise.all(
-    (Object.keys(counts) as Role[]).map((role) => supabase.from("user_roles").select("user_id", { count: "exact", head: true }).eq("role", role)),
-  );
-  (Object.keys(counts) as Role[]).forEach((role, i) => (counts[role] = results[i]?.count ?? 0));
-  return counts;
-}
-
-export async function recentRoleChanges(limit = 8): Promise<RoleChangeRow[]> {
-  const auth = await authorize("users", "view");
-  if (!auth.ok) return [];
-  const supabase = await getSupabaseServerClient();
-  if (!supabase) return [];
-  const { data, error } = await supabase
-    .from("role_changes")
-    .select("id, changed_at, old_role, new_role, who:profiles!role_changes_user_id_fkey(full_name, email), by:profiles!role_changes_changed_by_fkey(full_name, email)")
-    .order("changed_at", { ascending: false })
+/** The audit log, newest first (Super admin only). */
+export async function listAudit({ entity, entityId, limit = 200 }: { entity?: string; entityId?: string; limit?: number }): Promise<AuditRow[]> {
+  const auth = await authorize("audit", "view");
+  const db = getDb();
+  if (!auth.ok || !db) return [];
+  return db
+    .select({ id: auditLog.id, at: auditLog.at, by: sql<string>`coalesce(nullif(${users.fullName}, ''), ${users.email}, 'Website')`, entity: auditLog.entity, entityId: auditLog.entityId, summary: auditLog.summary })
+    .from(auditLog)
+    .leftJoin(users, eq(users.id, auditLog.actorId))
+    .where(entity && entityId ? and(eq(auditLog.entity, entity), eq(auditLog.entityId, entityId)) : entity ? eq(auditLog.entity, entity) : undefined)
+    .orderBy(desc(auditLog.at))
     .limit(limit);
-  if (error) console.error("recentRoleChanges:", error.message);
-  if (error || !data) return [];
-  type P = { full_name: string; email: string };
-  const name = (p: P | null) => (p ? p.full_name || p.email : "Unknown");
-  return data.flatMap((r) =>
-    isRole(r.old_role) && isRole(r.new_role)
-      ? [{ id: r.id, at: r.changed_at, user: name(one(r.who as Embedded<P>)), by: name(one(r.by as Embedded<P>)), from: r.old_role, to: r.new_role }]
-      : [],
-  );
 }

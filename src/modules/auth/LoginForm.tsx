@@ -17,7 +17,7 @@ import { cleanMobile, isValidMobile } from "@/lib/format";
 import { resendCode, signUp, startSignIn, verifyCode, type StepResult } from "./actions";
 
 type Step = "email" | "signup" | "code";
-/** Supabase allows a new code after 60 s (auth.email.max_frequency). */
+/** A new code may be sent 60 s after the last one (the server enforces this too). */
 const RESEND_AFTER = 60;
 
 export function LoginForm({ next }: { next: string | null }) {

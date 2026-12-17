@@ -427,8 +427,8 @@ export function LayoutExplorer({ project, plots, counts, landmarks, art, streetA
               </button>
             ))}
           </div>
-          <label className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] font-semibold">
-            <input type="checkbox" checked={showLm} onChange={(e) => setShowLm(e.target.checked)} className="accent-accent" /> Show landmarks
+          <label className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap text-[13px] font-semibold">
+            <input type="checkbox" checked={showLm} onChange={(e) => setShowLm(e.target.checked)} className="size-4 accent-accent" /> Show landmarks
           </label>
           <Button variant="ghost" size="sm" aria-expanded={sheet} aria-controls="lx-filters" onClick={() => setSheet((o) => !o)}>
             More filters

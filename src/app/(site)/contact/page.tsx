@@ -4,7 +4,7 @@
  */
 import type { Metadata } from "next";
 import { BranchCards } from "@/components/contact/BranchCards";
-import { DemoEnquiryForm } from "@/components/forms/DemoEnquiryForm";
+import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Card } from "@/components/ui/Card";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PageShell } from "@/components/ui/PageShell";
@@ -22,7 +22,7 @@ export default async function ContactPage() {
       <PageHeader title="Contact" lede={`Visit, call or message any of our ${branches.length} branches. Tap a branch to see it on the map.`} />
       <BranchCards branches={branches} />
       <Card className="max-w-[820px] p-[clamp(18px,3vw,26px)]">
-        <DemoEnquiryForm
+        <EnquiryForm
           heading={<h2>Send us a message</h2>}
           twoColumns
           fields={[
@@ -51,7 +51,8 @@ export default async function ContactPage() {
             { name: "message", label: "Message", type: "textarea" },
           ]}
           submitLabel="Send"
-          successText="On the live site our team would reply within one working day."
+          source="contact"
+          successText="Our team will reply within one working day."
         />
       </Card>
     </PageShell>

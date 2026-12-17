@@ -1,0 +1,18 @@
+# Local PostgreSQL for development:  docker compose up -d
+# The production server (Hostinger VPS) runs PostgreSQL directly; see docs/DATABASE.md.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sgk
+      POSTGRES_USER: sgk
+      POSTGRES_PASSWORD: sgk_dev_password
+    ports:
+      # Only reachable from this computer.
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - sgk_pg:/var/lib/postgresql/data
+
+volumes:
+  sgk_pg:

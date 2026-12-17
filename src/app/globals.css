@@ -3,26 +3,13 @@
 /* Only scan the app source. The design export has its own class names that must not leak into the build. */
 @source not "../../design";
 
-/* dark: utilities apply when data-theme="dark" is set by the toggle, or when the system is dark and no light choice was saved. */
-@custom-variant dark {
-  &:where([data-theme="dark"], [data-theme="dark"] *) {
-    @slot;
-  }
-  @media (prefers-color-scheme: dark) {
-    &:where(:root:not([data-theme="light"]) *) {
-      @slot;
-    }
-  }
-}
-
 /* ---------------------------------------------------------------------------
    Design tokens, taken from the design export (design/index.html).
-   Light values on :root, dark values for data-theme="dark" and for a
-   dark system theme when no choice was saved.
+   The site has one light theme (no dark mode).
 
-   HOW TO CHANGE A COLOUR: edit its value here, in the light block (:root)
-   and in BOTH dark blocks below. Every page updates, because components use
-   the names (bg-surface, text-accent, ...) and never the colour codes.
+   HOW TO CHANGE A COLOUR: edit its value here in :root. Every page updates,
+   because components use the names (bg-surface, text-accent, ...) and never
+   the colour codes.
 
    Name guide:  bg = page background · surface = cards · fg = text
                 muted = grey text · line = borders · accent = green links and buttons
@@ -70,76 +57,10 @@
     --hdr-h: 74px;
   }
 }
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #121613;
-  --surface: #1a201b;
-  --fg: #e7ece5;
-  --muted: #9aa59c;
-  --line: #2f3830;
-  --accent: #8fc46b;
-  --accent-ink: #0f1a0a;
-  --accent-soft: #223019;
-  --gold: #f2ae00;
-  --gold-2: #f2b600;
-  --gold-soft: #3a2f10;
-  --gold-ink: #1b1400;
-  --lock: #f2c14e;
-  --lock-soft: #33290f;
-  --acct: #9cc0ef;
-  --admin: #f0a8a0;
-  --acct-soft: #1b2a3d;
-  --admin-soft: #3a1f1d;
-  --brand: #24501a;
-  --brand-deep: #0d1a09;
-  --tint: #151c14;
-  --hero-bg: #0c120a;
-  --hero-fg: #eef3ea;
-  --paper: #23251c;
-  --paper-ink: #ece6d6;
-  --st-available: #74b84c;
-  --st-hold: #f2ae00;
-  --st-booked: #9aa09a;
-  --st-sold: #e0675e;
-  --shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
-  --lift: 0 14px 30px rgba(0, 0, 0, 0.5);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #121613;
-    --surface: #1a201b;
-    --fg: #e7ece5;
-    --muted: #9aa59c;
-    --line: #2f3830;
-    --accent: #8fc46b;
-    --accent-ink: #0f1a0a;
-    --accent-soft: #223019;
-    --gold: #f2ae00;
-    --gold-2: #f2b600;
-    --gold-soft: #3a2f10;
-    --gold-ink: #1b1400;
-    --lock: #f2c14e;
-    --lock-soft: #33290f;
-  --acct: #9cc0ef;
-  --admin: #f0a8a0;
-  --acct-soft: #1b2a3d;
-  --admin-soft: #3a1f1d;
-    --brand: #24501a;
-    --brand-deep: #0d1a09;
-    --tint: #151c14;
-    --hero-bg: #0c120a;
-    --hero-fg: #eef3ea;
-    --paper: #23251c;
-    --paper-ink: #ece6d6;
-    --st-available: #74b84c;
-    --st-hold: #f2ae00;
-    --st-booked: #9aa09a;
-    --st-sold: #e0675e;
-    --shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
-    --lift: 0 14px 30px rgba(0, 0, 0, 0.5);
+/* Phone held sideways (short screen): a slimmer header so it does not take over the view. */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --hdr-h: 64px;
   }
 }
 
@@ -424,16 +345,6 @@
     margin: 0;
   }
 
-  /* Map pins on the projects map. */
-  .pin {
-    cursor: pointer;
-    outline: none;
-  }
-  .pin:focus-visible circle:first-child,
-  .pin[aria-pressed="true"] circle:first-child {
-    stroke: var(--gold);
-    stroke-width: 3;
-  }
 
   /* Plots in the aerial scene (".pp" = plot polygon group). */
   .pp {

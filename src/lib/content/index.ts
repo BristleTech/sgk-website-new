@@ -1,34 +1,41 @@
 // The single place pages get content from.
 //
-// Today every function reads the typed sample data in src/data. When Supabase is
-// connected, change the body of each function to query the database (see
-// src/lib/supabase/server.ts). Pages and components do not need to change,
-// because the return types stay the same.
+// With DATABASE_URL set, everything comes from PostgreSQL:
+//   - projects and plots from their own tables (run `npm run db:seed` once to
+//     load the samples, then edit them in Admin > Projects, Plots, Pricing);
+//   - every other piece of content from site_content, one row per key (see
+//     keys.ts). A key without a row uses its sample from src/data.
+// Without DATABASE_URL, the samples in src/data are used.
+//
+// Reads are cached (unstable_cache, tag CONTENT_TAG) so pages stay fast and
+// can be built ahead of time. Every admin save clears the tag and refreshes
+// the pages (src/modules/content/actions.ts). Changes made straight in the
+// database (npm run db:seed, SQL, a restored backup) show within
+// CACHE_SECONDS, or at once after any admin save.
 import "server-only";
-import { aboutPages, branches, careersIntro, insights, jobs, legalPages, mdNote, opportunities, partnerLogos, partnerTypes } from "@/data/company";
-import { faqs } from "@/data/faqs";
-import { homeContent } from "@/data/home";
-import { landmarks } from "@/data/landmarks";
-import { plots, projects } from "@/data/projects";
-import { siteSettings } from "@/data/site";
-import { testimonials } from "@/data/testimonials";
-import { areaRates, areaRateSources, calcSettings, visitSlots } from "@/data/tools";
+import { asc, eq } from "drizzle-orm";
+import { unstable_cache } from "next/cache";
+import { cache } from "react";
+import { getDb } from "@/db";
+import { plots as plotsTable, projects as projectsTable, siteContent } from "@/db/schema";
+import { landmarks as sampleLandmarks } from "@/data/landmarks";
+import { plots as samplePlots, projects as sampleProjects } from "@/data/projects";
 import type {
+  LeadFollowUp,
   AboutPage,
+  AreaRate,
+  AreaRateSources,
   Branch,
+  CalcSettings,
+  Faq,
+  HomeContent,
   Insight,
   Job,
+  Landmark,
   LegalPage,
   MdNote,
   Opportunity,
   PartnerType,
-  AreaRate,
-  AreaRateSources,
-  CalcSettings,
-  VisitSlots,
-  Faq,
-  HomeContent,
-  Landmark,
   Plot,
   PlotStatus,
   Project,
@@ -36,17 +43,86 @@ import type {
   PublicPlot,
   SiteSettings,
   Testimonial,
+  VisitSlots,
 } from "@/types/content";
+import { CONTENT, CONTENT_TAG, type ContentKey, type ContentOf } from "./keys";
+
+type Catalog = { projects: (Project & { landmarks: Landmark[] })[]; plots: Plot[] };
+
+/* ---------- Database reads (cached) ---------- */
+
+/** How long a read may be reused before the database is asked again. */
+const CACHE_SECONDS = 300;
+
+const loadKey = unstable_cache(
+  async (key: string): Promise<unknown> => {
+    const db = getDb();
+    if (!db) return null;
+    const [row] = await db.select({ data: siteContent.data }).from(siteContent).where(eq(siteContent.key, key));
+    return row?.data ?? null;
+  },
+  ["site-content-key"],
+  { tags: [CONTENT_TAG], revalidate: CACHE_SECONDS },
+);
+
+const loadCatalog = unstable_cache(
+  async (): Promise<Catalog> => {
+    const db = getDb()!;
+    const [rows, plotRows] = await Promise.all([
+      db.select().from(projectsTable).where(eq(projectsTable.published, true)).orderBy(asc(projectsTable.sortOrder), asc(projectsTable.slug)),
+      db.select().from(plotsTable).orderBy(asc(plotsTable.projectId), asc(plotsTable.no)),
+    ]);
+    const live = new Set(rows.map((r) => r.id));
+    return {
+      projects: rows.map((r) => ({ ...r.data, id: r.id, slug: r.slug, sortOrder: r.sortOrder, landmarks: r.landmarks })),
+      plots: plotRows
+        .filter((p) => live.has(p.projectId))
+        .map((p) => ({
+          projectId: p.projectId,
+          no: p.no,
+          status: p.status as PlotStatus,
+          facing: p.facing as Plot["facing"],
+          width: p.width,
+          depth: p.depth,
+          sqft: p.sqft,
+          roadWidth: p.roadWidth as Plot["roadWidth"],
+          corner: p.corner,
+          park: p.park,
+          ratePerSqft: p.ratePerSqft,
+          price: p.price,
+        })),
+    };
+  },
+  ["site-catalog"],
+  { tags: [CONTENT_TAG], revalidate: CACHE_SECONDS },
+);
+
+/** One content key: the saved value, or the sample when nothing is saved yet. Deduplicated per request. */
+const getContent = cache(async <K extends ContentKey>(key: K): Promise<ContentOf<K>> => {
+  if (!getDb()) return CONTENT[key].sample;
+  const saved = await loadKey(key);
+  return (saved ?? CONTENT[key].sample) as ContentOf<K>;
+});
+
+/** Published projects (in display order) and their plots. */
+const getCatalog = cache(async (): Promise<Catalog> => {
+  if (!getDb()) return { projects: sampleProjects.map((p) => ({ ...p, landmarks: sampleLandmarks[p.id] ?? [] })), plots: samplePlots };
+  return loadCatalog();
+});
+
+/* ---------- Site ---------- */
 
 export async function getSiteSettings(): Promise<SiteSettings> {
-  return siteSettings;
+  return getContent("site");
 }
 
 export async function getHomeContent(): Promise<HomeContent> {
-  return homeContent;
+  return getContent("home");
 }
 
-function summarise(project: Project): ProjectSummary {
+/* ---------- Projects and plots ---------- */
+
+function summarise(project: Project, plots: Plot[]): ProjectSummary {
   const own = plots.filter((p) => p.projectId === project.id);
   return {
     ...project,
@@ -56,14 +132,22 @@ function summarise(project: Project): ProjectSummary {
   };
 }
 
+function withoutLandmarks(p: Project & { landmarks: Landmark[] }): Project {
+  const copy: Project & { landmarks?: Landmark[] } = { ...p };
+  delete copy.landmarks;
+  return copy;
+}
+
 /** Published projects in display order, with plot counts and the lowest rate. */
 export async function getProjects(): Promise<ProjectSummary[]> {
-  return [...projects].sort((a, b) => a.sortOrder - b.sortOrder).map(summarise);
+  const { projects, plots } = await getCatalog();
+  return [...projects].sort((a, b) => a.sortOrder - b.sortOrder).map((p) => summarise(withoutLandmarks(p), plots));
 }
 
 export async function getProjectBySlug(slug: string): Promise<ProjectSummary | null> {
+  const { projects, plots } = await getCatalog();
   const project = projects.find((p) => p.slug === slug);
-  return project ? summarise(project) : null;
+  return project ? summarise(withoutLandmarks(project), plots) : null;
 }
 
 export async function getFeaturedProject(): Promise<ProjectSummary | null> {
@@ -72,12 +156,12 @@ export async function getFeaturedProject(): Promise<ProjectSummary | null> {
 }
 
 export async function getPlots(projectId: string): Promise<Plot[]> {
-  return plots.filter((p) => p.projectId === projectId);
+  return (await getCatalog()).plots.filter((p) => p.projectId === projectId);
 }
 
-/** Every plot of every project (the projects list uses it for the price and size filters). */
+/** Every plot of every published project (the projects list uses it for the price and size filters). */
 export async function getAllPlots(): Promise<Plot[]> {
-  return plots;
+  return (await getCatalog()).plots;
 }
 
 /**
@@ -85,88 +169,98 @@ export async function getAllPlots(): Promise<Plot[]> {
  * The layout explorer receives only this, so prices never reach the browser.
  */
 export async function getPublicPlots(projectId: string): Promise<PublicPlot[]> {
-  return plots.filter((p) => p.projectId === projectId).map(({ no, status }) => ({ no, status }));
+  return (await getPlots(projectId)).map(({ no, status }) => ({ no, status }));
 }
 
 /** How many plots of a project have each status. */
 export async function getPlotStatusCounts(projectId: string): Promise<Record<PlotStatus, number>> {
-  const counts: Record<PlotStatus, number> = { available: 0, hold: 0, booked: 0, sold: 0 };
-  for (const p of plots) if (p.projectId === projectId) counts[p.status]++;
+  const counts: Record<PlotStatus, number> = { available: 0, hold: 0, sold: 0 };
+  for (const p of await getPlots(projectId)) counts[p.status]++;
   return counts;
 }
 
 /** The smallest plot size (sq ft) in a project, or null when it has no plots yet. */
 export async function getSmallestPlotSqft(projectId: string): Promise<number | null> {
-  const own = plots.filter((p) => p.projectId === projectId);
+  const own = await getPlots(projectId);
   return own.length ? Math.min(...own.map((p) => p.sqft)) : null;
 }
 
 export async function getLandmarks(projectId: string): Promise<Landmark[]> {
-  return landmarks[projectId] ?? [];
+  return (await getCatalog()).projects.find((p) => p.id === projectId)?.landmarks ?? [];
 }
 
+/* ---------- Home sections, FAQ, tools ---------- */
+
 export async function getTestimonials(): Promise<Testimonial[]> {
-  return testimonials;
+  return getContent("testimonials");
 }
 
 export async function getFaqs(options: { homeOnly?: boolean } = {}): Promise<Faq[]> {
+  const faqs = await getContent("faqs");
   return options.homeOnly ? faqs.filter((f) => f.showOnHome) : faqs;
 }
 
 export async function getCalcSettings(): Promise<CalcSettings> {
-  return calcSettings;
+  return getContent("calcSettings");
 }
 
 export async function getAreaRates(): Promise<{ rates: AreaRate[]; sources: AreaRateSources }> {
-  return { rates: areaRates, sources: areaRateSources };
+  const [rates, sources] = await Promise.all([getContent("areaRates"), getContent("areaRateSources")]);
+  return { rates, sources };
+}
+
+export async function getLeadFollowUp(): Promise<LeadFollowUp> {
+  return getContent("leadFollowUp");
 }
 
 export async function getVisitSlots(): Promise<VisitSlots> {
-  return visitSlots;
+  return getContent("visitSlots");
 }
 
+/* ---------- Company pages ---------- */
+
 export async function getAboutPages(): Promise<AboutPage[]> {
-  return aboutPages;
+  return getContent("aboutPages");
 }
 
 export async function getMdNote(): Promise<MdNote> {
-  return mdNote;
+  return getContent("mdNote");
 }
 
 export async function getPartnerTypes(): Promise<PartnerType[]> {
-  return partnerTypes;
+  return getContent("partnerTypes");
 }
 
 export async function getPartnerType(slug: string): Promise<PartnerType | null> {
-  return partnerTypes.find((t) => t.slug === slug) ?? null;
+  return (await getPartnerTypes()).find((t) => t.slug === slug) ?? null;
 }
 
 export async function getPartnerLogos(): Promise<string[]> {
-  return partnerLogos;
+  return getContent("partnerLogos");
 }
 
 export async function getOpportunities(): Promise<Opportunity[]> {
-  return opportunities;
+  return getContent("opportunities");
 }
 
 /** Open jobs and internships only (closed ones stay in the admin). */
 export async function getOpenJobs(): Promise<Job[]> {
-  return jobs.filter((j) => j.isOpen);
+  return (await getContent("jobs")).filter((j) => j.isOpen);
 }
 
 export async function getCareersIntro(): Promise<[string, string][]> {
-  return careersIntro;
+  return getContent("careersIntro");
 }
 
 export async function getLegalPage(slug: LegalPage["slug"]): Promise<LegalPage | null> {
-  return legalPages.find((p) => p.slug === slug) ?? null;
+  return (await getContent("legalPages")).find((p) => p.slug === slug) ?? null;
 }
 
 export async function getBranches(): Promise<Branch[]> {
-  return branches;
+  return getContent("branches");
 }
 
 /** Published articles, newest first. */
 export async function getInsights(): Promise<Insight[]> {
-  return [...insights].sort((a, b) => b.date.localeCompare(a.date));
+  return [...(await getContent("insights"))].sort((a, b) => b.date.localeCompare(a.date));
 }

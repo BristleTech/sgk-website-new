@@ -24,3 +24,6 @@ Thumbs.db
 
 # Vercel
 .vercel
+
+# uploaded pictures (Admin > Media); back these up with the database
+/uploads/

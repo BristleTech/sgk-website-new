@@ -2,8 +2,8 @@
  * SESSION AND ROLE CHECKS (server only).
  *
  * getSession()        who is signed in, with their role read from the
- *                     database (public.user_roles) on every request, so a role
- *                     change takes effect on the next page load.
+ *                     database on every request, so a role change takes
+ *                     effect on the next page load.
  * requireStaff(path)  for /admin pages: sends signed-out visitors to /login and
  *                     customers to /account.
  * requireCustomer(path) for /account pages: sends staff to /admin.
@@ -11,13 +11,17 @@
  *                     error message when the role may not do this.
  *
  * Pages and actions must each call one of these. The proxy (src/proxy.ts) only
- * refreshes the session and bounces signed-out visitors early; it is not the
- * security check.
+ * bounces signed-out visitors early; it is not the security check.
  */
 import "server-only";
+import { and, eq, gt } from "drizzle-orm";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
-import { getSupabaseServerClient } from "@/lib/supabase/server";
+import { getDb } from "@/db";
+import { sessions, users } from "@/db/schema";
+import { SESSION_COOKIE } from "./config";
+import { sessionId } from "./tokens";
 import { can, homeFor, isRole, isStaff, type Level, type Module, type Role } from "./permissions";
 
 export type Session = {
@@ -28,31 +32,26 @@ export type Session = {
   mobile: string | null;
 };
 
-/** The signed-in person, or null. Cached for one request. */
+/**
+ * The signed-in person, or null. Cached for one request.
+ * Looks up the session cookie's hash in the database, with the user's current
+ * role, so a role change applies on the next page load. An expired session or
+ * unknown role means signed out (fail closed).
+ */
 export const getSession = cache(async (): Promise<Session | null> => {
-  const supabase = await getSupabaseServerClient();
-  if (!supabase) return null;
+  const db = getDb();
+  if (!db) return null;
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  if (!token || token.length > 100) return null;
 
-  // getClaims() verifies the session token (unlike getSession(), which trusts the cookie).
-  const { data, error } = await supabase.auth.getClaims();
-  const userId = data?.claims?.sub;
-  if (error || !userId) return null;
-
-  const [roleRes, profileRes] = await Promise.all([
-    supabase.from("user_roles").select("role").eq("user_id", userId).maybeSingle(),
-    supabase.from("profiles").select("email, full_name, mobile").eq("id", userId).maybeSingle(),
-  ]);
-  const role: unknown = roleRes.data?.role;
-  // No role row means something is wrong: treat the visitor as signed out (fail closed).
-  if (!isRole(role)) return null;
-
-  return {
-    userId,
-    role,
-    email: profileRes.data?.email ?? String(data.claims.email ?? ""),
-    fullName: profileRes.data?.full_name ?? "",
-    mobile: profileRes.data?.mobile ?? null,
-  };
+  const [row] = await db
+    .select({ userId: users.id, email: users.email, role: users.role, fullName: users.fullName, mobile: users.mobile })
+    .from(sessions)
+    .innerJoin(users, eq(users.id, sessions.userId))
+    .where(and(eq(sessions.id, sessionId(token)), gt(sessions.expiresAt, new Date())))
+    .limit(1);
+  if (!row || !isRole(row.role)) return null;
+  return row;
 });
 
 const loginUrl = (path: string) => `/login?next=${encodeURIComponent(path)}`;

@@ -9,7 +9,7 @@ export const homeContent: HomeContent = {
       id: "aerial",
       title: "A Foundation for Generations",
       text: "We create destinations where dreams flourish and thrive. Since 2022.",
-      media: { kind: "image", src: "/img/hero-aerial.jpg", alt: "Aerial view of a plotted layout beside a highway" },
+      media: { kind: "image", src: "/img/hero-fields-aerial.jpg", alt: "Aerial view of a road running past green fields" },
     },
     {
       id: "sketch",
@@ -27,13 +27,13 @@ export const homeContent: HomeContent = {
       id: "sunrise",
       title: "Wake up to open skies",
       text: "Plots surrounded by farmland and hills, under an hour from Bengaluru.",
-      media: { kind: "image", src: "/img/hero-sunrise.jpg", alt: "Sunrise over farmland and hills" },
+      media: { kind: "image", src: "/img/hero-open-sky.jpg", alt: "Green fields and low hills under a clear sky" },
     },
     {
       id: "avenue",
       title: "40 ft and 30 ft blacktop roads",
       text: "Roads, drains and street lights are built before registration.",
-      media: { kind: "image", src: "/img/hero-avenue.jpg", alt: "Tree-lined blacktop avenue" },
+      media: { kind: "image", src: "/img/hero-country-road.jpg", alt: "Paved road lined with trees in morning light" },
     },
     {
       id: "drone",
@@ -45,13 +45,13 @@ export const homeContent: HomeContent = {
       id: "park",
       title: "Parks in every layout",
       text: "Landscaped parks, walking paths and play areas for the family.",
-      media: { kind: "image", src: "/img/hero-park.jpg", alt: "Landscaped park with walking paths" },
+      media: { kind: "image", src: "/img/hero-green-park.jpg", alt: "Shaded park with lawns and a walking path" },
     },
     {
       id: "night",
       title: "Street lights on every road",
       text: "Underground drainage, water lines and power to every plot.",
-      media: { kind: "image", src: "/img/hero-night.jpg", alt: "Layout roads lit by street lights at night" },
+      media: { kind: "image", src: "/img/hero-dusk-lights.jpg", alt: "Street lights along a road at dusk" },
     },
   ],
   trustTitle: "Rooted in Values, Built for Generations",
@@ -71,12 +71,20 @@ export const homeContent: HomeContent = {
       text: "From site visits to documentation and financing assistance, our team stays with you through registration and after.",
     },
   ],
+  // Matches the 3D walkthrough video: the gated entrance, then a flight over the plotted layout.
+  featured: {
+    eyebrow: "Featured township · 3D walkthrough",
+    title: "Garden City",
+    text: "Take the 3D tour: in through the gated entrance, under its sculpted canopy, then up over the plotted layout with its wide internal roads and landscaped green avenue.",
+    highlights: ["Gated entrance with security cabin", "Boom barriers at entry and exit", "Wide internal roads", "Landscaped green avenue"],
+    buttonLabel: "View layout",
+  },
   featuredSlides: [
     {
       kind: "video",
       src: "/img/featured-video.mp4",
       poster: "/img/featured-video-poster.jpg",
-      caption: "Garden City walkthrough",
+      caption: "Garden City 3D walkthrough: the entrance gate and the plotted layout",
     },
     { kind: "image", src: "/img/featured-gate.jpg", caption: "Garden City entrance gate" },
   ],

@@ -36,7 +36,7 @@ export function MdNoteBlock({ note, asPage }: { note: MdNote; asPage?: boolean }
       </figure>
       <div className="grid content-center gap-3.5">
         <Eyebrow>MD&apos;s Note</Eyebrow>
-        <Heading id="md-h" className="heading-bar text-[clamp(26px,3.4vw,40px)] text-brand dark:text-accent">
+        <Heading id="md-h" className="heading-bar text-[clamp(26px,3.4vw,40px)] text-brand">
           {note.title}
         </Heading>
         <div className="grid gap-3">
@@ -52,7 +52,7 @@ export function MdNoteBlock({ note, asPage }: { note: MdNote; asPage?: boolean }
             alt={`Signature of ${note.name}`}
             width={300}
             height={72}
-            className="mb-1.5 h-auto max-h-[72px] w-auto max-w-[300px] object-contain dark:invert"
+            className="mb-1.5 h-auto max-h-[72px] w-auto max-w-[300px] object-contain"
           />
           <b>{note.name}</b>
           <span className="text-[13.5px] text-muted">{note.designation}</span>

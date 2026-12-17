@@ -3,11 +3,11 @@
 /**
  * CAREERS APPLICATION: the demo apply form, and the "Apply" button that opens
  * it in a pop-up. Nothing is uploaded or sent yet.
- * LATER (Supabase): upload the resume to Storage and save an "applications" row.
+ * LATER (database): store the resume on the server and save an "applications" row.
  */
 
 import { useState } from "react";
-import { DemoEnquiryForm } from "@/components/forms/DemoEnquiryForm";
+import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Button, type ButtonVariant } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 
@@ -15,7 +15,7 @@ export const GENERAL = "General application";
 
 export function ApplyForm({ roles, role }: { roles: string[]; role?: string }) {
   return (
-    <DemoEnquiryForm
+    <EnquiryForm
       fields={[
         {
           name: "name",

@@ -1,0 +1,247 @@
+/*
+ * ADMIN ADDITIONS that the design export doesn't have (hand-written; design.css is generated).
+ * Dashboard chart tiles: src/modules/admin/DashCharts.tsx.
+ */
+.sgk-admin .dchart{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:8px;align-content:start;border-top:3px solid var(--gold);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.sgk-admin .dchart:hover,.sgk-admin .dchart:focus-visible{transform:translateY(-2px);box-shadow:var(--shadow)}
+.sgk-admin .dc-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sgk-admin .dc-head small{color:var(--muted);font-size:13px}
+.sgk-admin .dc-head b{color:var(--accent);font:700 22px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.sgk-admin .dc-svg{width:100%;height:auto;display:block;overflow:visible}
+.sgk-admin .dc-axis{font:400 10px/1 var(--f-body);fill:var(--muted)}
+.sgk-admin .dc-bar:hover path{fill-opacity:1}
+.sgk-admin .dc-note{font-size:12.5px}
+.sgk-admin .dc-ringrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;min-height:82px;min-width:0}
+.sgk-admin .dc-ring{width:76px;height:76px;flex:none}
+.sgk-admin .dc-pct{font:700 13px/1 var(--f-body);fill:var(--fg)}
+.sgk-admin .dc-list{display:grid;gap:4px;font-size:12.5px;flex:1 1 130px;min-width:0}
+.sgk-admin .dc-list>span{display:flex;justify-content:space-between;gap:8px;min-width:0}
+.sgk-admin .dc-name{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;min-width:0}
+.sgk-admin .dc-list b{flex:none}
+@media (prefers-reduced-motion:reduce){.sgk-admin .dchart{transition:none}.sgk-admin .dchart:hover{transform:none}}
+
+/* ---------- Plot editor (simple version) ---------- */
+.sgk-admin .pe-steps{margin:0 0 12px;line-height:1.6}
+.sgk-admin .pe-steps b{color:var(--accent)}
+.sgk-admin .pe-top,.sgk-admin .pe-foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.sgk-admin .pe-top .chip{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.sgk-admin .pe-top .chip b{font-weight:700}
+.sgk-admin .pe-lbl{font:600 14px/1 var(--f-body);fill:#24421a;pointer-events:none}
+/* Selection: a gold ring outside the plot plus a thin white inner edge; no browser focus box. */
+.sgk-admin .ap,.sgk-admin .ap:focus,.sgk-admin .ap:focus-visible{outline:none}
+.sgk-admin .ap-halo{fill:none;stroke:transparent;stroke-width:12;stroke-linejoin:round}
+.sgk-admin .ap-fill{stroke:transparent;stroke-width:3;stroke-linejoin:round;transition:filter .15s ease}
+.sgk-admin .ap:hover .ap-fill{filter:brightness(1.12)}
+.sgk-admin .ap.sel .ap-halo{stroke:var(--gold)}
+.sgk-admin .ap.sel .ap-fill{stroke:#fff}
+.sgk-admin .ap:focus-visible:not(.sel) .ap-halo{stroke:var(--gold);stroke-dasharray:8 6}
+.sgk-admin .pe-legend{display:grid;gap:8px;font-size:14px}
+.sgk-admin .pe-legend>span{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.sgk-admin .pe-sec{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.sgk-admin .pe-sec>b{font-size:14px}
+.sgk-admin .pe-status{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sgk-admin .pe-st{display:flex;align-items:center;gap:8px;justify-content:flex-start;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--fg);font:600 14px/1.1 var(--f-body);cursor:pointer;transition:border-color .15s ease,background-color .15s ease}
+.sgk-admin .pe-st:hover:not(:disabled){border-color:var(--st)}
+.sgk-admin .pe-st.on{border-color:var(--st);background:color-mix(in srgb,var(--st) 16%,transparent);cursor:default}
+.sgk-admin .pe-st.on::after{content:"✓";margin-left:auto}
+.sgk-admin .pe-st:disabled:not(.on){opacity:.4;cursor:not-allowed}
+.sgk-admin .pe-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px;border-radius:10px;background:var(--accent-soft)}
+.sgk-admin .pe-sum>span{display:grid;gap:2px}
+.sgk-admin .pe-sum b{font-size:16px}
+.sgk-admin .pe-del{justify-self:start;background:none;border:0;padding:4px 0;color:var(--st-sold);font:600 13px/1 var(--f-body);text-decoration:underline;cursor:pointer}
+.sgk-admin .pe-del:disabled{opacity:.5}
+
+/* ---------- 3D studio (scene studio): pins on the website's aerial picture ---------- */
+.sgk-admin .seg button{padding:8px 14px;font:600 13px/1 var(--f-body);color:var(--accent);background:transparent;border:0;cursor:pointer}
+.sgk-admin .seg button.on{background:var(--accent);color:var(--accent-ink)}
+.sgk-admin .seg button:disabled:not(.on){opacity:.5;cursor:not-allowed}
+.sgk-admin .ss-key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.sgk-admin .ss-key>span{display:inline-flex;align-items:center;gap:6px}
+.sgk-admin .ss-sw{width:12px;height:12px;border-radius:50%;background:#e8710a;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.sgk-admin .ss-sw.am{background:#1f5fbf}
+.sgk-admin .ss-stage{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:2400/1000;touch-action:none;user-select:none;-webkit-user-select:none}
+.sgk-admin .ss-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sgk-admin .ss-pins{position:absolute;inset:0;pointer-events:none}
+.sgk-admin .ss-pin{position:absolute;width:0;height:0;padding:0;border:0;background:none;pointer-events:auto;cursor:grab;touch-action:none}
+.sgk-admin .ss-pin:active{cursor:grabbing}
+.sgk-admin .ss-pin:focus-visible{outline:none}
+.sgk-admin .ss-pin .lm-ln{left:0;top:-26px;height:26px}
+.sgk-admin .ss-pin .lm-card{left:-12px;bottom:24px;color:#fff;text-align:left;pointer-events:auto}
+.sgk-admin .ss-pin .lm-dot{left:0;top:0}
+.sgk-admin .ss-pin.on{z-index:2}
+.sgk-admin .ss-pin.on .lm-card,.sgk-admin .ss-pin:focus-visible .lm-card{outline:3px solid var(--gold);outline-offset:2px}
+.sgk-admin .ss-pin.on .lm-dot{box-shadow:0 0 0 4px var(--gold)}
+.sgk-admin .ss-list{display:grid;gap:6px}
+.sgk-admin .ss-row{display:flex;gap:10px;align-items:center;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;font:inherit}
+.sgk-admin .ss-row:hover{border-color:var(--accent);background:var(--accent-soft)}
+.sgk-admin .ss-row>span:last-child{display:grid;gap:0;min-width:0}
+.sgk-admin .ss-row b{font-size:14px;line-height:1.3}
+.sgk-admin .ss-row .meta{font-size:12.5px}
+.sgk-admin .ss-ic{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-size:18px;background:#fde3cc}
+.sgk-admin .ss-ic.am{background:#d7e4f7}
+.sgk-admin .ss-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.sgk-admin .ss-icons button{height:38px;border-radius:8px;border:1.5px solid var(--line);background:transparent;font-size:19px;line-height:1;cursor:pointer}
+.sgk-admin .ss-icons button.on{border-color:var(--accent);background:var(--accent-soft)}
+.sgk-admin .ss-icons button:disabled{cursor:not-allowed}
+.sgk-admin .ss-save{display:grid;gap:10px}
+.sgk-admin .ss-save.dirty{border-color:var(--gold);background:var(--gold-soft)}
+.sgk-admin .ss-save{position:sticky;bottom:12px;z-index:1;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+
+/* ---------- Media tab: gallery tiles, picker, upload ---------- */
+.sgk-admin .mg-grid{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.sgk-admin .mg-tile{display:grid;gap:8px;align-content:start;min-width:0}
+.sgk-admin .mg-img{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--line)}
+.sgk-admin .mg-img img{object-fit:cover}
+.sgk-admin .mg-badge{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.62);color:#fff;font:600 11px/1 var(--f-body);text-transform:uppercase;letter-spacing:.05em;padding:5px 7px;border-radius:5px}
+.sgk-admin .mg-play{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--gold-ink);font-size:17px}
+.sgk-admin .mg-cap{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:500 14px/1.3 var(--f-body);background:var(--bg);color:var(--fg)}
+.sgk-admin .mg-cap:focus{border-color:var(--accent);outline:none}
+.sgk-admin .mg-acts{display:flex;align-items:center;gap:6px}
+.sgk-admin .mg-acts .icon-btn{width:32px;height:32px}
+.sgk-admin .mg-acts .icon-btn:disabled{opacity:.35;cursor:default}
+.sgk-admin .mg-acts .pe-del{margin-left:auto}
+.sgk-admin .mg-up{position:relative;width:max-content;cursor:pointer}
+.sgk-admin .mg-up.busy{opacity:.6;cursor:progress}
+.sgk-admin .mg-up:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.sgk-admin .mg-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;max-height:260px;overflow:auto;padding:2px}
+.sgk-admin .mg-pick button{position:relative;aspect-ratio:4/3;border-radius:7px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:var(--line)}
+.sgk-admin .mg-pick button img{object-fit:cover}
+.sgk-admin .mg-pick button.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.sgk-admin .mg-prev{max-width:100%}
+.sgk-admin .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- Area rates: pincode lookup note in the edit window ---------- */
+.sgk-admin .geo-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-radius:10px;font-size:14px;background:var(--accent-soft);border:1px solid transparent}
+.sgk-admin .geo-note>span{flex:1 1 260px;min-width:0}
+.sgk-admin .geo-note a{font-weight:600;color:var(--accent)}
+.sgk-admin .geo-note.busy{background:var(--gold-soft)}
+.sgk-admin .geo-note.miss{background:#fbe3e1;border-color:var(--st-sold)}
+
+/* ---------- CRM (simple version): pipeline, filter bar, board, cards ---------- */
+.sgk-admin .pipe{display:flex;flex-wrap:wrap;align-items:center;gap:6px 2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface, #fff)}
+.sgk-admin .pipe-step{display:inline-flex;align-items:center;gap:2px}
+.sgk-admin .pipe-arrow{color:var(--muted);font-size:18px;padding:0 3px}
+.sgk-admin .pipe-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--fg);font:600 13px/1 var(--f-body);cursor:pointer}
+.sgk-admin .pipe-btn b{min-width:20px;padding:3px 6px;border-radius:99px;background:var(--line);font-size:12px;text-align:center}
+.sgk-admin .pipe-btn.new b{background:var(--gold-soft);color:var(--lock)}
+.sgk-admin .pipe-btn.work b{background:var(--accent-soft);color:var(--accent)}
+.sgk-admin .pipe-btn.won b{background:var(--st-available);color:#fff}
+.sgk-admin .pipe-btn:hover{border-color:var(--accent)}
+.sgk-admin .pipe-btn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.sgk-admin .pipe-btn.on b{background:rgba(255,255,255,.25);color:#fff}
+.sgk-admin .crm-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.sgk-admin .crm-search{flex:1 1 260px;min-width:0}
+.sgk-admin .crm-search input{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font:inherit;color:var(--fg)}
+.sgk-admin .crm-bar .chip{cursor:pointer;padding:7px 12px}
+.sgk-admin .crm-bar .chip.warn b{color:var(--st-sold)}
+.sgk-admin .crm-bar .chip.warn.on b{color:inherit}
+.sgk-admin .linkish{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
+.sgk-admin .crm-board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px;align-items:start}
+.sgk-admin .crm-board.one{grid-auto-columns:minmax(0,1fr)}
+.sgk-admin .crm-board.one .crm-col{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.sgk-admin .crm-board.one .crm-col header{grid-column:1/-1}
+.sgk-admin .crm-col{display:grid;gap:10px;align-content:start;padding:10px;border-radius:12px;background:rgba(0,0,0,.035);border-top:4px solid var(--line);min-height:160px}
+.sgk-admin .crm-col.new{border-top-color:var(--gold)}
+.sgk-admin .crm-col.work{border-top-color:var(--accent)}
+.sgk-admin .crm-col.won{border-top-color:var(--st-available)}
+.sgk-admin .crm-col.lost{border-top-color:var(--st-booked)}
+.sgk-admin .crm-col.over{outline:2px dashed var(--accent);outline-offset:-2px;background:var(--accent-soft)}
+.sgk-admin .crm-col header{display:grid;gap:2px}
+.sgk-admin .crm-col h4{margin:0;display:flex;justify-content:space-between;font-size:14px}
+.sgk-admin .crm-col header .meta{font-size:12px}
+.sgk-admin .crm-card{display:grid;gap:5px;padding:11px 12px;border-radius:10px;background:var(--surface, #fff);border:1px solid var(--line);cursor:pointer;text-align:left;min-width:0}
+.sgk-admin .crm-card:hover{border-color:var(--accent);box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.sgk-admin .crm-card.fresh{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.sgk-admin .crm-card .meta{font-size:12.5px;line-height:1.35}
+.sgk-admin .crm-card-h{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sgk-admin .crm-card-h b{font-size:14.5px;line-height:1.25}
+.sgk-admin .crm-next{font:600 13px/1.3 var(--f-body);color:var(--accent)}
+.sgk-admin .crm-next.late,.sgk-admin td.crm-late{color:var(--st-sold);font-weight:600}
+.sgk-admin .crm-card-f{display:flex;gap:6px;align-items:center;margin-top:3px}
+.sgk-admin .crm-card-f .btn{padding:5px 10px}
+.sgk-admin .crm-move{width:0;flex:1 1 0;min-width:0;max-width:100%}
+.sgk-admin td .crm-move{width:auto;flex:none}
+.sgk-admin .crm-empty{font-size:12.5px;padding:6px 2px}
+.sgk-admin .stg{font:600 12px/1 var(--f-body);padding:4px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.sgk-admin .stg.won{background:var(--st-available);color:#fff}
+.sgk-admin .stg.lost{background:var(--line);color:var(--muted)}
+.sgk-admin .stg.new{background:var(--gold-soft);color:var(--lock)}
+.sgk-admin .crm-who{font-size:12.5px;line-height:1.35}
+.sgk-admin .crm-who b{font-weight:600}
+
+/* ---------- Sales dashboard ("My work") ---------- */
+.sgk-admin .sd-todo>div{align-items:center}
+.sgk-admin .sd-who{color:var(--fg);text-decoration:none;flex:1 1 260px;min-width:0;line-height:1.45}
+.sgk-admin .sd-who:hover b{color:var(--accent)}
+.sgk-admin .sd-why{display:block;font-size:12px;font-weight:600;letter-spacing:.01em;margin-bottom:2px}
+.sgk-admin .sd-why::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:currentColor}
+.sgk-admin .sd-why.t-visit{color:var(--acct)}
+.sgk-admin .sd-why.t-late{color:#b3261e}
+.sgk-admin .sd-why.t-due{color:var(--lock)}
+.sgk-admin .sd-why.t-new{color:var(--accent)}
+.sgk-admin .sd-acts{display:flex;gap:6px;flex-wrap:wrap}
+.sgk-admin .sd-pipe{display:grid;gap:4px}
+.sgk-admin .sd-pipe>a{display:grid;grid-template-columns:118px 1fr 32px;gap:10px;align-items:center;padding:5px 6px;border-radius:8px;color:var(--fg);text-decoration:none;font-size:13.5px}
+.sgk-admin .sd-pipe>a:hover{background:var(--accent-soft)}
+.sgk-admin .sd-pipe>a.zero{color:var(--muted)}
+.sgk-admin .sd-pipe b{text-align:right}
+.sgk-admin .sd-bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.sgk-admin .sd-bar>span{display:block;height:100%;border-radius:5px;background:var(--accent);min-width:0}
+.sgk-admin .sd-bar>span.lost{background:var(--muted)}
+.sgk-admin .sd-line{display:flex;gap:12px;align-items:baseline;color:var(--fg);text-decoration:none;font-size:14px;line-height:1.45}
+.sgk-admin .sd-line>b{font-size:24px;min-width:32px}
+.sgk-admin a.sd-line:hover span{color:var(--accent)}
+
+/* ---------- Add staff: role picker ---------- */
+.sgk-admin fieldset.field{border:0;padding:0;margin:0;min-width:0}
+.sgk-admin .role-pick{display:grid;gap:6px;margin-top:4px}
+.sgk-admin .role-opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-weight:400}
+.sgk-admin .role-opt.on{border-color:var(--accent);background:var(--accent-soft)}
+.sgk-admin .role-opt input[type=radio]{width:auto;min-height:0;height:auto;flex:none;margin:3px 0 0;padding:0;accent-color:var(--accent)}
+.sgk-admin .role-opt>span{display:grid;gap:2px}
+
+/* ---------- Picture field in content forms (home page slides ...) ---------- */
+.sgk-admin .img-field{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.sgk-admin .img-thumb{position:relative;width:220px;max-width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--line);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.sgk-admin .img-thumb img{object-fit:cover}
+
+/* ---------- Content form builder (ShapeEditor) ----------
+   The design's ".grid" class (design.css) also matches Tailwind's "grid"
+   utility and forces 280px columns and a 16px gap on every grid. Inside the
+   form builder, hand columns and gaps back to the Tailwind classes. */
+.sgk-admin .shape-ed .grid{grid-template-columns:revert-layer;gap:revert-layer}
+.sgk-admin .shape-ed .se-item{transition:border-color .15s}
+.sgk-admin .shape-ed .se-item:hover,.sgk-admin .shape-ed .se-item[open]{border-color:var(--accent)}
+.sgk-admin .shape-ed .se-item[open]>summary{background:var(--accent-soft);border-radius:8px 8px 0 0}
+.sgk-admin .shape-ed .se-toggle::after{content:"Edit ▾"}
+.sgk-admin .shape-ed .se-item[open] .se-toggle::after{content:"Close ▴"}
+@media (max-width:560px){.sgk-admin .shape-ed .se-toggle{display:none}}
+
+/* Long forms: the Save bar stays in view while scrolling. */
+.sgk-admin .save-bar{position:sticky;bottom:0;z-index:5;background:var(--surface);border-top:1px solid var(--line);margin:0 -18px -18px;padding:12px 18px;border-radius:0 0 14px 14px}
+.sgk-admin .save-bar.dirty{box-shadow:0 -6px 16px rgba(0,0,0,.06)}
+
+/* ---------- Settings: social media links ---------- */
+.sgk-admin .soc{border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px;margin:0;display:grid;gap:10px;min-width:0}
+.sgk-admin .soc>legend{font-weight:600;font-size:15px;padding:0 6px}
+.sgk-admin .soc-list{display:grid;gap:8px}
+.sgk-admin .soc-row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.sgk-admin .soc-row.off{background:var(--bg)}
+.sgk-admin .soc-row.off .soc-ic{opacity:.45}
+.sgk-admin .soc-ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--brand-deep,#1f3d14);color:#fff;margin-top:2px}
+.sgk-admin .soc-main{flex:1 1 260px;min-width:0;display:grid;gap:4px}
+.sgk-admin .soc-name{font-weight:600;font-size:14px}
+.sgk-admin .soc-main input{font:inherit;font-size:14px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+.sgk-admin .soc-main input:focus{border-color:var(--accent);outline:none}
+.sgk-admin .soc-main input[aria-invalid=true]{border-color:#b3261e}
+.sgk-admin .soc-side{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.sgk-admin .soc-show{display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:500;cursor:pointer}
+.sgk-admin .soc-show input{width:auto;min-height:0;accent-color:var(--accent)}
+.sgk-admin .soc-ctl{display:flex;gap:4px}
+.sgk-admin .soc-ctl button{width:30px;height:30px;border-radius:7px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:13px;color:var(--fg)}
+.sgk-admin .soc-ctl button:hover:not(:disabled){border-color:var(--accent)}
+.sgk-admin .soc-ctl button:disabled{opacity:.35;cursor:default}
+.sgk-admin .soc-ctl button.rm{color:#b3261e}
+.sgk-admin .soc-add{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sgk-admin .soc-add .chip{display:inline-flex;gap:6px;align-items:center}
+@media (max-width:560px){.sgk-admin .soc-side{margin-top:0}}

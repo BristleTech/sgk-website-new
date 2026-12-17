@@ -2,11 +2,13 @@
 
 /**
  * CUSTOMER ACTIONS. Each one checks the caller again on the server
- * (authorize), and the database only lets a person change their own name
- * (column grant + Row Level Security on public.profiles).
+ * (authorize). A person may only ever change their own details.
  */
+import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
-import { getSupabaseServerClient } from "@/lib/supabase/server";
+import { getDb } from "@/db";
+import { users } from "@/db/schema";
+import { NOT_SET_UP } from "@/modules/auth/config";
 import { authorize } from "@/modules/auth/session";
 
 export type SaveResult = { ok: true; message: string } | { ok: false; error: string };
@@ -16,11 +18,9 @@ export async function updateMyName(rawName: string): Promise<SaveResult> {
   if (!auth.ok) return auth;
   const fullName = String(rawName ?? "").trim().slice(0, 120);
   if (!fullName) return { ok: false, error: "Enter your full name." };
-
-  const supabase = await getSupabaseServerClient();
-  if (!supabase) return { ok: false, error: "Sign-in isn't set up on this website yet." };
-  const { error } = await supabase.from("profiles").update({ full_name: fullName }).eq("id", auth.session.userId);
-  if (error) return { ok: false, error: "Couldn't save. Please try again." };
+  const db = getDb();
+  if (!db) return { ok: false, error: NOT_SET_UP };
+  await db.update(users).set({ fullName }).where(eq(users.id, auth.session.userId));
   revalidatePath("/account");
   return { ok: true, message: "Name saved." };
 }

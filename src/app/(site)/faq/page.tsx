@@ -4,7 +4,7 @@
  * Also outputs FAQPage structured data so search engines can show the answers.
  */
 import type { Metadata } from "next";
-import { DemoEnquiryForm } from "@/components/forms/DemoEnquiryForm";
+import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { FaqExplorer } from "@/components/faq/FaqExplorer";
 import { Card } from "@/components/ui/Card";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -38,7 +38,7 @@ export default async function FaqPage() {
       <PageHeader title="Frequently asked questions" lede="Answers to what buyers ask most about buying land with SGK." />
       <FaqExplorer faqs={faqs} />
       <Card goldTop className="max-w-[640px] p-[clamp(18px,3vw,26px)]">
-        <DemoEnquiryForm
+        <EnquiryForm
           heading={<h2>Still have a question?</h2>}
           intro={<p className="text-[13.5px] text-muted">Leave your number and we&apos;ll call you back with an answer.</p>}
           fields={[
@@ -65,7 +65,8 @@ export default async function FaqPage() {
             },
           ]}
           submitLabel="Request callback"
-          successText="On the live site our team would call you back with an answer."
+          source="faq"
+          successText="Our team will call you back with an answer."
         />
       </Card>
     </PageShell>

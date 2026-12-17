@@ -2,7 +2,6 @@
 
 /** Role picker for one user (admin only). Saving calls the changeUserRole server action. */
 import { useState, useTransition } from "react";
-import { Button } from "@/components/ui/Button";
 import { ROLE_LABEL, ROLES, type Role } from "@/modules/auth/permissions";
 import { changeUserRole } from "./actions";
 
@@ -21,14 +20,15 @@ export function RoleSelect({ userId, name, role, isMe }: { userId: string; name:
   }
 
   return (
-    <div className="grid gap-1">
-      <div className="flex flex-wrap items-center gap-2">
+    <div style={{ display: "grid", gap: 4 }}>
+      <div className="tbar">
         <select
           aria-label={`Role for ${name}`}
           value={value}
           onChange={(e) => setValue(e.target.value as Role)}
           disabled={pending}
-          className="rounded-[9px] border border-line bg-bg px-2.5 py-2 text-[14px]"
+          className="mini-in"
+          style={{ width: "auto" }}
         >
           {ROLES.map((r) => (
             <option key={r} value={r}>
@@ -36,12 +36,12 @@ export function RoleSelect({ userId, name, role, isMe }: { userId: string; name:
             </option>
           ))}
         </select>
-        <Button size="sm" variant="ghost" onClick={save} disabled={pending || value === role}>
+        <button type="button" className="btn ghost sm" onClick={save} disabled={pending || value === role}>
           {pending ? "Saving…" : "Save"}
-        </Button>
+        </button>
       </div>
       {msg && (
-        <span role={msg.ok ? "status" : "alert"} className={msg.ok ? "text-[12.5px] text-accent" : "text-[12.5px] text-st-sold"}>
+        <span role={msg.ok ? "status" : "alert"} className={msg.ok ? "meta" : "err"}>
           {msg.text}
         </span>
       )}

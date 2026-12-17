@@ -1,47 +1,69 @@
 /**
- * STAFF AREA FRAME (design: .admin / .aside / .amain): sidebar with the menu
- * on the left (a scrolling row on phones), a top bar with "Back to website",
- * who is signed in and "Sign out", then the page.
- * One frame for all staff roles; the menu is built from the permission table.
+ * STAFF AREA FRAME, as in the design (adminShell): the sidebar with the logo
+ * and the menu, then the main column with the top bar ("Back to website",
+ * who is signed in, "Sign out") and the page.
+ *
+ * Everything sits inside .sgk-admin, which scopes the design's stylesheet
+ * (src/app/admin/design.css) to the admin. The menu is built from the
+ * permission table; modules the role can't edit say "view" or "status".
+ * CRM and Enquiries show a badge with the number of new items.
  */
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { ButtonLink } from "@/components/ui/Button";
+import { Suspense, type ReactNode } from "react";
+import { getSiteSettings } from "@/lib/content";
 import { levelFor, ROLE_LABEL } from "@/modules/auth/permissions";
 import type { Session } from "@/modules/auth/session";
-import { SignOutButton } from "@/modules/auth/SignOutButton";
+import { signOut } from "@/modules/auth/actions";
+import { leadStats, newEnquiryCount } from "@/modules/leads/data";
+import { firstProjectId } from "@/modules/projects/data";
 import { AdminNav, type NavItem } from "./AdminNav";
-import { ADMIN_MODULES, adminHref } from "./modules";
+import { ADMIN_MODULES } from "./modules";
 
-export function AdminShell({ session, children }: { session: Session; children: ReactNode }) {
+export async function AdminShell({ session, children }: { session: Session; children: ReactNode }) {
+  const [settings, stats, newEnquiries, pid] = await Promise.all([
+    getSiteSettings(),
+    leadStats(session),
+    levelFor(session.role, "enquiries") ? newEnquiryCount() : 0,
+    firstProjectId(),
+  ]);
+  const badges: Partial<Record<string, number>> = { crm: stats?.newLeads ?? 0, enquiries: newEnquiries };
   const items: NavItem[] = ADMIN_MODULES.flatMap((m) => {
     const level = levelFor(session.role, m.module);
-    return level ? [{ href: adminHref(m), label: m.label, level }] : [];
+    return level ? [{ module: m.module, href: m.href(pid), label: m.label, level, badge: badges[m.module] ?? 0, soon: !m.built }] : [];
   });
+
   return (
-    <div className="grid min-h-screen grid-cols-[minmax(0,1fr)] content-start min-[900px]:grid-cols-[230px_minmax(0,1fr)]">
-      <aside className="border-b border-line bg-surface px-4 py-3 min-[900px]:sticky min-[900px]:top-0 min-[900px]:h-screen min-[900px]:overflow-auto min-[900px]:border-r min-[900px]:border-b-0">
-        <Link href="/admin" className="mb-2.5 flex items-center gap-2 font-display text-[17px] font-bold text-brand no-underline dark:text-accent">
-          {/* eslint-disable-next-line @next/next/no-img-element -- small fixed-size logo */}
-          <img src="/img/logo-mark.png" alt="" width={44} height={44} className="h-11 w-auto rounded-lg bg-white p-1" />
-          Admin
-        </Link>
-        <AdminNav items={items} />
-      </aside>
-      <main id="main" className="grid min-w-0 content-start gap-[22px] px-4 pt-[22px] pb-[60px] min-[900px]:px-7">
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-line pb-3">
-          <ButtonLink href="/" variant="ghost" size="sm">
-            ← Back to website
-          </ButtonLink>
-          <span className="flex flex-wrap items-center gap-2.5">
-            <span className="text-[13.5px] text-muted">
-              Signed in as <b className="text-fg">{session.email}</b> · {ROLE_LABEL[session.role]}
+    <div className="sgk-admin">
+      <div className="admin">
+        <aside className="aside">
+          <Link className="logo" href="/admin" aria-label="Admin home">
+            {/* eslint-disable-next-line @next/next/no-img-element -- the design's logo mark, fixed height */}
+            <img className="logo-mark" src={settings.logo.src} alt={settings.brand} />
+            <span>Admin</span>
+          </Link>
+          <Suspense fallback={<nav aria-label="Admin" />}>
+            <AdminNav items={items} />
+          </Suspense>
+        </aside>
+        <div className="amain" id="main">
+          <div className="atop">
+            <Link className="btn ghost sm" href="/">
+              ← Back to website
+            </Link>
+            <span className="atop-who">
+              <span className="meta">
+                Signed in as <b>{session.email}</b> · {ROLE_LABEL[session.role]}
+              </span>
+              <form action={signOut}>
+                <button type="submit" className="btn sm">
+                  Sign out
+                </button>
+              </form>
             </span>
-            <SignOutButton />
-          </span>
+          </div>
+          {children}
         </div>
-        {children}
-      </main>
+      </div>
     </div>
   );
 }

@@ -104,7 +104,8 @@ export function HeroSlider({ brand, slides, intervalSecs, plan }: Props) {
       ref={rootRef}
       aria-roledescription="carousel"
       aria-label="Highlights"
-      className="relative isolate grid min-h-[calc(min(640px,92vh)-var(--hdr-h))] touch-pan-y items-center overflow-hidden bg-hero-bg pb-14 pt-12 text-hero-fg"
+      // Pulled up under the header so the glass header shows the photo through it.
+      className="relative isolate -mt-[var(--hdr-h)] grid min-h-[min(640px,92vh)] touch-pan-y items-center overflow-hidden bg-hero-bg pb-14 pt-[calc(var(--hdr-h)+3rem)] text-hero-fg"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
       onFocus={() => setHovering(true)}

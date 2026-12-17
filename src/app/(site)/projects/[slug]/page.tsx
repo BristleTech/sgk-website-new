@@ -38,8 +38,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProjectBySlug((await params).slug);
   if (!p) return {};
   return {
-    title: p.name,
-    description: `${p.tagline} ${p.location}, ${p.state}. ${p.approval} approved plotted layout.`,
+    title: p.seo?.title.trim() || p.name,
+    description: p.seo?.description.trim() || `${p.tagline} ${p.location}, ${p.state}. ${p.approval} approved plotted layout.`,
     openGraph: { images: [{ url: p.cover.src, width: p.cover.width, height: p.cover.height, alt: p.cover.alt }] },
   };
 }
@@ -234,8 +234,9 @@ export default async function ProjectPage({ params }: Props) {
         data-bottombar
         className="fixed inset-x-0 bottom-0 z-45 grid grid-cols-2 gap-2.5 border-t border-line bg-surface px-[max(16px,env(safe-area-inset-right,0px))] pb-[calc(10px+env(safe-area-inset-bottom,0px))] pt-2.5 min-[960px]:hidden"
       >
-        <ButtonLink href={`/visit?project=${p.slug}`}>Book a site visit</ButtonLink>
-        <ExternalButtonLink href={brochure} variant="ghost">
+        {/* Tighter padding and text on the narrowest phones so both labels fit. */}
+        <ButtonLink href={`/visit?project=${p.slug}`} className="min-w-0 max-[379px]:px-2 max-[379px]:text-[13px]">Book a site visit</ButtonLink>
+        <ExternalButtonLink href={brochure} variant="ghost" className="min-w-0 max-[379px]:px-2 max-[379px]:text-[13px]">
           WhatsApp brochure
         </ExternalButtonLink>
       </div>

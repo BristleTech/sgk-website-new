@@ -5,7 +5,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { DemoEnquiryForm, type DemoField } from "@/components/forms/DemoEnquiryForm";
+import { EnquiryForm, type EnquiryField } from "@/components/forms/EnquiryForm";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Card } from "@/components/ui/Card";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return o ? { title: o.title, description: o.intro } : {};
 }
 
-const contact: DemoField[] = [
+const contact: EnquiryField[] = [
   { name: "name", label: "Full name", required: true, autoComplete: "name" },
   {
     name: "phone",
@@ -44,7 +44,7 @@ export default async function OpportunityPage({ params }: Params) {
   const other = all.find((x) => x.slug !== o.slug);
   const projects = await getProjects();
 
-  const fields: DemoField[] =
+  const fields: EnquiryField[] =
     o.slug === "jd-jv"
       ? [
           ...contact,
@@ -148,16 +148,17 @@ export default async function OpportunityPage({ params }: Params) {
           )}
         </section>
         <Card className="border-t-4 border-t-gold p-[clamp(18px,3vw,28px)]">
-          <DemoEnquiryForm
+          <EnquiryForm
             fields={fields}
             twoColumns
             gold
             heading={<h2>{o.formTitle}</h2>}
             submitLabel="Send enquiry"
+            source={o.slug}
             successText={
               o.slug === "jd-jv"
-                ? "On the live site our land team would call you within 2 working days."
-                : "On the live site our investment team would call you within 2 working days."
+                ? "Our land team will call you within 2 working days."
+                : "Our investment team will call you within 2 working days."
             }
           />
         </Card>

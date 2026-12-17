@@ -20,14 +20,17 @@ import { IconButton } from "@/components/ui/IconButton";
 import { cn } from "@/lib/cn";
 import { useSignedIn } from "@/modules/auth/useSignedIn";
 import type { NavItem, NavLink } from "@/types/content";
-import { ThemeToggle } from "./ThemeToggle";
 
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
 const hasChildren = (m: NavItem): m is { label: string; children: NavLink[] } => "children" in m;
 
 const navLink =
-  "whitespace-nowrap rounded-lg px-[9px] py-2 font-body text-sm font-medium leading-[1.6] text-fg no-underline transition-colors hover:bg-accent-soft hover:text-accent";
-const navLinkOn = "bg-accent-soft text-accent";
+  "whitespace-nowrap rounded-lg px-[9px] py-2 font-body text-sm font-medium leading-[1.6] text-fg no-underline transition-colors hover:bg-accent-soft hover:text-accent" +
+  // Over the home banner (clear glass header): white text, white-tint hover.
+  " group-data-[hero]/hdr:text-white group-data-[hero]/hdr:[text-shadow:0_1px_2px_rgba(0,0,0,.35)] group-data-[hero]/hdr:hover:bg-white/15 group-data-[hero]/hdr:hover:text-white";
+const navLinkOn = "bg-accent-soft text-accent group-data-[hero]/hdr:bg-white/20 group-data-[hero]/hdr:text-white";
+// "Sign in" outline and the menu button, turned white over the home banner.
+const onHeroOutline = "group-data-[hero]/hdr:border-white/70 group-data-[hero]/hdr:text-white group-data-[hero]/hdr:hover:border-white group-data-[hero]/hdr:hover:bg-white group-data-[hero]/hdr:hover:text-accent";
 
 /** Desktop menu with dropdowns, action buttons, and the mobile menu (below 1240 px). */
 export function HeaderNav({ menu }: { menu: NavItem[] }) {
@@ -129,19 +132,18 @@ export function HeaderNav({ menu }: { menu: NavItem[] }) {
           (hidden on small phones; they move into the menu panel), and the menu button (below 1240 px). */}
       <div className="flex items-center gap-2">
         {/* Signed in: "My dashboard" (/account sends staff on to /admin). */}
-        <Link href={signedIn ? "/account" : "/login"} className={buttonClass("ghost", "sm", "max-nav:hidden")}>
+        <Link href={signedIn ? "/account" : "/login"} className={buttonClass("ghost", "sm", cn("max-nav:hidden", onHeroOutline))}>
           {signedIn ? "My dashboard" : "Sign in"}
         </Link>
         <Link href="/visit" className={buttonClass("primary", "sm", "max-[520px]:hidden")}>
           Book a visit
         </Link>
-        <ThemeToggle className="max-[520px]:hidden" />
         <IconButton
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
           onClick={() => setMobileOpen((v) => !v)}
-          className="nav:hidden"
+          className={cn("nav:hidden", onHeroOutline)}
         >
           <span aria-hidden="true">{mobileOpen ? "✕" : "☰"}</span>
         </IconButton>
@@ -199,7 +201,6 @@ export function HeaderNav({ menu }: { menu: NavItem[] }) {
               <Link href="/visit" className={buttonClass("primary", "sm")}>
                 Book a visit
               </Link>
-              <ThemeToggle className="min-[521px]:hidden" />
             </div>
           </div>
         </nav>

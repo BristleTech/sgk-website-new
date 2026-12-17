@@ -1,12 +1,14 @@
 /**
  * TOOL CARDS: "Check prices before you visit". Three cards linking to the
- * land price, pincode and EMI calculators.
+ * land price, pincode and EMI calculators. Tools not open yet (see
+ * src/lib/tools.ts) wear a lock and say "Coming soon".
  */
 
 import Link from "next/link";
 import { buttonClass } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
+import { isLiveTool } from "@/lib/tools";
 import type { ToolTeaser } from "@/types/content";
 
 export function ToolCards({ tools }: { tools: ToolTeaser[] }) {
@@ -35,7 +37,7 @@ export function ToolCards({ tools }: { tools: ToolTeaser[] }) {
                 "mt-1 self-end justify-self-start group-hover:bg-accent group-hover:text-accent-ink",
               )}
             >
-              Open <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+              {isLiveTool(t.href) ? "Open the tool →" : "🔒 Coming soon"}
             </span>
           </Link>
         ))}

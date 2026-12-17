@@ -1,8 +1,8 @@
 /**
  * PROJECTS LIST  (/projects)
  *
- * Filter bar, a "N of M projects" line, then a grid of project cards, or a
- * map with ?view=map. The filters live in the address (?status=...&city=...),
+ * Filter bar, a "N of M projects" line, then a grid of project cards.
+ * The filters live in the address (?status=...&city=...),
  * so this Server Component reads them and filters here; nothing is filtered
  * in the browser.
  */
@@ -10,7 +10,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ProjectFilters } from "@/components/projects/ProjectFilters";
-import { ProjectMap } from "@/components/projects/ProjectMap";
 import { buttonClass } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PageShell } from "@/components/ui/PageShell";
@@ -37,7 +36,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
   const query = new URLSearchParams(
     Object.entries(params).flatMap(([k, v]) => (typeof v === "string" ? [[k, v]] : Array.isArray(v) && v[0] ? [[k, v[0]]] : [])),
   ).toString();
-  const clearHref = f.view === "map" ? "/projects?view=map" : "/projects";
+  const clearHref = "/projects";
 
   return (
     <PageShell>
@@ -62,15 +61,13 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
       {list.length === 0 ? (
         <div className="rounded-card border-[1.5px] border-dashed border-line p-[18px] text-center text-muted">
           <h2 className="mb-1.5 text-[17px] text-fg">No projects match</h2>
-          <p>Try a wider price band or plot size.</p>
+          <p>Try a wider plot size range.</p>
           <p className="mt-2.5">
             <Link href={clearHref} scroll={false} className={buttonClass("ghost", "sm")}>
               Clear filters
             </Link>
           </p>
         </div>
-      ) : f.view === "map" ? (
-        <ProjectMap projects={list} />
       ) : (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-4">
           {list.map((p) => (

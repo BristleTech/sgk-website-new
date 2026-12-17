@@ -88,6 +88,7 @@ export default async function PartnersPage() {
           {types.map((t) => (
             <ButtonLink key={t.slug} href={`/partners/${t.slug}`} variant="ghost" size="sm">
               {t.name}
+              {t.comingSoon && <span className="text-[12px] font-normal text-muted"> · Coming soon</span>}
             </ButtonLink>
           ))}
         </div>

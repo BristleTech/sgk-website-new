@@ -1,102 +1,139 @@
 /**
- * USERS (/admin/users): the design's "Website users" and "Staff and roles" tabs.
- * Admin only (users: edit). New people always join as Customer; to make
- * someone staff, find them under Website users and change their role.
+ * USERS (/admin/users?tab=customers|partners|staff), like the design:
+ * Website users, Partners (Channel Partner applications) and Staff and roles.
+ * Admin only. People who sign up on the website join as Customer. Staff are
+ * added with "Add staff" (or by changing a customer's role) and sign in at
+ * /login with their work email.
  */
 import Link from "next/link";
-import { cn } from "@/lib/cn";
 import { can, ROLE_LABEL } from "@/modules/auth/permissions";
 import type { Session } from "@/modules/auth/session";
+import { leadRef } from "@/modules/leads/constants";
+import { listLeads } from "@/modules/leads/data";
 import { listUsers } from "./data";
-import { AdminHeading } from "./notices";
+import { AddStaffButton } from "./AddStaffButton";
 import { RoleSelect } from "./RoleSelect";
+import { AHead, ago, fmtDay, StagePill, TableWrap } from "./ui";
 
-const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+export type UsersTab = "customers" | "partners" | "staff";
 
-export async function UsersPage({ session, tab, q }: { session: Session; tab: "customers" | "staff"; q: string }) {
-  const users = await listUsers({ staff: tab === "staff", q });
+const TABS: [UsersTab, string][] = [
+  ["customers", "Website users"],
+  ["partners", "Partners"],
+  ["staff", "Staff and roles"],
+];
+
+const SUB: Record<UsersTab, string> = {
+  customers: "Everyone who has signed up on the website. To make someone staff, change their role here.",
+  partners: "Channel Partner applications from the website. Work them in Enquiries or the CRM.",
+  staff: "Add salespeople and other staff here. They sign in at /login with their work email (a code is emailed, no password) and land on their own dashboard.",
+};
+
+export async function UsersPage({ session, tab, q }: { session: Session; tab: UsersTab; q: string }) {
   const editable = can(session.role, "users", "edit");
-  const tabs = [
-    ["customers", "Website users"],
-    ["staff", "Staff and roles"],
-  ] as const;
-
   return (
     <>
-      <AdminHeading
-        title="Users"
-        intro={
-          tab === "staff"
-            ? "Staff sign in with the same email code. Their role decides the modules they see."
-            : "Everyone who has signed up on the website. To make someone staff, change their role here."
-        }
-      />
-      <nav aria-label="Users" className="flex gap-1.5 overflow-x-auto">
-        {tabs.map(([k, label]) => (
-          <Link
-            key={k}
-            href={`/admin/users?tab=${k}`}
-            aria-current={tab === k ? "page" : undefined}
-            className={cn(
-              "rounded-full border-[1.5px] px-3.5 py-2 text-[13px] leading-none font-semibold whitespace-nowrap no-underline",
-              tab === k ? "border-accent bg-accent text-accent-ink" : "border-line text-fg",
-            )}
-          >
+      <AHead title="Users" sub={SUB[tab]} extra={editable ? <AddStaffButton /> : null} />
+      <nav className="tabs" aria-label="Users">
+        {TABS.map(([k, label]) => (
+          <Link key={k} href={`/admin/users?tab=${k}`} className={tab === k ? "on" : undefined} aria-current={tab === k ? "page" : undefined}>
             {label}
           </Link>
         ))}
       </nav>
-      <form role="search" className="flex flex-wrap gap-2" action="/admin/users">
+      <form role="search" className="frow" action="/admin/users">
         <input type="hidden" name="tab" value={tab} />
-        <label htmlFor="uq" className="sr-only">
-          Search users
+        <label className="field" htmlFor="uq">
+          Search
+          <input id="uq" name="q" defaultValue={q} placeholder="Name, email or mobile" />
         </label>
-        <input
-          id="uq"
-          name="q"
-          defaultValue={q}
-          placeholder="Name, email or mobile"
-          className="w-full max-w-[320px] rounded-[10px] border border-line bg-bg px-3 py-2 text-[14px]"
-        />
-        <button type="submit" className="rounded-[10px] border border-line px-3 py-2 text-[14px] font-semibold">
+        <button type="submit" className="btn ghost sm">
           Search
         </button>
       </form>
-      <div className="overflow-x-auto rounded-xl border border-line bg-surface">
-        <table className="w-full min-w-[640px] border-collapse text-[13.5px]">
-          <thead>
-            <tr className="[&_th]:border-b [&_th]:border-line [&_th]:bg-bg [&_th]:px-3 [&_th]:py-2.5 [&_th]:text-left [&_th]:text-[11.5px] [&_th]:font-semibold [&_th]:tracking-[.05em] [&_th]:text-muted [&_th]:uppercase">
-              <th>Name</th>
-              <th>Email</th>
-              <th>Mobile</th>
-              <th>Joined</th>
-              <th>Role</th>
-            </tr>
-          </thead>
-          <tbody className="[&_td]:border-b [&_td]:border-line [&_td]:px-3 [&_td]:py-2.5 [&_td]:align-top">
-            {users.map((u) => (
-              <tr key={u.id}>
-                <td>
-                  {u.fullName || "—"}
-                  {u.id === session.userId && <span className="ml-1 text-muted">(you)</span>}
-                </td>
-                <td className="[overflow-wrap:anywhere]">{u.email}</td>
-                <td className="tabular-nums">{u.mobile ?? "—"}</td>
-                <td className="text-muted">{fmtDate(u.createdAt)}</td>
-                <td>{editable ? <RoleSelect userId={u.id} name={u.fullName || u.email} role={u.role} isMe={u.id === session.userId} /> : ROLE_LABEL[u.role]}</td>
-              </tr>
-            ))}
-            {users.length === 0 && (
-              <tr>
-                <td colSpan={5} className="text-muted">
-                  {q ? "No users match that search." : tab === "staff" ? "No staff yet." : "No one has signed up yet."}
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-      {users.length === 200 && <p className="text-[13px] text-muted">Showing the newest 200. Search to find others.</p>}
+      {tab === "partners" ? await Partners(session, q) : await People(session, tab, q, editable)}
     </>
+  );
+}
+
+async function People(session: Session, tab: UsersTab, q: string, editable: boolean) {
+  const users = await listUsers({ staff: tab === "staff", q });
+  const staff = tab === "staff";
+  const head = staff ? ["Name", "Email", "Mobile", "Last sign-in", "Open leads", "Role"] : ["Name", "Email", "Mobile", "Joined", "Role"];
+  return (
+    <>
+      <TableWrap head={head}>
+        {users.map((u) => (
+          <tr key={u.id}>
+            <td>
+              {u.fullName || "—"}
+              {u.id === session.userId && <span className="meta"> (you)</span>}
+            </td>
+            <td style={{ overflowWrap: "anywhere" }}>{u.email}</td>
+            <td className="num">{u.mobile ?? "—"}</td>
+            {staff ? (
+              <>
+                <td className="meta">{u.lastSignIn ? ago(u.lastSignIn) : "Not yet"}</td>
+                <td className="num">{u.role === "viewer" && !u.openLeads ? "—" : u.openLeads}</td>
+              </>
+            ) : (
+              <td className="meta">{fmtDay(u.createdAt)}</td>
+            )}
+            <td>{editable ? <RoleSelect userId={u.id} name={u.fullName || u.email} role={u.role} isMe={u.id === session.userId} /> : ROLE_LABEL[u.role]}</td>
+          </tr>
+        ))}
+        {users.length === 0 && (
+          <tr>
+            <td colSpan={head.length} className="meta">
+              {q ? "No users match that search." : tab === "staff" ? "No staff yet." : "No one has signed up yet."}
+            </td>
+          </tr>
+        )}
+      </TableWrap>
+      {users.length === 200 && <p className="meta">Showing the newest 200. Search to find others.</p>}
+    </>
+  );
+}
+
+async function Partners(session: Session, q: string) {
+  const rows = await listLeads(session, { source: "partner", q }, "enquiries");
+  return (
+    <TableWrap head={["Applied", "Name", "Contact", "Location", "RERA", "Status"]}>
+      {rows.map((l) => (
+        <tr key={l.id}>
+          <td className="meta">
+            {fmtDay(l.createdAt)}
+            <br />
+            <Link className="mono" href={`/admin/crm/${l.id}`}>
+              {leadRef(l.id)}
+            </Link>
+          </td>
+          <td>
+            <b>{l.name}</b>
+          </td>
+          <td>
+            <span className="num">{l.mobile}</span>
+            {l.email && (
+              <>
+                <br />
+                <span className="meta">{l.email}</span>
+              </>
+            )}
+          </td>
+          <td>{l.details.location ?? "—"}</td>
+          <td className="mono">{l.details.rera ?? "—"}</td>
+          <td>
+            <StagePill stage={l.stage} />
+          </td>
+        </tr>
+      ))}
+      {rows.length === 0 && (
+        <tr>
+          <td colSpan={6} className="meta">
+            {q ? "No partners match that search." : "No partner applications yet. They come from the Channel Partner page."}
+          </td>
+        </tr>
+      )}
+    </TableWrap>
   );
 }

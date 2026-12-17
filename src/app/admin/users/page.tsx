@@ -12,7 +12,7 @@ export default async function AdminUsers({ searchParams }: Props) {
   const session = await requireStaff("/admin/users");
   if (!can(session.role, "users", "view")) return <NoAccess role={session.role} title="Users" />;
   const sp = await searchParams;
-  const tab = sp.tab === "staff" ? "staff" : "customers";
+  const tab = sp.tab === "staff" || sp.tab === "partners" ? sp.tab : "customers";
   const q = typeof sp.q === "string" ? sp.q : "";
   return <UsersPage session={session} tab={tab} q={q} />;
 }

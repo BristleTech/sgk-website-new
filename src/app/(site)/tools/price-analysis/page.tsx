@@ -1,18 +1,18 @@
 /**
  * PRICE ANALYSIS  (/tools/price-analysis)
- * For signed-in buyers only (price history, projections, area comparison).
- * Sign-in works, but the price data isn't stored yet, so everyone still sees
- * the gate and a blurred preview for now.
+ * Not open yet: shows a "coming soon" box over a blurred preview. When the
+ * price data is stored, this becomes a page for signed-in buyers
+ * (components/ui/SignInGate.tsx for everyone else).
  */
 import type { Metadata } from "next";
+import { ComingSoon } from "@/components/tools/ComingSoon";
 import { ToolTabs } from "@/components/tools/ToolTabs";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PageShell } from "@/components/ui/PageShell";
-import { SignInGate } from "@/components/ui/SignInGate";
 
 export const metadata: Metadata = {
   title: "Price analysis",
-  description: "How SGK plot rates have moved, where they could go, and how areas compare. Sign in to see it.",
+  description: "How SGK plot rates have moved, where they could go, and how areas compare. Coming soon.",
 };
 
 export default function PriceAnalysisPage() {
@@ -20,7 +20,7 @@ export default function PriceAnalysisPage() {
     <PageShell>
       <PageHeader title="Price analysis" lede="How SGK plot rates have moved, where they could go, and how areas compare." />
       <ToolTabs active="/tools/price-analysis" />
-      <SignInGate what="price analysis" next="/tools/price-analysis" />
+      <ComingSoon what="price analysis" text="Soon you'll be able to see price history, 3 and 5 year ranges and area comparisons here." />
       <div aria-hidden="true" className="pointer-events-none mt-1.5 grid grid-cols-1 gap-3.5 opacity-55 blur-[3px] min-[760px]:grid-cols-3">
         {["Price history", "3 and 5 year range", "Compare areas"].map((t) => (
           <div key={t} className="grid gap-1.5 rounded-card border border-line border-t-[3px] border-t-gold bg-surface p-[18px]">

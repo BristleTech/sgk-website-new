@@ -72,7 +72,7 @@ export function LandPriceCalculator({ projects, settings, whatsapp }: Props) {
     e.preventDefault();
     const mobile = cleanMobile(String(new FormData(e.currentTarget).get("mobile") ?? ""));
     if (!isValidMobile(mobile)) return setQuoteError("Enter a 10-digit mobile number.");
-    // LATER (Supabase): save a "calculator" lead with this quote.
+    // LATER (database): save a "calculator" lead with this quote.
     setQuoteError("");
     setQuote("done");
   }

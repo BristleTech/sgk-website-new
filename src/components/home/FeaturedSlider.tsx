@@ -62,7 +62,7 @@ export function FeaturedSlider({ name, slides, imageSecs }: { name: string; slid
       ref={boxRef}
       aria-roledescription="carousel"
       aria-label={`${name} highlights`}
-      className="relative aspect-video overflow-hidden bg-[#0d1a09] min-[760px]:aspect-auto min-[760px]:h-full min-[760px]:min-h-[320px]"
+      className="relative aspect-video w-full overflow-hidden bg-[#0d1a09]"
     >
       <div
         className="flex h-full transition-transform duration-[800ms] ease-[cubic-bezier(.45,.05,.2,1)]"

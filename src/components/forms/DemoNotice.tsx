@@ -1,13 +1,13 @@
 /**
- * DEMO NOTICE: the dashed gold box on every form.
- * The forms are not connected to a database yet, so this tells visitors that
- * nothing they type is sent or saved.
+ * DEMO NOTICE: the dashed gold box on a form that is still a demo (today only
+ * the careers application). It tells visitors that nothing they type is sent
+ * or saved.
  */
 
 import { cn } from "@/lib/cn";
 
 /**
- * Shown on every form until the forms are connected to Supabase.
+ * Shown on demo forms that send nothing (today only the careers application).
  * Remove it (and the demo success text) when submissions are saved for real.
  */
 export function DemoNotice({ className }: { className?: string }) {

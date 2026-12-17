@@ -6,19 +6,22 @@
  *
  * Client Component. "Today" is read in the browser (the page is built ahead
  * of time, so the server's date could be stale). Past days, closed dates and
- * days with no visits are greyed out. Demo: nothing is sent.
+ * days with no visits are greyed out. The request is saved as a "site visit"
+ * lead in the admin's CRM, and the sales team is emailed.
  */
 
 import Link from "next/link";
-import { useId, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useId, useState, useSyncExternalStore, useTransition, type FormEvent } from "react";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 import { dayKey, formatDay, slotsFor } from "@/lib/calc";
 import { cleanMobile, isValidMobile } from "@/lib/format";
 import type { VisitSlots } from "@/types/content";
-import { DemoNotice } from "./DemoNotice";
+import { submitLead } from "@/modules/leads/submit";
 import { SelectField, TextField } from "./Field";
+import { Honeypot } from "./Honeypot";
 import { SuccessMessage } from "./SuccessMessage";
+import { WhatsAppRedirect } from "./WhatsAppRedirect";
 
 type Props = {
   projects: { slug: string; name: string; plotNos: number[] }[];
@@ -27,7 +30,7 @@ type Props = {
   initialPlot?: string;
 };
 
-type Done = { project: string; date: string; slot: string; people: number; pickup: string; mobile: string; slug: string };
+type Done = { project: string; date: string; slot: string; people: number; pickup: string; mobile: string; slug: string; ref: string; whatsapp?: { url: string; delaySecs: number } };
 
 const PICKUPS = ["None", "Hoskote", "Bengaluru"];
 const noop = () => () => {};
@@ -48,6 +51,7 @@ export function VisitForm({ projects, slots, initialProject, initialPlot }: Prop
   const [pickup, setPickup] = useState("None");
   const [error, setError] = useState("");
   const [done, setDone] = useState<Done | null>(null);
+  const [pending, startSending] = useTransition();
 
   const p = projects.find((x) => x.slug === project);
   const plotOk = !!plot && !!p?.plotNos.includes(Number(plot));
@@ -59,9 +63,21 @@ export function VisitForm({ projects, slots, initialProject, initialPlot }: Prop
     const name = String(data.get("name") ?? "").trim();
     const mobile = cleanMobile(String(data.get("mobile") ?? ""));
     if (!name || !isValidMobile(mobile)) return setError("Enter your name and a 10-digit mobile number.");
-    // LATER (Supabase): insert a "site_visits" row and a lead, then send the WhatsApp confirmation.
     setError("");
-    setDone({ project: p?.name ?? "", slug: project, date, slot, people, pickup, mobile });
+    // Saved as a "site visit" lead in the admin's CRM; the sales team is emailed.
+    startSending(async () => {
+      const r = await submitLead({
+        source: "visit",
+        name,
+        mobile,
+        projectSlug: project,
+        plotNo: plotOk ? plot : undefined,
+        details: { date, slot, people: String(people), pickup },
+        website: String(data.get("website") ?? ""),
+      });
+      if (r.ok) setDone({ project: p?.name ?? "", slug: project, date, slot, people, pickup, mobile, ref: r.ref, whatsapp: r.whatsapp });
+      else setError(r.error);
+    });
   }
 
   if (done) {
@@ -72,10 +88,10 @@ export function VisitForm({ projects, slots, initialProject, initialPlot }: Prop
             {done.project} · {formatDay(done.date)}, {done.slot} · {done.people} {done.people === 1 ? "person" : "people"}
             {done.pickup !== "None" ? ` · pickup from ${done.pickup}` : ""}
           </p>
-          <p className="mt-2">
-            <b className="text-fg">Demo only: nothing was sent.</b> On the live site we would confirm on WhatsApp to {done.mobile}.
-          </p>
+          <p className="mt-2">Our team will confirm your visit on WhatsApp to {done.mobile}.</p>
+          <p className="mt-1.5 tabular-nums">Reference {done.ref}</p>
         </SuccessMessage>
+        {done.whatsapp && <WhatsAppRedirect url={done.whatsapp.url} delaySecs={done.whatsapp.delaySecs} />}
         <div className="flex flex-wrap justify-center gap-2.5">
           <Link href={`/projects/${done.slug}`} className={buttonClass("ghost", "sm")}>
             Back to project
@@ -183,7 +199,7 @@ export function VisitForm({ projects, slots, initialProject, initialPlot }: Prop
         <fieldset className="m-0 flex flex-wrap gap-4 border-0 p-0 text-sm">
           <legend className="mb-1.5 p-0 text-[13.5px] font-medium">Pickup</legend>
           {PICKUPS.map((x) => (
-            <label key={x} className="inline-flex items-center gap-1.5">
+            <label key={x} className="inline-flex min-h-10 cursor-pointer items-center gap-1.5">
               <input type="radio" name="pickup" value={x} checked={pickup === x} onChange={() => setPickup(x)} className="size-[18px] accent-accent" /> {x}
             </label>
           ))}
@@ -198,8 +214,10 @@ export function VisitForm({ projects, slots, initialProject, initialPlot }: Prop
             {error}
           </p>
         )}
-        <DemoNotice />
-        <Button type="submit">Request visit</Button>
+        <Honeypot />
+        <Button type="submit" disabled={pending}>
+          {pending ? "Sending…" : "Request visit"}
+        </Button>
       </div>
     </form>
   );

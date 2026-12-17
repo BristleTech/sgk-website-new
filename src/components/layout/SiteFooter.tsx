@@ -17,8 +17,9 @@ const label = "block text-xs text-[#e6eee0]/70";
 
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
   const year = new Date().getFullYear();
+  // On phones, extra space at the bottom so the floating buttons never cover the last lines.
   return (
-    <footer className="mt-5 border-t-[3px] border-gold bg-brand-deep pb-7 pt-9 text-[#e6eee0]">
+    <footer className="mt-5 border-t-[3px] border-gold bg-brand-deep pb-7 pt-9 text-[#e6eee0] max-[760px]:pb-[calc(120px+env(safe-area-inset-bottom,0px))]">
       <Container>
         <div className="grid grid-cols-2 gap-6 min-[860px]:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
           <div className="col-span-full min-[860px]:col-span-1">
@@ -26,7 +27,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             <p className="mt-3.5 text-[13.5px] text-[#e6eee0]/70">{settings.tagline}</p>
             <ul className="mt-3 flex flex-wrap gap-2" aria-label="Social media">
               {settings.social
-                .filter((s) => s.enabled)
+                .filter((s) => s.enabled && s.url.trim())
                 .map((s) => (
                   <li key={s.name}>
                     <a

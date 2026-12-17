@@ -1,14 +1,14 @@
-/** 404 inside the staff area (an unknown /admin/... address). */
-import { ButtonLink } from "@/components/ui/Button";
+/** 404 inside the staff area (an unknown /admin/... address), in the design's look. */
+import Link from "next/link";
 
 export default function AdminNotFound() {
   return (
-    <div className="grid gap-3">
+    <div className="gate">
       <h1>Page not found</h1>
-      <p className="text-muted">There is no admin page at this address.</p>
-      <ButtonLink href="/admin" className="w-max">
+      <p className="meta">There is no admin page at this address.</p>
+      <Link className="btn" style={{ width: "max-content" }} href="/admin">
         Dashboard
-      </ButtonLink>
+      </Link>
     </div>
   );
 }

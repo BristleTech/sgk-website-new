@@ -10,7 +10,6 @@
 import type { Metadata, Viewport } from "next";
 import { Dancing_Script, Inter, JetBrains_Mono, Sora } from "next/font/google";
 import type { ReactNode } from "react";
-import { ThemeScript } from "@/components/layout/ThemeScript";
 import { getSiteSettings } from "@/lib/content";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -37,18 +36,12 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a201b" },
-  ],
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN" suppressHydrationWarning className={`${sora.variable} ${inter.variable} ${mono.variable} ${script.variable}`}>
-      <head>
-        <ThemeScript />
-      </head>
+    <html lang="en-IN" className={`${sora.variable} ${inter.variable} ${mono.variable} ${script.variable}`}>
       <body>{children}</body>
     </html>
   );

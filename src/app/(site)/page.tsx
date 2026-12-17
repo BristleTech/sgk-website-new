@@ -59,7 +59,7 @@ export default async function HomePage() {
 
       {featured && (
         <Band tone="green" labelledBy="featured-h">
-          <FeaturedTownship project={featured} slides={home.featuredSlides} imageSecs={home.featuredImageSecs} />
+          <FeaturedTownship project={featured} copy={home.featured} slides={home.featuredSlides} imageSecs={home.featuredImageSecs} />
         </Band>
       )}
 

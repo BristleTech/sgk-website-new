@@ -224,7 +224,7 @@ function MobileBook({ pages }: { pages: AboutPage[] }) {
               <span className="font-mono text-xs text-muted">
                 page {k + 1} of {n}
               </span>
-              <h2 className="text-2xl text-brand dark:text-accent">{pg.title}</h2>
+              <h2 className="text-2xl text-brand">{pg.title}</h2>
               <Body text={pg.text} />
             </div>
           </div>

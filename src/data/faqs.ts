@@ -14,7 +14,7 @@ export const faqs: Faq[] = [
   { category: "Buying", showOnHome: false, q: "How long is a plot held for me?", a: "Once sales approves your hold request, the plot is held until the expiry time shown in your dashboard. Pay the token before then to book it." },
   { category: "Buying", showOnHome: false, q: "Can I pay online?", a: "No. Bookings are made at our office after the token is paid. We never ask for payment through the website." },
   { category: "Legal", showOnHome: false, q: "Can I see the documents before visiting?", a: "Yes. Sign in and open the Documents section on any project page to view the approvals and title papers." },
-  { category: "Loans", showOnHome: false, q: "How much loan can I get on a plot?", a: "Banks usually fund 70 to 80 percent of the plot cost. Use the EMI calculator to check your monthly payment." },
+  { category: "Loans", showOnHome: false, q: "How much loan can I get on a plot?", a: "Banks usually fund 70 to 80 percent of the plot cost. Our team can help you work out your monthly payment." },
   { category: "NRI", showOnHome: false, q: "Can my family visit the site for me?", a: "Yes. Book a site visit in their name and we will walk them through the plot and the papers." },
   { category: "Site visits", showOnHome: false, q: "Do you pick up from Bengaluru?", a: "Yes. Choose pickup from Hoskote or Bengaluru when you book, and sales will arrange the car." },
 ];

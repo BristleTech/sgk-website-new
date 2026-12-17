@@ -11,17 +11,22 @@ export const projects: Project[] = [
     status: "ongoing",
     location: "Timmiri, Arcot",
     city: "Arcot",
+    district: "",
     state: "Tamil Nadu",
+    pincode: "",
     lat: 12.77,
     lng: 79.27,
     acres: 25,
     approval: "DTCP",
     approvalNo: "DTCP/SAMPLE/2024/112",
     rera: "",
+    launch: "",
+    possession: "",
     isFeatured: true,
     sortOrder: 1,
     hue: 105,
     tagline: "25 acres. One vision for Timmiri's future: an integrated township with Tower A, Tower B and Tower C.",
+    seo: { title: "", description: "" },
     cover: { src: "/img/project-timmiri.jpg", alt: "Aerial view of Timmiri Township", width: 1000, height: 625 },
     storyBlocks: [
       {
@@ -222,8 +227,7 @@ function generateSamplePlots(): Plot[] {
     const a: PlotStatus[] = [
       ...Array<PlotStatus>(20).fill("available"),
       ...Array<PlotStatus>(3).fill("hold"),
-      ...Array<PlotStatus>(5).fill("booked"),
-      ...Array<PlotStatus>(n - 28).fill("sold"),
+      ...Array<PlotStatus>(n - 23).fill("sold"),
     ];
     for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(rnd() * (i + 1));
@@ -241,7 +245,7 @@ function generateSamplePlots(): Plot[] {
       const r = rnd();
       const status: PlotStatus = preset
         ? (preset[no - 1] as PlotStatus)
-        : r < 0.52 ? "available" : r < 0.62 ? "hold" : r < 0.78 ? "booked" : "sold";
+        : r < 0.52 ? "available" : r < 0.62 ? "hold" : "sold";
       const [width, depth] = pick(sizes);
       const corner = rnd() < 0.15;
       const park = rnd() < 0.2;

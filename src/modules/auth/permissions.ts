@@ -10,12 +10,11 @@
  *   edit   - full access
  * A module missing from a role's list means "no access".
  *
- * The same table is copied into the database (table public.role_permissions)
- * so Row Level Security can use it. After changing anything here, run
- *   npm run db:permissions
- * to write a new migration. A test (permissions.test.ts) fails if the two differ.
+ * Every page and server action checks this table on the server
+ * (src/modules/auth/session.ts). A test (permissions.test.ts) fails if it
+ * stops matching the design.
  *
- * Keep this file free of imports: the generator script and the browser both load it.
+ * Keep this file free of imports: the browser loads it too.
  */
 
 export const ROLES = ["admin", "sales", "viewer", "user"] as const;

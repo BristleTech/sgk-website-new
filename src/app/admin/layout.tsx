@@ -6,6 +6,8 @@
  */
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import "./design.css";
+import "./admin-extra.css";
 import { requireStaff } from "@/modules/auth/session";
 import { AdminShell } from "@/modules/admin/AdminShell";
 

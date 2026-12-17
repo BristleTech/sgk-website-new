@@ -1,16 +1,18 @@
 /**
  * PRICE TOOL TABS: the row of pill links (Land price, Pincode lookup, EMI,
- * Price analysis) at the top of each tool page.
+ * Price analysis) at the top of each tool page. Tools not open yet (see
+ * src/lib/tools.ts) wear a lock.
  */
 
 import Link from "next/link";
 import { cn } from "@/lib/cn";
+import { isLiveTool } from "@/lib/tools";
 
 const TABS = [
   ["/tools/land-price", "Land price"],
   ["/tools/pincode", "Pincode lookup"],
   ["/tools/emi", "EMI"],
-  ["/tools/price-analysis", "Price analysis 🔒"],
+  ["/tools/price-analysis", "Price analysis"],
 ] as const;
 
 export const pillTab = (on: boolean) =>
@@ -25,6 +27,7 @@ export function ToolTabs({ active }: { active: (typeof TABS)[number][0] }) {
       {TABS.map(([href, label]) => (
         <Link key={href} href={href} aria-current={active === href ? "page" : undefined} className={pillTab(active === href)}>
           {label}
+          {isLiveTool(href) ? "" : " 🔒"}
         </Link>
       ))}
     </nav>

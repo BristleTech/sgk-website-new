@@ -1,21 +1,19 @@
 "use client";
 
 /**
- * PROJECTS FILTER BAR: status, city and approval drop-downs, price and plot
- * size sliders (two handles each, plus number boxes), and the Grid / Map switch.
+ * PROJECTS FILTER BAR: status, city and approval drop-downs, a plot size
+ * slider (two handles, plus number boxes).
  *
  * Client Component: it reacts to typing and dragging. It doesn't filter
  * anything itself; it writes the choices into the page address and the server
- * page re-renders the list. Sliders write the address when you let go, not on
+ * page re-renders the list. The slider writes the address when you let go, not on
  * every pixel of a drag.
  */
 
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { SelectField } from "@/components/forms/Field";
-import { cn } from "@/lib/cn";
-import { lakhOrCrore, sqft } from "@/lib/format";
+import { sqft } from "@/lib/format";
 import type { Bounds, ProjectFilterValues } from "@/lib/projects/filters";
 
 type Props = {
@@ -23,7 +21,7 @@ type Props = {
   bounds: Bounds;
   cities: [value: string, label: string][];
   approvals: string[];
-  /** The current address query, used to build the Grid / Map links. */
+  /** The current address query, so a change keeps the other filters. */
   query: string;
 };
 
@@ -50,17 +48,9 @@ export function ProjectFilters({ values, bounds, cities, approvals, query }: Pro
     startTransition(() => router.replace(s ? `${pathname}?${s}` : pathname, { scroll: false }));
   };
 
-  const viewHref = (view: "grid" | "map") => {
-    const next = new URLSearchParams(query);
-    if (view === "map") next.set("view", "map");
-    else next.delete("view");
-    const s = next.toString();
-    return s ? `${pathname}?${s}` : pathname;
-  };
-
   return (
     <form
-      className="grid grid-cols-2 items-end gap-3 min-[900px]:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.3fr)_minmax(0,1.3fr)_auto]"
+      className="grid grid-cols-2 items-end gap-3 min-[900px]:grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.3fr)]"
       onSubmit={(e) => e.preventDefault()}
       aria-label="Filter projects"
     >
@@ -90,18 +80,6 @@ export function ProjectFilters({ values, bounds, cities, approvals, query }: Pro
       </SelectField>
 
       <DualRange
-        id="p"
-        label="Price band"
-        min={bounds.priceMin}
-        max={bounds.priceMax}
-        lo={values.pmin}
-        hi={values.pmax}
-        step={100000}
-        format={lakhOrCrore}
-        boxUnit="lakh"
-        onCommit={(lo, hi) => apply({ pmin: lo > bounds.priceMin ? lo : null, pmax: hi < bounds.priceMax ? hi : null })}
-      />
-      <DualRange
         id="s"
         label="Plot size"
         min={bounds.sizeMin}
@@ -110,26 +88,9 @@ export function ProjectFilters({ values, bounds, cities, approvals, query }: Pro
         hi={values.smax}
         step={50}
         format={sqft}
-        boxUnit="sqft"
         onCommit={(lo, hi) => apply({ smin: lo > bounds.sizeMin ? lo : null, smax: hi < bounds.sizeMax ? hi : null })}
       />
 
-      <div role="group" aria-label="View" className="inline-flex w-max overflow-hidden rounded-full border-[1.5px] border-accent">
-        {(["grid", "map"] as const).map((v) => (
-          <Link
-            key={v}
-            href={viewHref(v)}
-            scroll={false}
-            aria-current={values.view === v ? "page" : undefined}
-            className={cn(
-              "px-3.5 py-2 font-body text-[13px] font-semibold leading-none no-underline",
-              values.view === v ? "bg-accent text-accent-ink" : "text-accent",
-            )}
-          >
-            {v === "grid" ? "Grid" : "Map"}
-          </Link>
-        ))}
-      </div>
     </form>
   );
 }
@@ -143,13 +104,11 @@ type DualProps = {
   hi: number;
   step: number;
   format: (n: number) => string;
-  /** Price boxes are typed in lakh (₹ 25 = ₹ 25 lakh); size boxes in sq ft. */
-  boxUnit: "lakh" | "sqft";
   onCommit: (lo: number, hi: number) => void;
 };
 
 /** One track with two handles, and two number boxes under it that stay in step. */
-function DualRange({ id, label, min, max, lo: lo0, hi: hi0, step, format, boxUnit, onCommit }: DualProps) {
+function DualRange({ id, label, min, max, lo: lo0, hi: hi0, step, format, onCommit }: DualProps) {
   // Local copy while dragging. Re-synced from the address when it changes
   // (e.g. after "Clear filters"), by comparing with the last values received.
   const [lo, setLo] = useState(lo0);
@@ -163,38 +122,34 @@ function DualRange({ id, label, min, max, lo: lo0, hi: hi0, step, format, boxUni
 
   const pc = (v: number) => (max > min ? ((v - min) / (max - min)) * 100 : 0);
   const commit = () => onCommit(lo, hi);
-  const isLakh = boxUnit === "lakh";
-  const toBox = (v: number) => (isLakh ? +(v / 1e5).toFixed(1) : v);
-  const fromBox = (v: number) => (isLakh ? Math.round(v * 1e5) : Math.round(v));
 
   const box = (which: "min" | "max", value: number) => (
     <label className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2 text-[13px] text-muted transition-colors focus-within:border-accent">
       <span className="sr-only">
-        {label} {which === "min" ? "minimum" : "maximum"} {isLakh ? "in lakh" : "in sq ft"}
+        {label} {which === "min" ? "minimum" : "maximum"} in sq ft
       </span>
-      {isLakh && <span aria-hidden="true">₹</span>}
       <input
         type="number"
         inputMode="decimal"
         className="no-spin w-[72px] border-0 bg-transparent py-1.5 font-body text-sm text-fg outline-none"
         key={`${which}-${value}`}
-        defaultValue={toBox(value)}
-        min={toBox(min)}
-        max={toBox(max)}
-        step={isLakh ? 0.5 : step}
+        defaultValue={value}
+        min={min}
+        max={max}
+        step={step}
         onBlur={(e) => setFromBox(which, e.currentTarget.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter") setFromBox(which, e.currentTarget.value);
         }}
       />
-      <span aria-hidden="true">{isLakh ? "L" : "sq ft"}</span>
+      <span aria-hidden="true">sq ft</span>
     </label>
   );
 
   function setFromBox(which: "min" | "max", raw: string) {
     const v = Number(raw);
     if (!raw || !Number.isFinite(v)) return;
-    const n = Math.min(max, Math.max(min, fromBox(v)));
+    const n = Math.min(max, Math.max(min, Math.round(v)));
     const nlo = which === "min" ? Math.min(n, hi) : lo;
     const nhi = which === "max" ? Math.max(n, lo) : hi;
     setLo(nlo);

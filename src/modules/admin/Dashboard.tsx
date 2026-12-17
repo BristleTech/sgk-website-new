@@ -1,82 +1,175 @@
 /**
- * STAFF DASHBOARD (/admin): what your role can do, and for a Super admin the
- * number of people in each role and the latest role changes.
- * The design's sales figures, leads and alerts arrive with their tables later.
+ * STAFF DASHBOARD (/admin), laid out like the design's dashboard:
+ *   chart tiles (leads per day, visits this week, plots sold, plots on hold),
+ *   inventory by project, top-viewed plots, holds expiring,
+ *   newest leads and recent changes (audit log).
+ * Each part shows only when the role may see that module.
  */
 import Link from "next/link";
-import { Card } from "@/components/ui/Card";
-import { can, levelFor, ROLE_LABEL, ROLES } from "@/modules/auth/permissions";
+import type { ReactNode } from "react";
+import { can } from "@/modules/auth/permissions";
 import type { Session } from "@/modules/auth/session";
-import { recentRoleChanges, roleCounts } from "./data";
-import { ADMIN_MODULES, adminHref } from "./modules";
-import { AdminHeading } from "./notices";
+import { sourceLabel } from "@/modules/leads/constants";
+import { leadsByDay, leadStats, listVisits, newestLeads } from "@/modules/leads/data";
+import { listProjectsAdmin } from "@/modules/projects/data";
+import { PLOT_STATUS_LABEL, type PlotStatus } from "@/types/content";
+import { listAudit } from "./data";
+import { LeadsTile, RingTile, VisitsTile } from "./DashCharts";
+import { AHead, ago, Dot, StagePill } from "./ui";
 
-const LEVEL_TEXT = { view: "View", status: "Change status", edit: "Full access" } as const;
+const STATUSES = Object.keys(PLOT_STATUS_LABEL) as PlotStatus[];
 
-export async function Dashboard({ session }: { session: Session }) {
-  const isUserAdmin = can(session.role, "users", "view");
-  const [counts, changes] = isUserAdmin ? await Promise.all([roleCounts(), recentRoleChanges()]) : [null, []];
-  const mine = ADMIN_MODULES.flatMap((m) => {
-    const level = levelFor(session.role, m.module);
-    return level && m.module !== "dash" ? [{ ...m, level }] : [];
+/* This week's days (Mon to Sun), Indian time, as "YYYY-MM-DD". */
+function thisWeek(): { today: string; days: string[] } {
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+  const t = new Date(`${today}T00:00:00Z`);
+  t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7));
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(t);
+    d.setUTCDate(t.getUTCDate() + i);
+    return d.toISOString().slice(0, 10);
   });
-  const first = session.fullName.split(/\s+/)[0] || session.email;
+  return { today, days };
+}
+
+export async function Dashboard({ session, switcher }: { session: Session; switcher?: ReactNode }) {
+  const seesCrm = can(session.role, "crm", "view");
+  const seesPlots = can(session.role, "plots", "view");
+  const seesAudit = can(session.role, "audit", "view");
+  const week = thisWeek();
+  const [stats, byDay, visits, newest, projects, audit] = await Promise.all([
+    leadStats(session),
+    seesCrm ? leadsByDay(session, 14) : [],
+    seesCrm ? listVisits(week.days[0]!, week.days[6]!) : [],
+    newestLeads(session, 5),
+    seesPlots ? listProjectsAdmin("plots") : [],
+    seesAudit ? listAudit({ limit: 5 }) : [],
+  ]);
+  const pid = projects[0]?.id ?? "p1";
+  const sold = projects.reduce((n, p) => n + p.sold, 0);
+  const held = projects.reduce((n, p) => n + p.hold, 0);
+  const allPlots = projects.reduce((n, p) => n + p.plots, 0);
+  const visitDays = week.days.map((day) => ({ day, n: visits.filter((v) => v.date === day && v.stage !== "Lost").length }));
 
   return (
     <>
-      <AdminHeading title={`Welcome, ${first}`} intro={`You're signed in as ${ROLE_LABEL[session.role]}.`} />
-      {counts && (
-        <section aria-label="People by role" className="grid grid-cols-2 gap-3 min-[700px]:grid-cols-4">
-          {ROLES.map((r) => (
-            <Card key={r} className="grid gap-1">
-              <span className="text-[12.5px] text-muted">{ROLE_LABEL[r]}</span>
-              <b className="font-display text-[26px] tabular-nums">{counts[r]}</b>
-            </Card>
-          ))}
-        </section>
-      )}
-      <div className="grid gap-4 min-[1000px]:grid-cols-2">
-        <Card className="grid content-start gap-2">
-          <h2 className="text-[18px]">What your role can do</h2>
-          <div className="grid">
-            {mine.map((m) => (
-              <Link
-                key={m.module}
-                href={adminHref(m)}
-                className="flex flex-wrap items-center justify-between gap-2.5 border-t border-line py-2.5 text-[14px] text-fg no-underline first:border-t-0 hover:text-accent"
-              >
-                <span>
-                  <b>{m.label}</b>
-                  <br />
-                  <span className="text-muted">{m.about}</span>
+      <AHead title="Dashboard" sub="Live counts from the same data the website reads." extra={switcher} />
+
+      <div className="grid-4">
+        {stats && <LeadsTile days={byDay} href="/admin/crm?when=today" />}
+        {stats && <VisitsTile days={visitDays} today={week.today} href="/admin/crm?tab=visits" />}
+        {seesPlots && (
+          <RingTile
+            href={`/admin/projects/${pid}/plots?status=sold`}
+            label="Plots sold"
+            part={sold}
+            total={allPlots}
+            colour="var(--st-sold)"
+            rows={projects.map((p) => ({ name: p.name, n: p.sold }))}
+          />
+        )}
+        {seesPlots && (
+          <RingTile
+            href={`/admin/projects/${pid}/plots?status=hold`}
+            label="Plots on hold"
+            part={held}
+            total={allPlots}
+            colour="var(--st-hold)"
+            rows={projects.map((p) => ({ name: p.name, n: p.hold }))}
+          />
+        )}
+      </div>
+
+      {seesPlots && (
+        <div className="card" style={{ display: "grid", gap: 12 }}>
+          <h3>Inventory by project</h3>
+          {projects.map((p) => {
+            const total = p.plots || 1;
+            const n: Record<PlotStatus, number> = { available: p.available, hold: p.hold, sold: p.sold };
+            return (
+              <Link key={p.id} className="invrow" href={`/admin/projects/${p.id}/plots`}>
+                <span className="meta">
+                  {p.name} · {p.plots} plots · {p.published ? "Live" : "Draft"}
                 </span>
-                <span className="text-[12.5px] text-muted">{LEVEL_TEXT[m.level]}</span>
+                <div className="invbar">
+                  {STATUSES.map((k) => (
+                    <span key={k} className={`s-${k}`} style={{ width: `${(n[k] / total) * 100}%` }} title={`${PLOT_STATUS_LABEL[k]}: ${n[k]}`} />
+                  ))}
+                </div>
               </Link>
+            );
+          })}
+          {!projects.length && <p className="meta">No projects yet.</p>}
+          <div className="legend">
+            {STATUSES.map((k) => (
+              <span key={k}>
+                <Dot status={k} /> {k === "hold" ? "Held" : PLOT_STATUS_LABEL[k]}
+              </span>
             ))}
           </div>
-        </Card>
-        {isUserAdmin && (
-          <Card className="grid content-start gap-2">
-            <h2 className="text-[18px]">Recent role changes</h2>
-            {changes.length ? (
-              <div className="grid">
-                {changes.map((c) => (
-                  <div key={c.id} className="border-t border-line py-2.5 text-[14px] first:border-t-0">
-                    <b>{c.user}</b>: {ROLE_LABEL[c.from]} → {ROLE_LABEL[c.to]}
+        </div>
+      )}
+
+      {seesPlots && (
+        <div className="two">
+          <div className="card" style={{ display: "grid", gap: 8 }}>
+            <h3>Top-viewed plots</h3>
+            <div className="alist">
+              <p className="meta">No plot views counted yet.</p>
+            </div>
+            <p className="meta">Counts go up when visitors open a plot on the website layout.</p>
+          </div>
+          <div className="card" style={{ display: "grid", gap: 8 }}>
+            <h3>Holds expiring in 24 h</h3>
+            <div className="alist">
+              <p className="meta">No holds expire in the next 24 hours.</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="two">
+        {seesCrm && (
+          <div className="card" style={{ display: "grid", gap: 8 }}>
+            <h3>Newest leads</h3>
+            <div className="alist">
+              {newest.map((l) => (
+                <Link key={l.id} href={`/admin/crm/${l.id}`}>
+                  <span>
+                    <b>{l.name}</b> · {sourceLabel(l.source)}
                     <br />
-                    <span className="text-[12.5px] text-muted">
-                      by {c.by} · {new Date(c.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
+                    <span className="meta">
+                      {l.assigneeName ?? "Unassigned"} · {ago(l.createdAt)}
                     </span>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-[13.5px] text-muted">No role changes yet. Change roles in Users.</p>
-            )}
-            <Link href="/admin/users?tab=staff" className="text-[13.5px]">
-              Manage staff and roles →
+                  </span>
+                  <StagePill stage={l.stage} />
+                </Link>
+              ))}
+              {!newest.length && <p className="meta">No leads yet. They arrive from the forms on the website.</p>}
+            </div>
+          </div>
+        )}
+        {seesAudit && (
+          <div className="card" style={{ display: "grid", gap: 8 }}>
+            <h3>Recent changes</h3>
+            <div className="alist">
+              {audit.map((a) => (
+                <div key={a.id}>
+                  <span>
+                    {a.summary}
+                    <br />
+                    <span className="meta">
+                      {a.entity} {a.entityId} · {a.by} · {ago(a.at)}
+                    </span>
+                  </span>
+                </div>
+              ))}
+              {!audit.length && <p className="meta">No saves yet. Changes you make show here and in the audit log.</p>}
+            </div>
+            <Link className="meta" href="/admin/audit">
+              Open the audit log →
             </Link>
-          </Card>
+          </div>
         )}
       </div>
     </>

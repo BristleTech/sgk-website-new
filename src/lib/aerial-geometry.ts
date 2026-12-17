@@ -22,7 +22,6 @@ export const HORIZON_Y = 420;
 export const SCENE_PLOT_COLOURS: Record<PlotStatus, [fill: string, badge: string]> = {
   available: ["#2e9e4f", "#17652f"],
   hold: ["#f0a500", "#8f5d00"],
-  booked: ["#2f6fd6", "#1b4596"],
   sold: ["#d6332a", "#8e1a14"],
 };
 

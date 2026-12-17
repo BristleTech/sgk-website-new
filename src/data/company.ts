@@ -5,7 +5,7 @@
  * Text copied from the design. Items to check before launch are listed in
  * docs/VERIFY-BEFORE-LAUNCH.md (legal wording, branch addresses, job
  * openings, articles, partner links). Later each list comes from its own
- * Supabase table, edited in the admin.
+ * database table, edited in the admin.
  */
 import type { AboutPage, Branch, Insight, Job, LegalPage, MdNote, Opportunity, PartnerType } from "@/types/content";
 
@@ -92,6 +92,7 @@ export const partnerTypes: PartnerType[] = [
     video: "",
     photo: "/img/partner-channel.jpg",
     registerUrl: "https://channel.sgkprojects.in/register",
+    enquiryForm: true,
     faqs: [
       {
         q: "Who is the Channel Partner programme for?",
@@ -115,6 +116,7 @@ export const partnerTypes: PartnerType[] = [
     video: "",
     photo: "/img/partner-strategic.jpg",
     registerUrl: "https://strategic.sgkprojects.in/register",
+    comingSoon: true,
     faqs: [
       {
         q: "What is a Strategic Partner?",

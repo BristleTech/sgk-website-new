@@ -8,16 +8,18 @@
  *   1. Read the name and mobile number from the form.
  *   2. Check them: a name is required, and the mobile must be a 10-digit
  *      Indian number (a leading +91 is allowed and removed).
- *   3. If wrong, show the error. If right, show the success message.
- * Nothing is sent anywhere yet (demo).
+ *   3. Send them to the server (submitLead), which saves a "callback" lead in
+ *      the admin's CRM and emails the sales team.
  */
 
-import { useId, useState, type FormEvent } from "react";
+import { useId, useState, useTransition, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { cleanMobile, isValidMobile } from "@/lib/format";
-import { DemoNotice } from "./DemoNotice";
+import { submitLead } from "@/modules/leads/submit";
 import { SelectField, TextField } from "./Field";
+import { Honeypot } from "./Honeypot";
 import { SuccessMessage } from "./SuccessMessage";
+import { WhatsAppRedirect } from "./WhatsAppRedirect";
 
 type Props = {
   phone: string;
@@ -29,12 +31,8 @@ type Props = {
   onDone?: () => void;
 };
 
-type Sent = { name: string; mobile: string; time: string };
+type Sent = { name: string; mobile: string; time: string; ref: string; whatsapp?: { url: string; delaySecs: number } };
 
-/**
- * Callback request. Demo only: it checks the input and shows a confirmation,
- * but sends nothing. Later, submit to a Server Action that inserts a "leads" row.
- */
 export function CallbackForm({ phone, withTime, heading, intro, onDone }: Props) {
   // A unique prefix for field ids, so two copies of this form on one page
   // (home page + pop-up) never share an id.
@@ -43,6 +41,7 @@ export function CallbackForm({ phone, withTime, heading, intro, onDone }: Props)
   const [error, setError] = useState("");
   // The details of a successful request, or null while the form is showing.
   const [sent, setSent] = useState<Sent | null>(null);
+  const [pending, startSending] = useTransition();
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     // Stop the browser from reloading the page; we handle the form here.
@@ -53,6 +52,7 @@ export function CallbackForm({ phone, withTime, heading, intro, onDone }: Props)
     const name = String(data.get("name") ?? "").trim();
     // "+91 98450 12345" becomes "9845012345".
     const mobile = cleanMobile(String(data.get("mobile") ?? ""));
+    const time = String(data.get("time") ?? "");
 
     // 2. Check them. A 10-digit Indian mobile starts with 6, 7, 8 or 9.
     if (!name || !isValidMobile(mobile)) {
@@ -60,10 +60,13 @@ export function CallbackForm({ phone, withTime, heading, intro, onDone }: Props)
       return;
     }
 
-    // 3. Valid: show the success message.
-    //    LATER (Supabase): save { name, mobile, time } as a new lead here.
+    // 3. Send to the server.
     setError("");
-    setSent({ name, mobile, time: String(data.get("time") ?? "") });
+    startSending(async () => {
+      const r = await submitLead({ source: "callback", name, mobile, details: time ? { time } : {}, website: String(data.get("website") ?? "") });
+      if (r.ok) setSent({ name, mobile, time, ref: r.ref, whatsapp: r.whatsapp });
+      else setError(r.error);
+    });
   }
 
   // After a successful submit, show the thank-you message instead of the form.
@@ -72,10 +75,12 @@ export function CallbackForm({ phone, withTime, heading, intro, onDone }: Props)
       <div className="grid gap-3">
         <SuccessMessage title={`Thanks, ${sent.name}`}>
           <p>
-            <b className="text-fg">Demo only: nothing was sent.</b> On the live site our team would call you on {sent.mobile}
+            Our team will call you on {sent.mobile}
             {sent.time ? ` (${sent.time})` : ""}.
           </p>
+          <p className="mt-1.5 tabular-nums">Reference {sent.ref}</p>
         </SuccessMessage>
+        {sent.whatsapp && <WhatsAppRedirect url={sent.whatsapp.url} delaySecs={sent.whatsapp.delaySecs} />}
         {onDone ? (
           <Button onClick={onDone}>Done</Button>
         ) : (
@@ -88,7 +93,7 @@ export function CallbackForm({ phone, withTime, heading, intro, onDone }: Props)
   }
 
   return (
-    <form className="grid gap-3" onSubmit={onSubmit} noValidate aria-describedby={`${id}-demo`}>
+    <form className="grid gap-3" onSubmit={onSubmit} noValidate>
       {heading && <h2>{heading}</h2>}
       {intro && <p className="text-[13.5px] text-muted">{intro}</p>}
       {!intro && !heading && (
@@ -119,10 +124,10 @@ export function CallbackForm({ phone, withTime, heading, intro, onDone }: Props)
           {error}
         </p>
       )}
-      <div id={`${id}-demo`}>
-        <DemoNotice />
-      </div>
-      <Button type="submit">Request callback</Button>
+      <Honeypot />
+      <Button type="submit" disabled={pending}>
+        {pending ? "Sending…" : "Request callback"}
+      </Button>
     </form>
   );
 }
