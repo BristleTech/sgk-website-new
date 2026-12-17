@@ -128,7 +128,8 @@ function summarise(project: Project, plots: Plot[]): ProjectSummary {
     ...project,
     totalPlots: own.length,
     availablePlots: own.filter((p) => p.status === "available").length,
-    fromRatePerSqft: own.length ? Math.min(...own.map((p) => p.ratePerSqft)) : null,
+    // Rate 0 means "price on request", so it never counts as the lowest price.
+    fromRatePerSqft: own.some((p) => p.ratePerSqft > 0) ? Math.min(...own.filter((p) => p.ratePerSqft > 0).map((p) => p.ratePerSqft)) : null,
   };
 }
 

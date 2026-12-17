@@ -38,8 +38,8 @@ export const homeContent: HomeContent = {
     {
       id: "drone",
       title: "25 acres. One vision for Timmiri's future.",
-      text: "Timmiri Township, Arcot: Tower A, Tower B and Tower C.",
-      media: { kind: "image", src: "/img/hero-drone.jpg", alt: "Drone view of the Timmiri Township site" },
+      text: "Shri Guru Keshav Garden City, Timmiri (Arcot): Tower A, Tower B and Tower C.",
+      media: { kind: "image", src: "/img/hero-drone.jpg", alt: "Drone view of the Timmiri site" },
     },
     {
       id: "park",

@@ -35,13 +35,14 @@ export function GlassHeader({ children }: { children: ReactNode }) {
     <header
       data-hero={overHero ? "" : undefined}
       className={cn(
-        "group/hdr sticky top-0 z-50 border-b text-fg backdrop-blur-xl backdrop-saturate-[1.8] transition-[background-color,border-color,box-shadow] duration-300",
-        // Browsers without backdrop-filter get a solid bar (dark over the photo, white elsewhere).
+        "group/hdr sticky top-0 z-50 border-b text-fg transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300",
         overHero
-          ? // Clear glass over the photo: faint white tint, bright edge, soft sheen.
-            "border-white/20 bg-[linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04))] shadow-[inset_0_1px_0_rgba(255,255,255,.25)] supports-[not((backdrop-filter:blur(1px))_or_(-webkit-backdrop-filter:blur(1px)))]:bg-[rgba(9,22,6,.6)]"
-          : // Frosted white over page content.
-            "border-white/60 bg-white/55 shadow-[0_8px_32px_rgba(9,22,6,.10),inset_0_1px_0_rgba(255,255,255,.7)] supports-[not((backdrop-filter:blur(1px))_or_(-webkit-backdrop-filter:blur(1px)))]:bg-surface",
+          ? // Fully transparent over the photo: no tint, blur or dividing line, so the
+            // banner runs unbroken to the top. The banner darkens its own top edge
+            // so the white menu text stays readable (see HeroSlider).
+            "border-transparent bg-transparent shadow-none"
+          : // Frosted white over page content. Browsers without backdrop-filter get a solid bar.
+            "border-white/60 bg-white/55 shadow-[0_8px_32px_rgba(9,22,6,.10),inset_0_1px_0_rgba(255,255,255,.7)] backdrop-blur-xl backdrop-saturate-[1.8] supports-[not((backdrop-filter:blur(1px))_or_(-webkit-backdrop-filter:blur(1px)))]:bg-surface",
       )}
     >
       {children}

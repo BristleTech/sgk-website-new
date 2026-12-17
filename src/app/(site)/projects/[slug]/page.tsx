@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   return {
     title: p.seo?.title.trim() || p.name,
-    description: p.seo?.description.trim() || `${p.tagline} ${p.location}, ${p.state}. ${p.approval} approved plotted layout.`,
+    description: p.seo?.description.trim() || `${p.tagline} ${p.location}, ${p.state}.${p.approval ? ` ${p.approval} approved plotted layout.` : ""}`,
     openGraph: { images: [{ url: p.cover.src, width: p.cover.width, height: p.cover.height, alt: p.cover.alt }] },
   };
 }
@@ -74,7 +74,8 @@ export default async function ProjectPage({ params }: Props) {
           <p className="text-hero-fg/80">{p.tagline}</p>
           <p className="text-hero-fg/80 tabular-nums">
             <span aria-hidden="true">📍 </span>
-            {p.location}, {p.state} · {p.acres} acres
+            {p.location}, {p.state}
+            {p.acres > 0 && ` · ${p.acres} acres`}
           </p>
           {p.rera && (
             <span className="inline-flex w-max max-w-full items-center gap-1.5 overflow-hidden text-ellipsis rounded-md border border-white/35 bg-white/[.12] px-[9px] py-[5px] font-mono text-xs leading-none text-white">
@@ -121,6 +122,7 @@ export default async function ProjectPage({ params }: Props) {
               ))}
             </section>
 
+            {p.amenities.length > 0 && (
             <section className="reveal grid gap-4" aria-labelledby="amenities">
               <h2 id="amenities">Amenities</h2>
               <ul className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
@@ -132,6 +134,7 @@ export default async function ProjectPage({ params }: Props) {
                 ))}
               </ul>
             </section>
+            )}
 
             {p.connectivity.length > 0 && (
               <section className="reveal grid gap-4" aria-labelledby="connectivity">
@@ -184,7 +187,7 @@ export default async function ProjectPage({ params }: Props) {
                 <h2 className="text-[17px]">Approvals</h2>
                 <dl className="grid grid-cols-[max-content_1fr] gap-x-3.5 gap-y-1.5 text-sm">
                   <dt className="text-muted">Approval</dt>
-                  <dd className="min-w-0">{p.approval}</dd>
+                  <dd className="min-w-0">{p.approval || "Details on request"}</dd>
                   {p.approvalNo && (
                     <>
                       <dt className="text-muted">{p.approval} no.</dt>

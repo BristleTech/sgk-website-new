@@ -51,6 +51,7 @@ export default async function HomePage() {
         slides={home.heroSlides}
         intervalSecs={home.heroIntervalSecs}
         plan={planProject && <LayoutStill name={planProject.name} hue={planProject.hue} plots={planPlots} />}
+        stats={home.stats}
       />
 
       <Band tone="tint" labelledBy="trust-h">

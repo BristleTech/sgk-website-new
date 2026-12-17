@@ -69,7 +69,8 @@ export type HomeContent = {
 };
 
 export type ProjectStatus = "ongoing" | "upcoming" | "completed" | "sold out";
-export type Approval = "DTCP" | "BMRDA" | "RERA";
+/** "" = not published yet (shown as nothing rather than a guess). */
+export type Approval = "DTCP" | "BMRDA" | "RERA" | "Municipal" | "";
 
 export type StoryBlock =
   | { type: "text"; title: string; body: string }

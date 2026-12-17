@@ -21,10 +21,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { buttonClass } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { cn } from "@/lib/cn";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
-import type { HeroSlide } from "@/types/content";
+import type { HeroSlide, HomeStat } from "@/types/content";
 
 type Props = {
   brand: string;
@@ -32,13 +31,15 @@ type Props = {
   intervalSecs: number;
   /** Drawn layout shown on "plan" slides (rendered on the server). */
   plan: ReactNode;
+  /** Key numbers shown along the bottom of the banner (laptops and up). */
+  stats?: Pick<HomeStat, "label" | "value" | "suffix">[];
 };
 
 const arrow =
   "grid place-items-center rounded-full border-[1.5px] border-white/55 bg-[rgba(9,22,6,.35)] font-body font-normal leading-none text-white transition-[background-color,color,border-color,transform] hover:border-gold hover:bg-gold hover:text-gold-ink active:scale-[.92]";
 
 /** Full-width home banner: cross-fading photos with text, arrows, dots, swipe and keyboard control. */
-export function HeroSlider({ brand, slides, intervalSecs, plan }: Props) {
+export function HeroSlider({ brand, slides, intervalSecs, plan, stats = [] }: Props) {
   const n = slides.length;
 
   // ---- State (values React remembers between renders) ----
@@ -104,8 +105,8 @@ export function HeroSlider({ brand, slides, intervalSecs, plan }: Props) {
       ref={rootRef}
       aria-roledescription="carousel"
       aria-label="Highlights"
-      // Pulled up under the header so the glass header shows the photo through it.
-      className="relative isolate -mt-[var(--hdr-h)] grid min-h-[min(640px,92vh)] touch-pan-y items-center overflow-hidden bg-hero-bg pb-14 pt-[calc(var(--hdr-h)+3rem)] text-hero-fg"
+      // Full screen, and pulled up under the transparent header so the photo starts at the very top.
+      className="relative isolate -mt-[var(--hdr-h)] flex min-h-[100svh] touch-pan-y flex-col overflow-hidden bg-hero-bg pb-[calc(32px+env(safe-area-inset-bottom,0px))] pt-[calc(var(--hdr-h)+2rem)] min-[761px]:pb-[calc(56px+env(safe-area-inset-bottom,0px))] text-hero-fg"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
       onFocus={() => setHovering(true)}
@@ -167,15 +168,19 @@ export function HeroSlider({ brand, slides, intervalSecs, plan }: Props) {
       {/* Shade so the text stays readable */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(90deg,rgba(9,22,6,.86)_0%,rgba(9,22,6,.6)_42%,rgba(9,22,6,.12)_100%),linear-gradient(0deg,rgba(9,22,6,.6)_0%,transparent_40%)]"
+        className="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(180deg,rgba(9,22,6,.45)_0%,transparent_calc(var(--hdr-h)+80px)),linear-gradient(90deg,rgba(9,22,6,.62)_0%,rgba(9,22,6,.3)_45%,transparent_75%),linear-gradient(0deg,rgba(9,22,6,.28)_0%,transparent_22%)]"
       />
 
-      <div className="relative z-[2] mx-auto grid w-full max-w-site gap-4 px-[max(16px,env(safe-area-inset-left,0px))] min-[761px]:max-[1360px]:px-20">
-        <div className="grid max-w-[560px] gap-4 pb-9" aria-live="polite">
-          <Eyebrow>{brand}</Eyebrow>
+      {/* Main content: headline, text, buttons (and key numbers on phones and tablets). */}
+      <div className="relative z-[2] mx-auto flex w-full max-w-header flex-1 items-center gap-10 px-[max(16px,env(safe-area-inset-left,0px))]">
+        <div className="grid max-w-[760px] gap-5 [text-shadow:0_2px_14px_rgba(0,0,0,.35)] min-[761px]:gap-6" aria-live="polite">
+          <p className="m-0 flex items-center gap-3 font-body text-[12px] font-semibold uppercase tracking-[.24em] text-white/90 min-[761px]:text-[13px]">
+            <span aria-hidden="true" className="h-px w-10 bg-gold" />
+            {brand}
+          </p>
           <h1
             className={cn(
-              "transition-[opacity,transform] duration-[280ms] ease-in-out",
+              "max-w-[15ch] text-[clamp(36px,6vw,76px)] leading-[1.05] tracking-[-.02em] transition-[opacity,transform] duration-[280ms] ease-in-out",
               swapping && "translate-y-2 opacity-0",
             )}
           >
@@ -183,69 +188,91 @@ export function HeroSlider({ brand, slides, intervalSecs, plan }: Props) {
           </h1>
           <p
             className={cn(
-              "max-w-[56ch] text-base text-hero-fg/80 transition-[opacity,transform] duration-[280ms] ease-in-out",
+              "m-0 max-w-[54ch] text-[clamp(15px,1.2vw,19px)] leading-relaxed text-hero-fg/85 transition-[opacity,transform] duration-[280ms] ease-in-out",
               swapping && "translate-y-2 opacity-0",
             )}
           >
             {current.text}
           </p>
-          <div className="flex flex-wrap gap-2.5">
-            <Link href="/projects" className={buttonClass("gold")}>
+          <div className="mt-1 flex flex-wrap gap-3">
+            <Link href="/projects" className={buttonClass("gold", "lg", "max-[479px]:w-full")}>
               Explore projects
             </Link>
-            <Link href="/visit" className={buttonClass("ghost-light")}>
-              Book a visit
+            <Link href="/visit" className={buttonClass("ghost-light", "lg", "max-[479px]:w-full")}>
+              Book a site visit
             </Link>
           </div>
+          {/* Key numbers under the buttons on phones and tablets (on laptops they sit in the bottom bar). */}
+          {stats.length > 0 && (
+            <dl className="m-0 mt-3 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/20 pt-5 min-[600px]:grid-cols-4 min-[1024px]:hidden">
+              {stats.map((st) => (
+                <Stat key={st.label} stat={st} />
+              ))}
+            </dl>
+          )}
         </div>
       </div>
 
-      {/* Large arrows (tablet and desktop) */}
-      <button
-        type="button"
-        aria-label="Previous slide"
-        onClick={() => show(index - 1)}
-        className={cn(arrow, "absolute left-[max(16px,env(safe-area-inset-left,0px))] top-1/2 z-[3] -mt-6 size-12 pb-1 text-[30px] max-[760px]:hidden")}
-      >
-        ‹
-      </button>
-      <button
-        type="button"
-        aria-label="Next slide"
-        onClick={() => show(index + 1)}
-        className={cn(arrow, "absolute right-[max(16px,env(safe-area-inset-right,0px))] top-1/2 z-[3] -mt-6 size-12 pb-1 text-[30px] max-[760px]:hidden")}
-      >
-        ›
-      </button>
+      {/* Bottom bar: slide counter, dots and arrows on the left; key numbers on the right (laptops and up).
+          Extra right padding below 1540 px keeps it clear of the floating contact buttons. */}
+      <div className="relative z-[3] mx-auto mt-10 w-full max-w-header px-[max(16px,env(safe-area-inset-left,0px))] min-[761px]:max-[1539px]:pr-[96px]">
+        <div className="flex items-center justify-between gap-8 border-t border-white/25 pt-5 [text-shadow:0_1px_8px_rgba(0,0,0,.4)]">
+          <div className="flex items-center gap-4">
+            <p className="m-0 shrink-0 whitespace-nowrap font-display leading-none" aria-hidden="true">
+              <span className="text-[26px] font-bold tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+              <span className="ml-1.5 text-sm text-white/60 tabular-nums">/ {String(n).padStart(2, "0")}</span>
+            </p>
+            <div role="group" aria-label="Choose a slide" className="flex items-center max-[420px]:hidden min-[1024px]:max-[1279px]:hidden">
+              {slides.map((s, i) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-label={`Slide ${i + 1}`}
+                  aria-current={i === index}
+                  onClick={() => show(i)}
+                  className="group grid h-[26px] w-[22px] place-items-center border-0 bg-transparent p-0"
+                >
+                  <span
+                    className={cn(
+                      "h-[6px] rounded-full transition-[width,background-color] duration-300",
+                      i === index ? "w-[22px] bg-gold" : "w-[6px] bg-white/55 group-hover:bg-white",
+                    )}
+                  />
+                </button>
+              ))}
+            </div>
+            <div className="flex gap-2">
+              <button type="button" aria-label="Previous slide" onClick={() => show(index - 1)} className={cn(arrow, "size-10 pb-[3px] text-[24px]")}>
+                ‹
+              </button>
+              <button type="button" aria-label="Next slide" onClick={() => show(index + 1)} className={cn(arrow, "size-10 pb-[3px] text-[24px]")}>
+                ›
+              </button>
+            </div>
+          </div>
 
-      {/* Dots, with small arrows on phones */}
-      <div className="absolute inset-x-0 bottom-[18px] z-[3] flex items-center justify-center gap-1.5 max-[760px]:bottom-3.5 max-[760px]:left-[max(12px,env(safe-area-inset-left,0px))] max-[760px]:right-auto max-[760px]:justify-start max-[760px]:gap-0.5">
-        <button type="button" aria-label="Previous slide" onClick={() => show(index - 1)} className={cn(arrow, "size-[34px] pb-[3px] text-[22px] min-[761px]:hidden")}>
-          ‹
-        </button>
-        <div role="group" aria-label="Choose a slide" className="flex items-center">
-          {slides.map((s, i) => (
-            <button
-              key={s.id}
-              type="button"
-              aria-label={`Slide ${i + 1}`}
-              aria-current={i === index}
-              onClick={() => show(i)}
-              className="group grid h-[26px] w-[26px] place-items-center border-0 bg-transparent p-0 max-[760px]:w-[18px]"
-            >
-              <span
-                className={cn(
-                  "h-[9px] rounded-full transition-[width,background-color] duration-300",
-                  i === index ? "w-[26px] bg-gold max-[760px]:w-[18px]" : "w-[9px] bg-white/55 group-hover:bg-white",
-                )}
-              />
-            </button>
-          ))}
+          {stats.length > 0 && (
+            <dl className="m-0 hidden grid-cols-4 gap-x-8 min-[1024px]:grid min-[1440px]:gap-x-12">
+              {stats.map((st) => (
+                <Stat key={st.label} stat={st} />
+              ))}
+            </dl>
+          )}
         </div>
-        <button type="button" aria-label="Next slide" onClick={() => show(index + 1)} className={cn(arrow, "size-[34px] pb-[3px] text-[22px] min-[761px]:hidden")}>
-          ›
-        </button>
       </div>
     </section>
+  );
+}
+
+/** One key number: big value with a gold suffix, small caps label underneath. */
+function Stat({ stat }: { stat: Pick<HomeStat, "label" | "value" | "suffix"> }) {
+  return (
+    <div className="grid gap-1.5">
+      <dt className="order-2 text-[11px] font-semibold uppercase tracking-[.14em] text-white/85 min-[1024px]:whitespace-nowrap">{stat.label}</dt>
+      <dd className="order-1 m-0 font-display text-[24px] font-bold leading-none min-[761px]:text-[26px]">
+        {stat.value}
+        <span className="text-gold">{stat.suffix}</span>
+      </dd>
+    </div>
   );
 }

@@ -32,7 +32,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
 
   // Drop-down choices come from the projects themselves, so a new city appears on its own.
   const cities = [...new Set(projects.map((p) => p.city))].map((c) => [c.toLowerCase(), c] as [string, string]);
-  const approvals = [...new Set(projects.map((p) => p.approval))];
+  const approvals = [...new Set(projects.map((p) => p.approval).filter(Boolean))];
   const query = new URLSearchParams(
     Object.entries(params).flatMap(([k, v]) => (typeof v === "string" ? [[k, v]] : Array.isArray(v) && v[0] ? [[k, v[0]]] : [])),
   ).toString();
