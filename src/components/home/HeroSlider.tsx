@@ -106,7 +106,7 @@ export function HeroSlider({ brand, slides, intervalSecs, plan, stats = [] }: Pr
       aria-roledescription="carousel"
       aria-label="Highlights"
       // Full screen, and pulled up under the transparent header so the photo starts at the very top.
-      className="relative isolate -mt-[var(--hdr-h)] flex min-h-[100svh] touch-pan-y flex-col overflow-hidden bg-hero-bg pb-[calc(32px+env(safe-area-inset-bottom,0px))] pt-[calc(var(--hdr-h)+2rem)] min-[761px]:pb-[calc(56px+env(safe-area-inset-bottom,0px))] text-hero-fg"
+      className="relative isolate -mt-[var(--hdr-h)] flex min-h-[100svh] touch-pan-y flex-col overflow-hidden bg-hero-bg pb-[calc(40px+env(safe-area-inset-bottom,0px))] pt-[calc(var(--hdr-h)+2rem)] min-[761px]:pb-[calc(72px+env(safe-area-inset-bottom,0px))] text-hero-fg"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
       onFocus={() => setHovering(true)}
