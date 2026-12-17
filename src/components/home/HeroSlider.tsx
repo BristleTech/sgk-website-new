@@ -105,8 +105,10 @@ export function HeroSlider({ brand, slides, intervalSecs, plan, stats = [] }: Pr
       ref={rootRef}
       aria-roledescription="carousel"
       aria-label="Highlights"
-      // Full screen, and pulled up under the transparent header so the photo starts at the very top.
-      className="relative isolate -mt-[var(--hdr-h)] flex min-h-[100svh] touch-pan-y flex-col overflow-hidden bg-hero-bg pb-[calc(40px+env(safe-area-inset-bottom,0px))] pt-[calc(var(--hdr-h)+2rem)] min-[761px]:pb-[calc(72px+env(safe-area-inset-bottom,0px))] text-hero-fg"
+      // Ends exactly between the floating call and WhatsApp buttons (FloatingContact:
+      // 16px from the bottom, 54px buttons, 10px gap; 12/46/8 on phones), pulled up under the
+      // transparent header so the photo starts at the very top.
+      className="relative isolate -mt-[var(--hdr-h)] flex min-h-[calc(100svh-75px-env(safe-area-inset-bottom,0px))] max-[760px]:min-h-[calc(100svh-62px-env(safe-area-inset-bottom,0px))] touch-pan-y flex-col overflow-hidden bg-hero-bg pb-[calc(40px+env(safe-area-inset-bottom,0px))] pt-[calc(var(--hdr-h)+2rem)] min-[761px]:pb-[calc(72px+env(safe-area-inset-bottom,0px))] text-hero-fg"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
       onFocus={() => setHovering(true)}
