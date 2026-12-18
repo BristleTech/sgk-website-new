@@ -148,6 +148,7 @@ function checkProjectExtras(d: Partial<Project>): string | null {
     ["Possession", d.possession],
   ] as const)
     if (v && !/^\d{4}-(0[1-9]|1[0-2])$/.test(v)) return `${label} must be a month, or left empty.`;
+  if (d.website?.trim() && !/^https?:\/\/[^\s/]+\.[^\s]+$/.test(d.website.trim())) return "Project website must be a full link starting with https://, or left empty.";
   if (!(Number(d.acres) >= 0)) return "Acres can't be negative.";
   if (d.lat || d.lng) {
     if (!(Math.abs(Number(d.lat)) <= 90 && Math.abs(Number(d.lng)) <= 180)) return "The map pin's lat or lng is out of range.";

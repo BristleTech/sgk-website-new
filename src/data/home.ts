@@ -37,8 +37,8 @@ export const homeContent: HomeContent = {
     },
     {
       id: "drone",
-      title: "25 acres. One vision for Timmiri's future.",
-      text: "Shri Guru Keshav Garden City, Timmiri (Arcot): Tower A, Tower B and Tower C.",
+      title: "22 acres. One vision for Timmiri's future.",
+      text: "Garden City by Shri Gurukeshav Projects: a gated plotted development at Timmiri, Arcot.",
       media: { kind: "image", src: "/img/hero-drone.jpg", alt: "Drone view of the Timmiri site" },
     },
     {

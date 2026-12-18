@@ -32,7 +32,7 @@ export function Logo({ settings, variant, priority }: { settings: SiteSettings; 
         "inline-block shrink-0 leading-none",
         variant === "header" && "mr-auto transition-opacity hover:opacity-[.88]",
         variant === "card" &&
-          "w-max rounded-[14px] bg-white px-4 py-3 shadow-[0_2px_10px_rgba(0,0,0,.12)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(0,0,0,.18)]",
+          "w-max rounded-[12px] bg-white px-3 py-2 shadow-[0_2px_10px_rgba(0,0,0,.12)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_rgba(0,0,0,.18)]",
       )}
     >
       <Image
@@ -41,10 +41,10 @@ export function Logo({ settings, variant, priority }: { settings: SiteSettings; 
         width={logo.width}
         height={logo.height}
         priority={priority}
-        sizes={variant === "header" ? "124px" : "200px"}
+        sizes={variant === "header" ? "124px" : "140px"}
         className={cn(
           "block h-auto",
-          variant === "header" ? headerSize : "w-[200px]",
+          variant === "header" ? headerSize : "w-[140px]",
           // Over the home banner: hide the standard logo and show the light one.
           hasLight && "group-data-[hero]/hdr:hidden",
           // A different logo with no light version: a soft glow helps it on the photo.

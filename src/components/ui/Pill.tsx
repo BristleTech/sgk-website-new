@@ -29,7 +29,7 @@ export function Pill({ tone = "green", className, children }: { tone?: Tone; cla
   );
 }
 
-const statusTone = (s: ProjectStatus): Tone => (s === "upcoming" ? "gold" : s === "completed" || s === "sold out" ? "grey" : "green");
+const statusTone = (s: ProjectStatus): Tone => (s === "upcoming" ? "gold" : s === "completed" ? "grey" : "green");
 
 export function StatusPill({ status }: { status: ProjectStatus }) {
   return <Pill tone={statusTone(status)}>{status.charAt(0).toUpperCase() + status.slice(1)}</Pill>;

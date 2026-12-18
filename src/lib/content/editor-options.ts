@@ -7,7 +7,7 @@ import type { Choices } from "./shape";
 
 export type ContentRules = { choices?: Choices; locked?: string[]; fixedLength?: boolean };
 
-export const PROJECT_STATUSES = ["ongoing", "upcoming", "completed", "sold out"] as const;
+export const PROJECT_STATUSES = ["ongoing", "upcoming", "completed"] as const;
 export const APPROVALS = ["DTCP", "BMRDA", "RERA", "Municipal"] as const;
 export const FACINGS = ["East", "West", "North", "South", "North-East", "North-West"] as const;
 export const PLOT_STATUSES = ["available", "hold", "sold"] as const;

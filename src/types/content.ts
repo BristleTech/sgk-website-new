@@ -68,7 +68,7 @@ export type HomeContent = {
   testimonialsTitle: string;
 };
 
-export type ProjectStatus = "ongoing" | "upcoming" | "completed" | "sold out";
+export type ProjectStatus = "ongoing" | "upcoming" | "completed";
 /** "" = not published yet (shown as nothing rather than a guess). */
 export type Approval = "DTCP" | "BMRDA" | "RERA" | "Municipal" | "";
 
@@ -109,6 +109,8 @@ export type Project = {
   /** Base hue for drawn layout art. */
   hue: number;
   tagline: string;
+  /** The project's own website (full https:// link), or "". Shows a "Visit website" button. */
+  website?: string;
   /** Search-result title and description; empty falls back to the name and tagline. */
   seo?: { title: string; description: string };
   cover: ImageAsset;

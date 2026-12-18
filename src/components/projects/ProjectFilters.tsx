@@ -29,7 +29,6 @@ const STATUSES: [string, string][] = [
   ["upcoming", "Upcoming"],
   ["ongoing", "Ongoing"],
   ["completed", "Completed"],
-  ["sold out", "Sold out"],
 ];
 
 export function ProjectFilters({ values, bounds, cities, approvals, query }: Props) {

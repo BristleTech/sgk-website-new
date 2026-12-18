@@ -15,6 +15,12 @@ const heading = "mb-2.5 font-body text-xs font-semibold uppercase leading-none t
 const link = "block py-[3px] text-sm text-[#e6eee0] no-underline transition-colors hover:text-gold-2";
 const label = "block text-xs text-[#e6eee0]/70";
 
+/** Adds a ready-made opening message to a wa.me link that has none. */
+function withWhatsAppText(url: string): string {
+  if (!/^https:\/\/wa\.me\//.test(url) || /[?&]text=/.test(url)) return url;
+  return `${url}${url.includes("?") ? "&" : "?"}text=${encodeURIComponent("Hi SGK, I'd like to know more about your projects.")}`;
+}
+
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
   const year = new Date().getFullYear();
   // On phones, extra space at the bottom so the floating buttons never cover the last lines.
@@ -31,7 +37,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                 .map((s) => (
                   <li key={s.name}>
                     <a
-                      href={s.url}
+                      href={s.name === "WhatsApp" ? withWhatsAppText(s.url) : s.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${settings.brand} on ${s.name}`}

@@ -9,6 +9,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { PopGrid } from "@/components/ui/PopGrid";
 import { ProjectFilters } from "@/components/projects/ProjectFilters";
 import { buttonClass } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -69,11 +70,11 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-4">
+        <PopGrid className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-4">
           {list.map((p) => (
             <ProjectCard key={p.slug} project={p} />
           ))}
-        </div>
+        </PopGrid>
       )}
     </PageShell>
   );

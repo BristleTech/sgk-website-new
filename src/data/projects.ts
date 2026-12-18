@@ -96,6 +96,7 @@ export const projects: Project[] = [
     hue: 140,
     tagline:
       "Plotted layout in Lakshmi Nagar, Chittoor, Andhra Pradesh. Plot sizes on request.",
+    website: "https://jmc-boulevard-landingpage.vercel.app/",
     seo: {
       title: "",
       description: "",
@@ -163,6 +164,7 @@ export const projects: Project[] = [
     hue: 90,
     tagline:
       "Plotted layout in Om Shakti Nagar, Chittoor, Andhra Pradesh. Plot sizes on request.",
+    website: "https://omshakthi-layout-landingpage-cv7eyzddp.vercel.app/",
     seo: {
       title: "",
       description: "",
@@ -235,6 +237,7 @@ export const projects: Project[] = [
     hue: 120,
     tagline:
       "JMC Srinivasa Gardens is a RERA and Municipal Approved premium venture in Chittoor, strategically located near leading educational institutions. Just 500 metres from SITAMS Engineering College and 2.5 kilometres from Apollo University, the project offers thoughtfully developed plots with wide roads, greenery, essential infrastructure and security features.",
+    website: "https://jmc-srinivasa-gardens-landingpage.vercel.app/",
     seo: {
       title: "",
       description: "",
@@ -334,7 +337,7 @@ export const projects: Project[] = [
   {
     id: "p5",
     slug: "shri-guru-keshav-garden-city-timmiri",
-    name: "Shri Guru Keshav Garden City (Timmiri)",
+    name: "Garden City (Timmiri)",
     status: "upcoming",
     location: "Timmiri, Arcot",
     city: "Arcot",
@@ -343,7 +346,7 @@ export const projects: Project[] = [
     pincode: "",
     lat: 12.77,
     lng: 79.27,
-    acres: 25,
+    acres: 22,
     approval: "",
     approvalNo: "",
     rera: "",
@@ -352,28 +355,27 @@ export const projects: Project[] = [
     isFeatured: true,
     sortOrder: 5,
     hue: 75,
-    tagline:
-      "Shri Gurukeshav Projects is transforming 25 acres at Timmiri into a landmark integrated township, designed around strategic connectivity, modern infrastructure and long-term growth. At the heart of this development will be Tower A, Tower B & Tower C — the Pride & Prime Project, envisioned as a signature development bringing together premium living, commercial opportunities and a new standard of township development.",
+    tagline: "22 Acres. One vision for Timmiri's future.",
     seo: {
       title: "",
       description: "",
     },
     cover: {
       src: "/img/projects/shri-guru-keshav-garden-city-timmiri/cover.jpg",
-      alt: "Shri Guru Keshav Garden City (Timmiri), Arcot",
-      width: 1600,
-      height: 900,
+      alt: "Aerial view of the Garden City site at Timmiri, Arcot",
+      width: 720,
+      height: 278,
     },
     storyBlocks: [
       {
         type: "text",
-        title: "A New Vision for Timmiri's Future",
-        body: "Shri Guru Keshav Garden City (Timmiri) is a landmark 25-acre integrated township development envisioned to create lasting value for residents, businesses and investors. The development is being thoughtfully planned around strategic connectivity, modern infrastructure and long-term growth, creating a new destination within the Timmiri growth corridor. At the heart of this development will be Tower A, Tower B and Tower C — the Pride & Prime Project, envisioned as a signature development bringing together premium living, commercial opportunities and a new standard of township development. The vision is to establish Timmiri as a thriving growth corridor while creating lasting value for residents, businesses, investors and the surrounding region.",
+        title: "22 Acres. One vision for Timmiri's future.",
+        body: "Shri Gurukeshav Projects presents Garden City, a 22-acre gated plotted development at Timmiri. It is designed around strategic connectivity, modern infrastructure and long-term growth. Garden City has a planned grid of wide blacktop roads, a grand landscaped entrance and a central amenity park with sports, play and leisure spaces. Our vision is to establish Timmiri as a thriving growth corridor, creating lasting value for residents, investors and the surrounding region.",
       },
       {
         type: "stats",
         items: [
-          ["25", "acres"],
+          ["22", "acres"],
           ["50", "total plots"],
           ["50", "available"],
         ],
@@ -382,22 +384,40 @@ export const projects: Project[] = [
         type: "list",
         title: "Key layout merits",
         items: [
-          "25-Acre Township",
-          "Tower A • B • C",
-          "Pride & Prime Development",
-          "Strategic Connectivity",
-          "Modern Infrastructure",
-          "Timmiri Growth Corridor",
+          "22-acre gated plotted development",
+          "Planned grid of wide blacktop roads",
+          "Grand landscaped entrance",
+          "Central amenity park with sports, play and leisure spaces",
+          "Strategic connectivity",
+          "Timmiri growth corridor",
         ],
       },
     ],
-    amenities: [],
+    amenities: [
+      ["Gated community", 0],
+      ["Wide blacktop roads", 0],
+      ["Landscaped entrance", 0],
+      ["Central amenity park", 0],
+      ["Sports spaces", 0],
+      ["Children's play area", 0],
+      ["Leisure spaces", 0],
+    ],
     connectivity: [],
     gallery: [
       {
+        type: "image",
+        caption: "Site from above",
+        src: "/img/projects/shri-guru-keshav-garden-city-timmiri/cover.jpg",
+      },
+      {
+        type: "image",
+        caption: "Entrance",
+        src: "/img/projects/shri-guru-keshav-garden-city-timmiri/entrance.jpg",
+      },
+      {
         type: "youtube",
         caption: "Site video",
-        src: "/img/projects/shri-guru-keshav-garden-city-timmiri/cover.jpg",
+        src: "/img/projects/shri-guru-keshav-garden-city-timmiri/entrance.jpg",
         url: "https://www.youtube.com/watch?v=Zhc5PeOpiFE",
       },
     ],

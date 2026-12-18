@@ -16,6 +16,13 @@ import { whatsappLink } from "@/lib/format";
 // 54 px buttons; 46 px on phones so they cover less of the page.
 const fab = "grid size-[54px] max-[760px]:size-[46px] place-items-center rounded-full border-0 shadow-card no-underline transition-transform hover:-translate-y-0.5 active:scale-95";
 
+/** Opening WhatsApp message, naming the page being viewed. */
+function message(path: string, title = ""): string {
+  const page = (title.split(/\s[|·–-]\s/)[0] ?? "").trim();
+  if (path === "/" || !page) return "Hi SGK, I'm on your website and would like to know more about your projects.";
+  return `Hi SGK, I'm looking at "${page}" on your website and have a question.`;
+}
+
 /** Round callback and WhatsApp buttons, fixed at the bottom right of every page. */
 export function FloatingContact({ phone, whatsapp }: { phone: string; whatsapp: string }) {
   const [open, setOpen] = useState(false);
@@ -28,7 +35,11 @@ export function FloatingContact({ phone, whatsapp }: { phone: string; whatsapp: 
         </button>
         <a
           className={`${fab} bg-whatsapp text-white`}
-          href={whatsappLink(whatsapp, `Hi SGK, I'm looking at ${path === "/" ? "your website" : `the ${path} page`} and have a question.`)}
+          href={whatsappLink(whatsapp, message(path))}
+          // Name the page by its title (e.g. the project's name) at the moment of the click.
+          onClick={(e) => {
+            e.currentTarget.href = whatsappLink(whatsapp, message(path, document.title));
+          }}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"

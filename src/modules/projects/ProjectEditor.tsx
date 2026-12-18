@@ -178,6 +178,22 @@ export function ProjectEditor({ id, tab, initial, canStudio, library, counts, ca
           />
         </label>
         {text("tagline", "Tagline")}
+        <label className="field" htmlFor="pf_website" style={{ gridColumn: "1/-1" }}>
+          Project website link
+          <input
+            id="pf_website"
+            type="url"
+            inputMode="url"
+            placeholder="https://your-project-site.vercel.app/"
+            disabled={ro}
+            value={p.website ?? ""}
+            onChange={(e) => setP({ website: e.target.value.trim() })}
+          />
+          <span className="meta">
+            Paste the project&apos;s own website. The &quot;Visit website&quot; button on its page opens this link. Leave it empty to show
+            &quot;Website coming soon&quot;.
+          </span>
+        </label>
         <label className="chk" style={{ alignSelf: "end" }}>
           <input type="checkbox" disabled={ro} checked={p.isFeatured} onChange={(e) => setP({ isFeatured: e.target.checked })} /> Featured on home
         </label>

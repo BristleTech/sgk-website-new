@@ -12,6 +12,8 @@ const uniqueBy = <T extends { type: string }>(items: T[]) => [...new Map(items.m
 
 export const PROJECT_TEMPLATE = {
   ...projects[0]!,
+  // Optional fields the first project may leave out still have to be allowed.
+  website: "",
   storyBlocks: uniqueBy(projects.flatMap((p) => p.storyBlocks)),
   gallery: uniqueBy(projects.flatMap((p) => p.gallery)),
 } as unknown as Json;
@@ -36,6 +38,7 @@ export function newProjectData(id: string, slug: string, name: string, sortOrder
     approval: "DTCP" as const,
     approvalNo: "",
     rera: "",
+    website: "",
     isFeatured: false,
     sortOrder,
     tagline: "",

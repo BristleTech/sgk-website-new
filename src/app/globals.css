@@ -209,6 +209,27 @@
   }
 }
 
+/* Project cards pop in one after another (PopGrid). Only with JavaScript and without
+   reduced motion; "backwards" fill so the card's own hover lift still works afterwards. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-pop=""] > * {
+    opacity: 0;
+  }
+  [data-pop="shown"] > * {
+    animation: pop-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc(var(--pop-i, 0) * 90ms);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.94);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
 @keyframes hero-zoom {
   from {
     transform: scale(1.07);

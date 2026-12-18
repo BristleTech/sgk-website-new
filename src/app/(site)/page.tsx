@@ -8,7 +8,7 @@
  *   1. Hero slider          - full-width photos with headline
  *   2. Trust cards          - light tint band
  *   3. Featured township    - green band
- *   4. Our projects         - light tint band
+ *   4. Ongoing projects     - light tint band (up to 4; "See all" opens /projects)
  *   5. SGK in numbers       - green band
  *   6. Price tools          - light tint band
  *   7. Happy Customers      - green band
@@ -28,6 +28,7 @@ import { ToolCards } from "@/components/home/ToolCards";
 import { TrustSection } from "@/components/home/TrustSection";
 import { LayoutStill } from "@/components/projects/LayoutStill";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { PopGrid } from "@/components/ui/PopGrid";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getFaqs, getFeaturedProject, getHomeContent, getPlots, getProjects, getSiteSettings, getTestimonials } from "@/lib/content";
 
@@ -67,13 +68,17 @@ export default async function HomePage() {
       <Band tone="tint" labelledBy="projects-h">
         <div className="grid gap-4">
           <SectionHeading id="projects-h" action={{ label: "See all projects", href: "/projects" }}>
-            Our projects
+            Ongoing projects
           </SectionHeading>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-4">
-            {projects.map((p) => (
-              <ProjectCard key={p.id} project={p} />
-            ))}
-          </div>
+          {/* Home shows up to 4 ongoing projects; "See all projects" opens the full list. */}
+          <PopGrid className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-4">
+            {projects
+              .filter((p) => p.status === "ongoing")
+              .slice(0, 4)
+              .map((p) => (
+                <ProjectCard key={p.id} project={p} />
+              ))}
+          </PopGrid>
         </div>
       </Band>
 

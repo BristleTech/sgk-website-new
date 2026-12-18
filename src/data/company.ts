@@ -188,7 +188,7 @@ export const jobs: Job[] = [
     kind: "job",
     title: "Site engineer",
     team: "Operations",
-    location: "Timmiri Township",
+    location: "Garden City, Timmiri",
     experience: "3–6 years",
     duration: "",
     type: "Full time",
